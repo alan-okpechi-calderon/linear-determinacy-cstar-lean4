@@ -15,7 +15,7 @@ which studies travelling waves of the tumour-invasion model of Colson et al. (20
 
 ## Preprint
 
-- **PDF (42 pages):** [`paper/linear-determinacy-cstar.pdf`](paper/linear-determinacy-cstar.pdf)
+- **PDF (43 pages, release `v1.1.0`):** [`paper/linear-determinacy-cstar.pdf`](paper/linear-determinacy-cstar.pdf)
 - **LaTeX source:** [`paper/linear-determinacy-cstar.tex`](paper/linear-determinacy-cstar.tex) (with [`paper/regime-diagram.pdf`](paper/regime-diagram.pdf))
 
 The proofs in the paper are complete and self-contained. Neither the Lean development nor the
@@ -25,10 +25,10 @@ scripts below are needed to follow them.
 
 | Script | What it does | Run | Needs |
 |---|---|---|---|
-| [`scripts/verify_table3.py`](scripts/verify_table3.py) | Recomputes every entry of **Table 3** (the rational certificates behind Theorem 1.4(b)) in exact rational arithmetic (`fractions.Fraction`). It applies the rounding directions of steps 1–6 in the proof, compares each value digit for digit with the printed table, and checks `sbar^2 >= Xi`, `c1 >= c0` and `delta_lower > pibar_ell`. Margins: 9.412e-4, 1.957e-4, 1.130e-4. | `python3 scripts/verify_table3.py` | Python 3 (standard library only), under a second |
+| [`scripts/verify_table3.py`](scripts/verify_table3.py) | Recomputes every entry of **Table 3** (the rational certificates behind Theorem 1.4(b)) in exact rational arithmetic (`fractions.Fraction`). It applies the rounding directions of steps 1–6 in the proof, compares each value digit for digit with the printed table, and checks `sbar^2 >= Xi`, `c1 >= c0` and `delta_lower > pibar_Theta` (printed as `pibar_ell` by the script). Margins: 9.412e-4, 1.957e-4, 1.130e-4. | `python3 scripts/verify_table3.py` | Python 3 (standard library only), under a second |
 | [`scripts/shooting_sanity.py`](scripts/shooting_sanity.py) | Independent double-precision shooting code (**not a proof**). It reproduces representative numerical values of Section 9: `c*(1, 0.9) ~ 0.69250`, `1 - Phi(0.30) ~ 1.30e-4`, `1 - Phi(0.36) ~ 1.79e-3`, and pulled behaviour at `mbar = 52/77, 0.70, 0.75` against pushed behaviour at `mbar = 0.80` (kappa = 1). | `python3 scripts/shooting_sanity.py` | Python 3, numpy, scipy; a few minutes |
 
-Both scripts exit with status 0 when every check passes. In the paper, the Table 3 quantity `Xi = c1^2 - 4(1-eta) r` was called `A` in earlier drafts, and the window length `ell` was called `T`.
+Both scripts exit with status 0 when every check passes. In the paper, the Table 3 quantity `Xi = c1^2 - 4(1-eta) r` was called `A` in earlier drafts, and the window length, now `Theta` in the paper, was called `ell` (and earlier `T`).
 
 ## What is formalized
 
@@ -55,13 +55,13 @@ standard axioms. It is **conditional** if it is proved in Lean from the statemen
 
 | Result in the paper | File: declarations | Status |
 |---|---|---|
-| Theorem 4.4: inequalities (4.2)–(4.4), `mbar# > 2/(kappa+2)`, `c# < c_kappa` | `BeyondCore.lean`: `beyond_core`, `beyond_suff`; `Beyond.lean`: `thm_beyond_thresholds`, `cSharp_lt_cKappa` | sorry-free |
+| Theorem 4.4: inequalities (4.3)–(4.5), `mbar# > 2/(kappa+2)`, `c# < c_kappa` | `BeyondCore.lean`: `beyond_core`, `beyond_suff`; `Beyond.lean`: `thm_beyond_thresholds`, `cSharp_lt_cKappa` | sorry-free |
 | Proposition 9.3 (uniform window) | `Uniform.lean`: `uniform_window` | sorry-free |
 | Theorem 1.4(b): rational inequalities of Table 3 | `Pushed.lean`: `window_ineq_1`, `window_ineq_2`, `window_ineq_3` | sorry-free |
 | Corollary 9.2: monotonicity of delta in c | `Closure.lean`: `deltaW_anti`, `cor_window_of` | sorry-free |
-| Theorem 4.4, Corollary 4.5, Proposition 8.5(a),(c),(d),(f) | `Beyond.lean`: `thm_beyond`, `mpp_ge_mSharp`, `cstar_le_cSharp`, `Phi_spec`, `Phi_eq_of_ge_cSharp`, `halfLine_iff_Phi_antitone`, `Phi_small` | conditional |
+| Theorems 4.4 and 8.6, Corollary 8.7, Proposition 8.5(a),(c),(d),(f) | `Beyond.lean`: `thm_beyond`, `mpp_ge_mSharp`, `cstar_le_cSharp`, `Phi_spec`, `Phi_eq_of_ge_cSharp`, `halfLine_iff_Phi_antitone`, `Phi_small` | conditional |
 | Theorem 1.4(a),(b) | `Final.lean`: `theorem14a`; `Pushed.lean`: `theorem14_pt1`, `theorem14_pt2`, `theorem14_pt3` | conditional |
-| Open problem 1(a) and Corollary 4.5(d) | `OpenProblems.lean`: `openProblem1a_iff` | conditional |
+| Open problem 1(a) and Corollary 8.7(d) | `OpenProblems.lean`: `openProblem1a_iff` | conditional |
 | Theorem 8.1 (closedness, the case `mbar_j = mbar` of Theorem 8.3) | `Deep.lean`: `S_closed` (derived from `S_joint_closed`, **no `sorry` of its own**) | conditional |
 | Proposition 5.3 / Theorem 1.3(i) | `Deep.lean`: `forward_motion` (derived from `forward_motion_gen`, **no `sorry` of its own**) | conditional |
 
@@ -118,11 +118,12 @@ Note that `Audit.lean` sits at the repository root, not inside `CStarSpine/`.
 ## Versions
 
 - **v1.0.0** (commit `9afffb3`): the Lean sources cited in the paper. The Lean files have not changed since.
-- **main**: adds the preprint (`paper/`) and the verification scripts (`scripts/`).
+- **v1.1.0**: the version cited in the paper. Adds the 43-page preprint (`paper/`) and the verification scripts (`scripts/`); Lean sources identical to v1.0.0.
+- **main**: may move after v1.1.0; cite the tag, not the branch.
 
 ## Citation
 
-If you use this development, please cite release `v1.0.0` of this repository together with the paper above.
+If you use this development, please cite release `v1.1.0` of this repository together with the paper above.
 
 ## License
 
