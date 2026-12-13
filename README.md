@@ -15,7 +15,7 @@ which studies travelling waves of the tumour-invasion model of Colson et al. (20
 
 ## Preprint
 
-- **PDF (43 pages, release `v1.1.0`):** [`paper/linear-determinacy-cstar.pdf`](paper/linear-determinacy-cstar.pdf)
+- **PDF (43 pages, release `v1.1.1`, archived on Zenodo at [doi:10.5281/zenodo.25143699](https://doi.org/10.5281/zenodo.25143699)):** [`paper/linear-determinacy-cstar.pdf`](paper/linear-determinacy-cstar.pdf)
 - **LaTeX source:** [`paper/linear-determinacy-cstar.tex`](paper/linear-determinacy-cstar.tex) (with [`paper/regime-diagram.pdf`](paper/regime-diagram.pdf))
 
 The proofs in the paper are complete and self-contained. Neither the Lean development nor the
@@ -118,12 +118,13 @@ Note that `Audit.lean` sits at the repository root, not inside `CStarSpine/`.
 ## Versions
 
 - **v1.0.0** (commit `9afffb3`): the Lean sources cited in the paper. The Lean files have not changed since.
-- **v1.1.0**: the version cited in the paper. Adds the 43-page preprint (`paper/`) and the verification scripts (`scripts/`); Lean sources identical to v1.0.0.
-- **main**: may move after v1.1.0; cite the tag, not the branch.
+- **v1.1.0**: earlier tagged version (Section 8.3 restructuring and verified citations).
+- **v1.1.1**: the version cited in the paper, archived on Zenodo at [doi:10.5281/zenodo.25143699](https://doi.org/10.5281/zenodo.25143699). Adds the 43-page preprint (`paper/`) and the verification scripts (`scripts/`); Lean sources identical to v1.0.0.
+- **main**: may move after v1.1.1; cite the tag or the Zenodo DOI, not the branch.
 
 ## Citation
 
-If you use this development, please cite release `v1.1.0` of this repository together with the paper above.
+If you use this development, please cite release `v1.1.1` of this repository (Zenodo archive [doi:10.5281/zenodo.25143699](https://doi.org/10.5281/zenodo.25143699)) together with the paper above.
 
 ## License
 
