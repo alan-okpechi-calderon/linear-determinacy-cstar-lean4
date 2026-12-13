@@ -4,6 +4,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[a4paper,margin=2.6cm]{geometry}
 \usepackage{microtype}
+\usepackage{mathrsfs}
+\newcommand{\wl}{\mathscr{W}}
 \usepackage{graphicx}
 \usepackage{array}
 \usepackage{booktabs}
@@ -193,7 +195,7 @@ $P_1,\ W,\ \varepsilon$ & invaded state, patch of its unstable manifold, its siz
 $X_\theta=(n_\theta,p_\theta,m_\theta)$ & shooting family, $\theta\in[0,1]$ & Section~\ref{sec:shooting}\\
 $Z_\theta$ & first zero of $n_\theta$ (exit time), possibly $\infty$ & Section~\ref{sec:shooting}\\
 $s,\ Q_\theta,\ L_\theta$ & $s=1-n_\theta$, $Q_\theta=-p_\theta$, $L_\theta=\operatorname{logit}m_\theta$ & \eqref{eq:phase}\\
-$\Omega$ & window length in the Sturm argument & Lemma~\ref{lem:sturm}, Proposition~\ref{prop:window}\\
+$\wl$ & window length in the Sturm argument & Lemma~\ref{lem:sturm}, Proposition~\ref{prop:window}\\
 $O,\ B,\ A_0,\ D$ & overshooting, stalling, wave and $\mb=1$ parameters & Section~\ref{sec:degenerate}\\
 \bottomrule
 \end{tabular}
@@ -636,7 +638,7 @@ Let $(N,M,c)$ be a weak travelling wave with $0<c<c_0$, and let $(n,m)$ be as in
 \[
 w''+\Big(a(y)-\frac{c^2}{4}\Big)w=0 .
 \]
-Put $\delta:=\frac12(r-c^2/4)>0$ and choose $y_*$ with $a-c^2/4\ge\delta$ on $[y_*,\infty)$. With $\Omega:=\pi/\sqrt\delta$, the function $w>0$ solves $w''+qw=0$ on $[y_*,y_*+\Omega]$ with $q:=a-c^2/4\ge\delta=\pi^2/\Omega^2$, which is impossible by Lemma~\ref{lem:sturm}.
+Put $\delta:=\frac12(r-c^2/4)>0$ and choose $y_*$ with $a-c^2/4\ge\delta$ on $[y_*,\infty)$. With $\wl:=\pi/\sqrt\delta$, the function $w>0$ solves $w''+qw=0$ on $[y_*,y_*+\wl]$ with $q:=a-c^2/4\ge\delta=\pi^2/\wl^2$, which is impossible by Lemma~\ref{lem:sturm}.
 \end{proof}
 
 This argument uses neither a shooting parameter nor any information on the global structure of the phase space; it applies to every weak travelling wave.
@@ -903,7 +905,7 @@ By Theorem~\ref{thm:main}(i), $c_j\ge c_0>0$. By Theorem~\ref{thm:main}(iii), $[
 
 \emph{Step 3: the limit at $-\infty$.} The monotone bounded functions $n$ and $m$ have limits $n_{-\infty}\in[\frac12,1]$ and $m_{-\infty}\in[0,\mb]$ as $y\to-\infty$. Since $p=n'$ is bounded with bounded derivative, Lemma~\ref{lem:barbalat} gives $p\to0$. Then $p'=-cp-n(1-n)(1-m)$ has a limit, which must vanish, so $n_{-\infty}(1-n_{-\infty})(1-m_{-\infty})=0$; as $n_{-\infty}\ge\frac12$ and $1-m_{-\infty}\ge1-\mb>0$, $n_{-\infty}=1$. Then $m'\to\frac{\kappa}{c}m_{-\infty}(1-m_{-\infty})$, which must also vanish; as $m_{-\infty}\le\mb<1$, $m_{-\infty}=0$. Thus $X(y)\to P_1$ as $y\to-\infty$.
 
-\emph{Step 4: the case $m\equiv0$ is impossible.} Since $\{m=0\}$ is invariant, either $m\equiv0$ or $m>0$ on $\R$. Suppose $m\equiv0$. Then $n>0$ solves $n''+c_\infty n'+n(1-n)=0$ on $\R$, and as in Lemma~\ref{lem:inv} (monotone bounded $n$ and Lemma~\ref{lem:barbalat}) $n(y)\to n_\infty$ with $n_\infty(1-n_\infty)=0$, so $n_\infty=0$. Hence $a(y):=1-n(y)\to1>c_\infty^2/4$, because $c_\infty<2$. The function $e^{c_\infty y/2}n>0$ satisfies $\omega''+(a-c_\infty^2/4)\omega=0$, so with $\delta:=\frac12(1-c_\infty^2/4)>0$ there is $y_*$ with $a-c_\infty^2/4\ge\delta$ on $[y_*,\infty)$, and Lemma~\ref{lem:sturm} (with $\Omega=\pi/\sqrt\delta$) contradicts $\omega>0$. So $m>0$ on $\R$.
+\emph{Step 4: the case $m\equiv0$ is impossible.} Since $\{m=0\}$ is invariant, either $m\equiv0$ or $m>0$ on $\R$. Suppose $m\equiv0$. Then $n>0$ solves $n''+c_\infty n'+n(1-n)=0$ on $\R$, and as in Lemma~\ref{lem:inv} (monotone bounded $n$ and Lemma~\ref{lem:barbalat}) $n(y)\to n_\infty$ with $n_\infty(1-n_\infty)=0$, so $n_\infty=0$. Hence $a(y):=1-n(y)\to1>c_\infty^2/4$, because $c_\infty<2$. The function $e^{c_\infty y/2}n>0$ satisfies $\omega''+(a-c_\infty^2/4)\omega=0$, so with $\delta:=\frac12(1-c_\infty^2/4)>0$ there is $y_*$ with $a-c_\infty^2/4\ge\delta$ on $[y_*,\infty)$, and Lemma~\ref{lem:sturm} (with $\wl=\pi/\sqrt\delta$) contradicts $\omega>0$. So $m>0$ on $\R$.
 
 \emph{Step 5: the limit at $+\infty$ and conclusion.} Now $n<1$ and $m>0$ on $\R$ and $X(y)\to P_1$ as $y\to-\infty$, so Lemma~\ref{lem:family}(d) gives $\theta\in(0,1)$ and $\tau$ with $X(y)=X_\theta(y-\tau)$; here $c=c_\infty$ and $Z_\theta=\infty$ since $n>0$. By Lemma~\ref{lem:inv}, $n_\infty(\theta)\in[0,1)$, $m_*^\infty:=m_\infty(\theta)\in(0,\mb]<1$ exist and $n_\infty(\theta)=0$ or $m_*^\infty=1$; hence $n_\infty(\theta)=0$. Lemma~\ref{lem:totw} gives $c_\infty\in\Sset(\kappa,m_*^\infty)$. If $m_*^\infty=\mb$ we are done. If $m_*^\infty<\mb$, Theorem~\ref{thm:cont} gives $c_\infty\in\Sset(\kappa,\mb)$.
 \end{proof}
@@ -928,7 +930,7 @@ If $c\ge2$, then $c>\max\{c_0,c_\kappa\}$ and $c\in\Sset(\kappa,\mb)$ by Theorem
 
 \emph{Step 3.} As before, $n$ and $m$ are monotone and bounded, so they have limits $n_{-\infty}\in[\frac12,1]$ and $m_{-\infty}\in[0,\mb']$ as $y\to-\infty$, and $p\to0$ by Lemma~\ref{lem:barbalat}. The limit of $p'=-cp-n(1-n)(1-m)$ must vanish, so $n_{-\infty}(1-n_{-\infty})(1-m_{-\infty})=0$; since $n_{-\infty}\ge\frac12$ and $1-m_{-\infty}\ge1-\mb'>0$, $n_{-\infty}=1$. Then $m'\to\frac\kappa cm_{-\infty}(1-m_{-\infty})$, which must also vanish, and $m_{-\infty}\le\mb'<1$ gives $m_{-\infty}=0$. Thus $X(y)\to P_1$ as $y\to-\infty$.
 
-\emph{Step 4.} Here $c<2$. If $m\equiv0$, then $n>0$ solves $n''+cn'+n(1-n)=0$ and, as in Step~4 of the proof of Theorem~\ref{thm:closed}, $n\to0$ as $y\to\infty$; with $\delta:=\frac12(1-c^2/4)>0$, the function $e^{cy/2}n>0$ solves $\omega''+(1-n-c^2/4)\omega=0$ with $1-n-c^2/4\ge\delta$ on some half-line, which contradicts Lemma~\ref{lem:sturm} (with $\Omega=\pi/\sqrt\delta$). Hence $m>0$ on $\R$.
+\emph{Step 4.} Here $c<2$. If $m\equiv0$, then $n>0$ solves $n''+cn'+n(1-n)=0$ and, as in Step~4 of the proof of Theorem~\ref{thm:closed}, $n\to0$ as $y\to\infty$; with $\delta:=\frac12(1-c^2/4)>0$, the function $e^{cy/2}n>0$ solves $\omega''+(1-n-c^2/4)\omega=0$ with $1-n-c^2/4\ge\delta$ on some half-line, which contradicts Lemma~\ref{lem:sturm} (with $\wl=\pi/\sqrt\delta$). Hence $m>0$ on $\R$.
 
 \emph{Step 5.} As before $X(y)=X_\theta(y-\tau)$ for some $\theta\in(0,1)$, $\tau\in\R$, with $Z_\theta=\infty$, and $m_\infty(\theta)\le\mb<1$ because $m\le\mb$. By Lemma~\ref{lem:inv}, $n_\infty(\theta)=0$, and Lemma~\ref{lem:totw} gives $c\in\Sset(\kappa,m_\infty(\theta))$. If $m_\infty(\theta)<\mb$, Theorem~\ref{thm:cont} gives $c\in\Sset(\kappa,\mb)$.
 \end{proof}
@@ -1024,11 +1026,11 @@ At $\kappa=1$, Corollary~\ref{cor:beyond}(a) gives $\mb_{pp}(1)\ge\frac{52}{77}=
 For a weak travelling wave of speed $c$ write $(n,p,m)$ for its desingularised orbit. By Theorem~\ref{thm:unique}, $n$ decreases from $1$ to $0$, and by \eqref{eq:logit}, $\frac{m}{1-m}=\frac{\mb}{r}\exp\big(-\frac\kappa c\int_y^\infty n\big)$.
 
 \begin{proposition}[Window criterion]\label{prop:window}
-Let $\kappa>0$, $\mb\in(0,1)$, $r=1-\mb$, $c>0$, $\eta\in(0,1)$ and $\Omega>0$. If $c^2<4(1-\eta)r$, then $c\notin\Sset(\kappa,\mb)$. If $c^2\ge4(1-\eta)r$, put
+Let $\kappa>0$, $\mb\in(0,1)$, $r=1-\mb$, $c>0$, $\eta\in(0,1)$ and $\wl>0$. If $c^2<4(1-\eta)r$, then $c\notin\Sset(\kappa,\mb)$. If $c^2\ge4(1-\eta)r$, put
 \[
-w_+:=\tfrac12\Big(c+\sqrt{c^2-4(1-\eta)r}\Big),\quad K:=\frac{\kappa\,\eta\,e^{-w_+\Omega}}{c\,w_+},\quad E:=\frac{\mb}{r}e^{-K},\quad \delta:=\frac{1-\eta}{1+E}-\frac{c^2}4 .
+w_+:=\tfrac12\Big(c+\sqrt{c^2-4(1-\eta)r}\Big),\quad K:=\frac{\kappa\,\eta\,e^{-w_+\wl}}{c\,w_+},\quad E:=\frac{\mb}{r}e^{-K},\quad \delta:=\frac{1-\eta}{1+E}-\frac{c^2}4 .
 \]
-If $\delta\ge\pi^2/\Omega^2$, then $c\notin\Sset(\kappa,\mb)$.
+If $\delta\ge\pi^2/\wl^2$, then $c\notin\Sset(\kappa,\mb)$.
 \end{proposition}
 
 \begin{proof}
@@ -1038,21 +1040,21 @@ If $c^2<4g_0$, then $\dot w\ge g_0-c^2/4>0$, which is impossible by Lemma~\ref{l
 
 \emph{Upper bound for $w$.} We claim $w\le w_+$ on $[y_1,\infty)$. If $w(y_2)>w_+$ for some $y_2\ge y_1$, then, with $\phi(w)=w^2-cw+g_0$ increasing on $[c/2,\infty)\ni w_+$, $\phi(w(y_2))>0$, $w$ is increasing as long as it exceeds $w_+$, and $\dot w\ge\phi(w(y_2))>0$; so $w$ reaches $2c$, after which $\dot w\ge w^2-cw\ge w^2/2$ forces $1/w$ to vanish in finite time, contradicting that $w$ is finite on $\R$. Therefore $n(y)=\eta\exp\big(-\int_{y_1}^yw\big)\ge\eta e^{-w_+(y-y_1)}$ for $y\ge y_1$.
 
-\emph{Lower bound for $1-m$ on the window.} For $y\in[y_1,y_1+\Omega]$,
+\emph{Lower bound for $1-m$ on the window.} For $y\in[y_1,y_1+\wl]$,
 \[
-\int_y^\infty n\ge\int_{y_1+\Omega}^\infty\eta e^{-w_+(t-y_1)}\dd t=\frac{\eta e^{-w_+\Omega}}{w_+},
+\int_y^\infty n\ge\int_{y_1+\wl}^\infty\eta e^{-w_+(t-y_1)}\dd t=\frac{\eta e^{-w_+\wl}}{w_+},
 \]
-so $\frac{m}{1-m}\le\frac{\mb}{r}e^{-K}=E$ and $1-m\ge\frac1{1+E}$. Hence $a:=(1-n)(1-m)\ge\frac{1-\eta}{1+E}$ and $a-\frac{c^2}4\ge\delta\ge\frac{\pi^2}{\Omega^2}$ on $[y_1,y_1+\Omega]$.
+so $\frac{m}{1-m}\le\frac{\mb}{r}e^{-K}=E$ and $1-m\ge\frac1{1+E}$. Hence $a:=(1-n)(1-m)\ge\frac{1-\eta}{1+E}$ and $a-\frac{c^2}4\ge\delta\ge\frac{\pi^2}{\wl^2}$ on $[y_1,y_1+\wl]$.
 
-\emph{Sturm argument.} The function $\omega:=e^{cy/2}n>0$ satisfies $\omega''+(a-c^2/4)\omega=0$, and $a-\frac{c^2}4\ge\delta\ge\pi^2/\Omega^2$ on $[y_1,y_1+\Omega]$. This contradicts Lemma~\ref{lem:sturm} (whose proof is the integration by parts against $\sin(\pi(y-y_1)/\Omega)$), and proves the claim.
+\emph{Sturm argument.} The function $\omega:=e^{cy/2}n>0$ satisfies $\omega''+(a-c^2/4)\omega=0$, and $a-\frac{c^2}4\ge\delta\ge\pi^2/\wl^2$ on $[y_1,y_1+\wl]$. This contradicts Lemma~\ref{lem:sturm} (whose proof is the integration by parts against $\sin(\pi(y-y_1)/\wl)$), and proves the claim.
 \end{proof}
 
 \begin{corollary}\label{cor:window}
-Fix $\eta,\Omega$ and suppose $c_1\ge c_0$ satisfies $c_1^2\ge4(1-\eta)r$ and $\delta(c_1)\ge\pi^2/\Omega^2$. Then $\Sset(\kappa,\mb)\cap[c_0,c_1]=\emptyset$.
+Fix $\eta,\wl$ and suppose $c_1\ge c_0$ satisfies $c_1^2\ge4(1-\eta)r$ and $\delta(c_1)\ge\pi^2/\wl^2$. Then $\Sset(\kappa,\mb)\cap[c_0,c_1]=\emptyset$.
 \end{corollary}
 
 \begin{proof}
-For $c\ge c_0$ one has $c^2\ge4r>4(1-\eta)r$. As $c$ increases, $w_+$ increases, so $K$ decreases and $E$ increases, so $\frac{1-\eta}{1+E}$ decreases, while $c^2/4$ increases. Hence $\delta$ is strictly decreasing in $c$ on $[c_0,\infty)$, and $\delta(c)\ge\delta(c_1)\ge\pi^2/\Omega^2$ for $c\in[c_0,c_1]$; apply Proposition~\ref{prop:window}.
+For $c\ge c_0$ one has $c^2\ge4r>4(1-\eta)r$. As $c$ increases, $w_+$ increases, so $K$ decreases and $E$ increases, so $\frac{1-\eta}{1+E}$ decreases, while $c^2/4$ increases. Hence $\delta$ is strictly decreasing in $c$ on $[c_0,\infty)$, and $\delta(c)\ge\delta(c_1)\ge\pi^2/\wl^2$ for $c\in[c_0,c_1]$; apply Proposition~\ref{prop:window}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:pushed}]
@@ -1071,18 +1073,18 @@ which is the stated lower bound. Since $\beta(r)\to\infty$ as $r\downarrow0$ and
 Fix a row of Table~\ref{tab:certificates} and write $r=1-\mb$. Since $c_1\ge c_0$, $\Xi:=c_1^2-4(1-\eta)r\ge4r-4(1-\eta)r>0$, so $c_1^2\ge4(1-\eta)r$, and $w_+=\frac12(c_1+\sqrt\Xi)$. The numbers in Table~\ref{tab:certificates} are finite decimals, obtained and used as follows (all rounding directions are conservative).
 \begin{enumerate}
 \item $\bar s$ satisfies $\bar s^2\ge\Xi$ (checked by squaring), so $w_+\le\bar w:=\frac12(c_1+\bar s)$.
-\item $X$ is $1/U_{16}(\bar w\Omega)$ rounded down to $7$ places. By (E1), $X\le e^{-\bar w\Omega}\le e^{-w_+\Omega}$.
-\item $K=\kappa\eta e^{-w_+\Omega}/(c_1w_+)\ge\kappa\eta X/(c_1\bar w)\ge\underline K$, where $\underline K$ is the last quantity rounded down to $6$ places.
+\item $X$ is $1/U_{16}(\bar w\wl)$ rounded down to $7$ places. By (E1), $X\le e^{-\bar w\wl}\le e^{-w_+\wl}$.
+\item $K=\kappa\eta e^{-w_+\wl}/(c_1w_+)\ge\kappa\eta X/(c_1\bar w)\ge\underline K$, where $\underline K$ is the last quantity rounded down to $6$ places.
 \item $V$ is $\sum_{k=0}^{25}\underline K^k/k!$ rounded down to $6$ places. By (E2), $e^K\ge e^{\underline K}\ge V$, so $E=\frac{\mb}re^{-K}\le\frac{\mb}{rV}\le\bar E$, where $\bar E$ is $\mb/(rV)$ rounded up to $6$ places.
 \item $\delta=\frac{1-\eta}{1+E}-\frac{c_1^2}4\ge\frac{1-\eta}{1+\bar E}-\frac{c_1^2}4\ge\underline\delta$, with $\underline\delta$ the last quantity rounded down to $6$ places.
-\item By (E3), $\pi^2/\Omega^2<\bar\pi_\Omega:=3.141593^2/\Omega^2$, rounded up to $7$ places.
+\item By (E3), $\pi^2/\wl^2<\bar\pi_{\wl}:=3.141593^2/\wl^2$, rounded up to $7$ places.
 \end{enumerate}
 \begin{table}[!htbp]
 \centering\small\setlength{\tabcolsep}{4.5pt}
-\caption{Rational certificates for Theorem~\ref{thm:pushed}(b). Inputs $(\kappa,\mb,c_1,\eta,\Omega)$ and the conservatively rounded intermediate quantities of steps~1--6 in the proof; the last column is the verified margin $\underline\delta-\bar\pi_\Omega>0$. Here $c_0=2\sqrt{1-\mb}=0.2,\ 0.4,\ 0.774596\ldots$ respectively.}\label{tab:certificates}
+\caption{Rational certificates for Theorem~\ref{thm:pushed}(b). Inputs $(\kappa,\mb,c_1,\eta,\wl)$ and the conservatively rounded intermediate quantities of steps~1--6 in the proof; the last column is the verified margin $\underline\delta-\bar\pi_{\wl}>0$. Here $c_0=2\sqrt{1-\mb}=0.2,\ 0.4,\ 0.774596\ldots$ respectively.}\label{tab:certificates}
 \begin{tabular}{@{}rcccccrr@{}}
 \toprule
-$\kappa$ & $\mb$ & $c_1$ & $\eta$ & $\Omega$ & $\Xi$ & $\bar s$ & $\bar w$\\
+$\kappa$ & $\mb$ & $c_1$ & $\eta$ & $\wl$ & $\Xi$ & $\bar s$ & $\bar w$\\
 \midrule
 $1$ & $0.99$ & $0.2039$ & $0.5$ & $6$ & $0.02157521$ & $0.146886$ & $0.175393$ \\
 $10$ & $0.96$ & $0.4278$ & $0.35$ & $5$ & $0.07901284$ & $0.281093$ & $0.3544465$ \\
@@ -1093,7 +1095,7 @@ $100$ & $0.85$ & $0.7891$ & $0.2$ & $4.5$ & $0.14267881$ & $0.377729$ & $0.58341
 \medskip
 \begin{tabular}{@{}rrrrrrrrr@{}}
 \toprule
-$\kappa$ & $\bar w\Omega$ & $X$ & $\underline K$ & $V$ & $\bar E$ & $\underline\delta$ & $\bar\pi_\Omega$ & margin\\
+$\kappa$ & $\bar w\wl$ & $X$ & $\underline K$ & $V$ & $\bar E$ & $\underline\delta$ & $\bar\pi_{\wl}$ & margin\\
 \midrule
 $1$ & $1.052358$ & $0.3491135$ & $4.880981$ & $131.759856$ & $0.751367$ & $0.275097$ & $0.2741558$ & $9.412\times10^{-4}$\\
 $10$ & $1.7722325$ & $0.1699531$ & $3.922885$ & $50.54606$ & $0.474815$ & $0.39498$ & $0.3947843$ & $1.957\times10^{-4}$\\
@@ -1101,10 +1103,10 @@ $100$ & $2.62536525$ & $0.0724133$ & $3.145857$ & $23.239583$ & $0.243837$ & $0.
 \bottomrule
 \end{tabular}
 \end{table}
-In each row $\underline\delta>\bar\pi_\Omega$ (the margins are $9.4\times10^{-4}$, $1.9\times10^{-4}$ and $1.1\times10^{-4}$, all larger than $10^{-4}$), hence $\delta(c_1)>\pi^2/\Omega^2$; and $c_1\ge c_0$ because $c_0=0.2,\ 0.4,\ 2\sqrt{0.15}=0.774596\ldots$ is smaller than $c_1$. Corollary~\ref{cor:window} gives $\Sset\cap[c_0,c_1]=\emptyset$, and as $\Sset\subset[c_0,\infty)$, $\inf\Sset\ge c_1>c_0$; by Theorem~\ref{thm:closed} the infimum is attained and $c^*>c_1$.
+In each row $\underline\delta>\bar\pi_{\wl}$ (the margins are $9.4\times10^{-4}$, $1.9\times10^{-4}$ and $1.1\times10^{-4}$, all larger than $10^{-4}$), hence $\delta(c_1)>\pi^2/\wl^2$; and $c_1\ge c_0$ because $c_0=0.2,\ 0.4,\ 2\sqrt{0.15}=0.774596\ldots$ is smaller than $c_1$. Corollary~\ref{cor:window} gives $\Sset\cap[c_0,c_1]=\emptyset$, and as $\Sset\subset[c_0,\infty)$, $\inf\Sset\ge c_1>c_0$; by Theorem~\ref{thm:closed} the infimum is attained and $c^*>c_1$.
 \end{proof}
 
-Every entry of Table~\ref{tab:certificates} can be checked by hand from steps 1--6. For convenience, the script \texttt{scripts/verify\_table3.py} in release v1.1.0 of the repository \cite{artifact} recomputes every entry in exact rational arithmetic (Python \texttt{fractions}), applying the rounding directions of steps 1--6 and checking $\bar s^2\ge\Xi$, $c_1\ge c_0$ and $\underline\delta>\bar\pi_\Omega$ for each row. This rational verification is a very small computer-assisted step; for genuine computer-assisted proofs of travelling waves and connecting orbits see, for example, \cite{BCZ,vdBS}.
+Every entry of Table~\ref{tab:certificates} can be checked by hand from steps 1--6. For convenience, the script \texttt{scripts/verify\_table3.py} in release v1.1.0 of the repository \cite{artifact} recomputes every entry in exact rational arithmetic (Python \texttt{fractions}), applying the rounding directions of steps 1--6 and checking $\bar s^2\ge\Xi$, $c_1\ge c_0$ and $\underline\delta>\bar\pi_{\wl}$ for each row. This rational verification is a very small computer-assisted step; for genuine computer-assisted proofs of travelling waves and connecting orbits see, for example, \cite{BCZ,vdBS}.
 
 
 \subsection{A uniform window near \texorpdfstring{$\mb=1$}{m = 1}}
@@ -1114,13 +1116,13 @@ Let $\kappa>0$, $\beta\ge1$ and $\mb\in(0,1)$ with
 \[
 r=1-\mb\le\min\Big\{\frac{1}{16\pi^2\beta^2},\,\frac{\kappa^2}{2048\beta^4}\Big\}.
 \]
-Then every $c\in[c_0,\beta c_0]$ satisfies the hypotheses of Proposition~\ref{prop:window} with $\eta=\frac14$ and $\Omega=2\pi$. Consequently $\Sset(\kappa,\mb)\cap[c_0,\beta c_0]=\emptyset$.
+Then every $c\in[c_0,\beta c_0]$ satisfies the hypotheses of Proposition~\ref{prop:window} with $\eta=\frac14$ and $\wl=2\pi$. Consequently $\Sset(\kappa,\mb)\cap[c_0,\beta c_0]=\emptyset$.
 \end{proposition}
 
 \begin{proof}
 Let $c\in[c_0,\beta c_0]$, so that $4r\le c^2\le4\beta^2r$; in particular $c^2\ge4(1-\eta)r$. Since $\sqrt{c^2-4(1-\eta)r}\le c$, we have $w_+\le c$, and therefore
 \[
-K=\frac{\kappa\eta e^{-w_+\Omega}}{c\,w_+}\ge\frac{\kappa e^{-2\pi c}}{4c^2}\ge\frac{\kappa\,e^{-4\pi\beta\sqrt r}}{16\beta^2r}\ge\frac{\kappa}{16e\beta^2r},
+K=\frac{\kappa\eta e^{-w_+\wl}}{c\,w_+}\ge\frac{\kappa e^{-2\pi c}}{4c^2}\ge\frac{\kappa\,e^{-4\pi\beta\sqrt r}}{16\beta^2r}\ge\frac{\kappa}{16e\beta^2r},
 \]
 where the last step uses $4\pi\beta\sqrt r\le1$, which is the assumption $r\le1/(16\pi^2\beta^2)$. The function $x\mapsto x^{-1/2}\log x$ attains its maximum $2/e$ on $(0,\infty)$ at $x=e^2$, so $\log(2/r)\le\frac{2}{e}\sqrt{2/r}$. The assumption $r\le\kappa^2/(2048\beta^4)$ is equivalent to $\kappa\ge32\sqrt2\,\beta^2\sqrt r$, and hence
 \[
@@ -1128,7 +1130,7 @@ K\ge\frac{\kappa}{16e\beta^2r}\ge\frac{2\sqrt2}{e\sqrt r}\ge\log\frac2r .
 \]
 Thus $e^{-K}\le r/2$ and $E=\frac{\mb}{r}e^{-K}\le\frac{\mb}{2}<\frac12$, so that
 \[
-\delta=\frac{1-\eta}{1+E}-\frac{c^2}{4}>\frac{3/4}{3/2}-\beta^2r\ge\frac12-\frac{1}{16\pi^2}>\frac14=\frac{\pi^2}{\Omega^2}.
+\delta=\frac{1-\eta}{1+E}-\frac{c^2}{4}>\frac{3/4}{3/2}-\beta^2r\ge\frac12-\frac{1}{16\pi^2}>\frac14=\frac{\pi^2}{\wl^2}.
 \]
 Proposition~\ref{prop:window} gives $c\notin\Sset(\kappa,\mb)$.
 \end{proof}
@@ -1402,15 +1404,15 @@ If not, there are $\varepsilon>0$ and $y_k\to\infty$ with $|f'(y_k)|\ge\varepsil
 \end{proof}
 
 \begin{lemma}[Sturm]\label{lem:sturm}
-Let $\Omega>0$, $\alpha\in\R$, let $q$ be continuous on $[\alpha,\alpha+\Omega]$ with $q\ge\pi^2/\Omega^2$, and let $\omega\in C^2([\alpha,\alpha+\Omega])$ satisfy $\omega''+q\omega=0$. Then $\omega$ is not positive on $[\alpha,\alpha+\Omega]$.
+Let $\wl>0$, $\alpha\in\R$, let $q$ be continuous on $[\alpha,\alpha+\wl]$ with $q\ge\pi^2/\wl^2$, and let $\omega\in C^2([\alpha,\alpha+\wl])$ satisfy $\omega''+q\omega=0$. Then $\omega$ is not positive on $[\alpha,\alpha+\wl]$.
 \end{lemma}
 
 \begin{proof}
-Suppose $\omega>0$ there, and put $\psi(y):=\sin\big(\pi(y-\alpha)/\Omega\big)\ge0$, so $\psi''=-(\pi^2/\Omega^2)\psi$, $\psi(\alpha)=\psi(\alpha+\Omega)=0$, $\psi'(\alpha)=\pi/\Omega=-\psi'(\alpha+\Omega)$. Integrating by parts,
+Suppose $\omega>0$ there, and put $\psi(y):=\sin\big(\pi(y-\alpha)/\wl\big)\ge0$, so $\psi''=-(\pi^2/\wl^2)\psi$, $\psi(\alpha)=\psi(\alpha+\wl)=0$, $\psi'(\alpha)=\pi/\wl=-\psi'(\alpha+\wl)$. Integrating by parts,
 \[
-\int_\alpha^{\alpha+\Omega}(\omega''\psi-\omega\psi'')\dd y=\big[\omega'\psi-\omega\psi'\big]_\alpha^{\alpha+\Omega}=\frac\pi \Omega\big(\omega(\alpha)+\omega(\alpha+\Omega)\big)>0,
+\int_\alpha^{\alpha+\wl}(\omega''\psi-\omega\psi'')\dd y=\big[\omega'\psi-\omega\psi'\big]_\alpha^{\alpha+\wl}=\frac\pi \wl\big(\omega(\alpha)+\omega(\alpha+\wl)\big)>0,
 \]
-whereas the left-hand side equals $\int_\alpha^{\alpha+\Omega}\omega\psi\big(\pi^2/\Omega^2-q\big)\dd y\le0$. This is a contradiction.
+whereas the left-hand side equals $\int_\alpha^{\alpha+\wl}\omega\psi\big(\pi^2/\wl^2-q\big)\dd y\le0$. This is a contradiction.
 \end{proof}
 
 \subsection{A Riccati comparison}\label{app:riccati}

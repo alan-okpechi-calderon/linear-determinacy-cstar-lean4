@@ -25,10 +25,10 @@ scripts below are needed to follow them.
 
 | Script | What it does | Run | Needs |
 |---|---|---|---|
-| [`scripts/verify_table3.py`](scripts/verify_table3.py) | Recomputes every entry of **Table 3** (the rational certificates behind Theorem 1.4(b)) in exact rational arithmetic (`fractions.Fraction`). It applies the rounding directions of steps 1–6 in the proof, compares each value digit for digit with the printed table, and checks `sbar^2 >= Xi`, `c1 >= c0` and `delta_lower > pibar_Omega` (printed as `pibar_ell` by the script). Margins: 9.412e-4, 1.957e-4, 1.130e-4. | `python3 scripts/verify_table3.py` | Python 3 (standard library only), under a second |
+| [`scripts/verify_table3.py`](scripts/verify_table3.py) | Recomputes every entry of **Table 3** (the rational certificates behind Theorem 1.4(b)) in exact rational arithmetic (`fractions.Fraction`). It applies the rounding directions of steps 1–6 in the proof, compares each value digit for digit with the printed table, and checks `sbar^2 >= Xi`, `c1 >= c0` and `delta_lower > pibar_W` (printed as `pibar_ell` by the script). Margins: 9.412e-4, 1.957e-4, 1.130e-4. | `python3 scripts/verify_table3.py` | Python 3 (standard library only), under a second |
 | [`scripts/shooting_sanity.py`](scripts/shooting_sanity.py) | Independent double-precision shooting code (**not a proof**). It reproduces representative numerical values of Section 9: `c*(1, 0.9) ~ 0.69250`, `1 - Phi(0.30) ~ 1.30e-4`, `1 - Phi(0.36) ~ 1.79e-3`, and pulled behaviour at `mbar = 52/77, 0.70, 0.75` against pushed behaviour at `mbar = 0.80` (kappa = 1). | `python3 scripts/shooting_sanity.py` | Python 3, numpy, scipy; a few minutes |
 
-Both scripts exit with status 0 when every check passes. In the paper, the Table 3 quantity `Xi = c1^2 - 4(1-eta) r` was called `A` in earlier drafts, and the window length, now `Omega` in the paper, was called `ell` (and earlier `T`).
+Both scripts exit with status 0 when every check passes. In the paper, the Table 3 quantity `Xi = c1^2 - 4(1-eta) r` was called `A` in earlier drafts, and the window length, now the script letter `\mathscr{W}` in the paper, was called `ell` (and earlier `T`).
 
 ## What is formalized
 
