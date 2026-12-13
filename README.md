@@ -13,6 +13,11 @@ which studies travelling waves of the tumour-invasion model of Colson et al. (20
 **Contact:** Okpechicalderon@gmail.com  
 **License:** MIT
 
+## Preprint
+
+- **PDF (40 pages):** [`paper/linear-determinacy-cstar.pdf`](paper/linear-determinacy-cstar.pdf)
+- **LaTeX source:** [`paper/linear-determinacy-cstar.tex`](paper/linear-determinacy-cstar.tex) (with [`paper/regime-diagram.pdf`](paper/regime-diagram.pdf))
+
 ## What is formalized
 
 This is a **partial** formalization. It machine-checks the algebraic, logical and

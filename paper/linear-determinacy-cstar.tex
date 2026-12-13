@@ -1,0 +1,1437 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\mb}{\bar m}
+\newcommand{\lb}{\bar\ell}
+\newcommand{\nup}{\overline{n}}
+\newcommand{\nlo}{\underline{n}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Sset}{\mathcal{S}}
+
+\title{\textbf{Linear determinacy of the minimal wave speed\\ in a model of tumour invasion with\\ degenerate, cross-dependent diffusion}}
+\author{Alan Okpechi Calder\'on\\[2pt]
+\small Independent Researcher\\
+\small Correspondence: \texttt{Okpechicalderon@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We study travelling waves of the tumour-invasion model of Colson et al.\ (2021), $N_t=((1-M)N_x)_x+N(1-N)$, $M_t=-\kappa MN$, that connect the invaded state to unmodified extracellular matrix of density $\mb\in(0,1)$. We prove that no weak travelling wave is slower than $c_0=2\sqrt{1-\mb}$, and that for every admissible speed the wave is unique up to translation, smooth and monotone. Writing the matrix density as a functional of the cell density gives a scalar equation with a monotone nonlocal reaction term; a monotone iteration with explicit upper and lower solutions then yields a wave of speed $c_0$ whenever $\mb<2/(\kappa+2)$, and, with a quadratically corrected upper solution, whenever $\mb\le\mb^\#(\kappa):=52/(25\kappa+52)$, a bound that exceeds $2/(\kappa+2)$ for every $\kappa>0$. A comparison argument in phase space shows that the set of admissible speeds can only grow as $\mb$ increases. Together these give: if $\mb\le\mb^\#(\kappa)$, waves exist exactly for the speeds $c\ge c_0$, so the minimal speed equals the linear spreading speed; this contains the existence and uniqueness assertions of a conjecture of Colson et al., which concerns $\mb\le1/(\kappa+1)$. For every $\mb\in(0,1)$, waves exist for all $c>\max\{c_0,2\sqrt{\kappa/(\kappa+2)}\}$, where $2\sqrt{\kappa/(\kappa+2)}<2$. The set of admissible speeds is closed in $(0,\infty)$, so for $\mb<1$ a minimal speed $c^*$ always exists. Linear determinacy does fail for larger $\mb$: for every $\kappa>0$ there is an explicit $\mb_1(\kappa)<1$ such that $c^*>c_0$ whenever $\mb\ge\mb_1(\kappa)$, and $c^*/c_0\to\infty$ as $\mb\uparrow1$; $c^*>c_0$ is also verified, in rational arithmetic, at three explicit parameter points. Consequently the transition value $\mb_{pp}(\kappa)$ from pulled to pushed fronts (the infimum of the far-field densities at which $c^*>c_0$) satisfies $52/(25\kappa+52)\le\mb_{pp}(\kappa)<\mb_1(\kappa)$, so it lies strictly above $2/(\kappa+2)$ for every $\kappa>0$. The minimal speed is non-increasing and right-continuous in $\mb$, and nevertheless $c^*\to0$ as $\mb\uparrow1$. No weak travelling wave has speed $c\le0$. For a fully degenerate matrix ($\mb=1$) we prove that for every $c>0$ there is exactly one weak travelling wave up to translation; it is smooth and positive, so there are no sharp fronts, and it is the limit of the waves of speed $c$ as $\mb\uparrow1$. Whether the set of admissible speeds is an interval for large $\mb$, where exactly in $[\mb^\#(\kappa),\mb_1(\kappa))$ the transition from pulled to pushed fronts lies, and the long-time dynamics of the model remain open.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} travelling waves; tumour invasion; degenerate cross-diffusion; minimal wave speed; linear determinacy; pushed fronts; monotone iteration; phase-plane comparison; uniqueness of travelling waves.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 35C07 (primary); 35K57, 35K65, 34B40, 34C37, 92C17 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+Colson et al.\ \cite{CSBML} introduced the minimal model
+\begin{equation}\label{eq:model}
+\frac{\partial N}{\partial t}=\frac{\partial}{\partial x}\Big[(1-M)\frac{\partial N}{\partial x}\Big]+N(1-N),\qquad
+\frac{\partial M}{\partial t}=-\kappa MN,
+\end{equation}
+for the invasion of healthy tissue by a tumour. Here $N(x,t)$ is the tumour-cell density, $M(x,t)$ the density of extracellular matrix (ECM), both scaled to carrying capacity, and $\kappa>0$ measures the rate at which tumour cells degrade the matrix. Cells move only into space not occupied by matrix, so the diffusion coefficient $1-M$ degenerates where $M=1$. Models of this cross-dependent type go back to Gatenby and Gawlinski \cite{GG}.
+
+We consider travelling waves $N(x,t)=N(\xi)$, $M(x,t)=M(\xi)$, $\xi=x-ct$, that connect the invaded state $(N,M)=(1,0)$ behind the front to tissue with matrix density $\mb\in(0,1)$ ahead of it. Colson et al.\ desingularise the travelling-wave equations, construct waves by a shooting argument for all speeds $c\ge2$, and show that waves arising from their shooting construction cannot be slower than $c_0:=2\sqrt{1-\mb}$. In analogy with the Fisher--KPP equation \cite{Fisher,KPP,AW}, whose reaction term $(1-\mb)n(1-n)$ governs the leading edge of the present problem, they conjectured \cite[Conjecture~1]{CSBML} that for $\mb\le 1/(\kappa+1)$ waves exist for every speed $c\ge c_0$ and are unique, the critical one corresponding to a distinguished value of their shooting parameter. They further suggested that for $\mb>1/(\kappa+1)$ the minimal speed lies strictly between $c_0$ and $2$, that is, that the front becomes \emph{pushed}: the minimal speed exceeds the linear spreading speed, a possibility identified for scalar reaction--diffusion equations by Hadeler and Rothe \cite{HR} (see \cite{vS} for a review of pulled and pushed fronts).
+
+Let $\Sset(\kappa,\mb)$ denote the set of speeds $c>0$ for which a weak travelling wave exists (Definition~\ref{def:weak}), and put
+\[
+c_\kappa:=2\sqrt{\frac{\kappa}{\kappa+2}}\in(0,2).
+\]
+Our results are as follows.
+
+\begin{theorem}\label{thm:main}
+Let $\kappa>0$ and $\mb\in(0,1)$, and set $c_0=2\sqrt{1-\mb}$.
+\begin{enumerate}
+\item[(i)] $\Sset(\kappa,\mb)\subset[c_0,\infty)$.
+\item[(ii)] If $\mb\le\hat m<1$, then $\Sset(\kappa,\mb)\subset\Sset(\kappa,\hat m)$.
+\item[(iii)] $(\max\{c_0,c_\kappa\},\infty)\subset\Sset(\kappa,\mb)$.
+\item[(iv)] If $\mb\le2/(\kappa+2)$, then $\Sset(\kappa,\mb)=[c_0,\infty)$.
+\item[(v)] For every $c\in\Sset(\kappa,\mb)$ the weak travelling wave of speed $c$ is unique up to translation. It is of class $C^\infty$ and satisfies $0<N<1$, $N'<0$, $0<M<\mb$ and $M'>0$.
+\item[(vi)] $\Sset(\kappa,\mb)$ is closed in $(0,\infty)$. Hence the minimal wave speed $c^*(\kappa,\mb):=\min\Sset(\kappa,\mb)$ exists, and $c^*\ge c_0$.
+\end{enumerate}
+\end{theorem}
+
+Since $c_0\ge c_\kappa$ exactly when $\mb\le2/(\kappa+2)$ (Appendix~\ref{app:elem}), parts (i), (iii), (iv) and (vi) give the following picture.
+
+\begin{corollary}\label{cor:large}
+If $\mb\le2/(\kappa+2)$, the minimal wave speed is the linear spreading speed: $\min\Sset(\kappa,\mb)=c_0$, and waves exist for every $c\ge c_0$. If $\mb>2/(\kappa+2)$, then $(c_\kappa,\infty)\subset\Sset(\kappa,\mb)\subset[c_0,\infty)$, the minimal speed $c^*=\min\Sset(\kappa,\mb)$ exists, and $c_0\le c^*\le c_\kappa<2$.
+\end{corollary}
+
+Since $1/(\kappa+1)<2/(\kappa+2)$, Theorem~\ref{thm:main} contains the existence and uniqueness assertions of \cite[Conjecture~1]{CSBML} on its full stated range, and extends them to the larger range $\mb<2/(\kappa+2)$. In particular, on the band $1/(\kappa+1)<\mb\le2/(\kappa+2)$, and by Theorem~\ref{thm:beyond} below on the larger band $1/(\kappa+1)<\mb\le\mb^\#(\kappa)$, the front is not pushed: the minimal speed exists and equals $c_0$. The threshold $2/(\kappa+2)$ of part (iv) is not sharp: Theorem~\ref{thm:beyond} below shows that $\Sset(\kappa,\mb)=[c_0,\infty)$ for all $\mb\le\mb^\#(\kappa):=52/(25\kappa+52)$, and $\mb^\#(\kappa)>2/(\kappa+2)$ for every $\kappa>0$. For $\mb>2/(\kappa+2)$ we show that a minimal speed exists and obtain the explicit upper bound $c_\kappa<2$ for it, which improves the bound $2$ that follows from \cite[Lemma~3.12]{CSBML}; for $\mb\ge\mb^\#(\kappa)$ it is sharpened to $c^*\le c^\#(\kappa)<c_\kappa$ in Corollary~\ref{cor:beyond}(c). Proposition~\ref{prop:boundary} identifies the critical wave with the boundary of the set of non-overshooting trajectories in our parametrisation of the unstable manifold, which is the analogue of the last assertion of \cite[Conjecture~1]{CSBML}.
+
+Three further results concern the range of $\mb$ not covered by the linear-determinacy statement. The first is that waves never move backwards, and that for a fully degenerate matrix ($\mb=1$, the case treated in \cite{CSBML} by a shooting argument) there is exactly one wave for every positive speed. Our proof of the case $\mb=1$ is self-contained and does not use \cite[Theorem~3.10]{CSBML}.
+
+\begin{theorem}[Forward motion; the case $\mb=1$]\label{thm:deg}
+Let $\kappa>0$.
+\begin{enumerate}
+\item[(i)] Let $\mb\in(0,1]$. If $(N,M,c)$ satisfies items~1 and~2 of Definition~\ref{def:weak} and the far-field conditions \eqref{eq:far} with $(0,\mb)$ as the right-hand limit, then $c>0$.
+\item[(ii)] Let $\mb=1$. For every $c>0$ there is a weak travelling wave of speed $c$ between $(1,0)$ and $(0,1)$, and it is unique up to translation. It is of class $C^\infty$ and satisfies $0<N<1$, $N'<0$, $0<M<1$ and $M'>0$ on $\R$; in particular there are no sharp fronts. Moreover
+\[
+\lim_{\xi\to\infty}\frac{N'(\xi)}{N(\xi)}=-\frac1c,\qquad \lim_{\xi\to\infty}\frac{1-M(\xi)}{N(\xi)}=\kappa .
+\]
+\end{enumerate}
+Consequently the set $\Sset(\kappa,1)$ of speeds of weak travelling waves between $(1,0)$ and $(0,1)$ equals $(0,\infty)$; the linear speed $c_0=2\sqrt{1-\mb}=0$ is its infimum but is not attained, and there is no minimal speed.
+\end{theorem}
+
+Part (i) is proved in Section~\ref{sec:equivalence} (Proposition~\ref{prop:forward-moving}) and part (ii) in Section~\ref{sec:degenerate}. The second result shows that linear determinacy fails for every $\kappa$ once the matrix is dense enough.
+
+\begin{theorem}[Pushed fronts]\label{thm:pushed}
+Let $\kappa>0$.
+\begin{enumerate}
+\item[(a)] Let $\beta\ge1$ and $\mb\in(0,1)$ with $1-\mb\le\min\{1/(16\pi^2\beta^2),\,\kappa^2/(2048\beta^4)\}$. Then $\Sset(\kappa,\mb)\cap[c_0,\beta c_0]=\emptyset$, so $c^*(\kappa,\mb)>\beta c_0$. In particular, with
+\[
+\mb_1(\kappa):=1-\min\Big\{\frac{1}{16\pi^2},\,\frac{\kappa^2}{2048}\Big\},
+\]
+one has $c^*(\kappa,\mb)>c_0$ for every $\mb\in[\mb_1(\kappa),1)$, and for these $\mb$
+\[
+c^*(\kappa,\mb)>\min\Big\{\frac1{2\pi},\,\Big(\frac{\kappa}{8\sqrt2}\Big)^{1/2}(1-\mb)^{1/4}\Big\};
+\]
+moreover $c^*(\kappa,\mb)/c_0\to\infty$ as $\mb\uparrow1$.
+\item[(b)] Let $(\kappa,\mb)$ be one of $(1,0.99)$, $(10,0.96)$, $(100,0.85)$, for which $c_0=0.2,\ 0.4,\ 0.774596\ldots$ respectively, and let $c_1=0.2039,\ 0.4278,\ 0.7891$ respectively. Then $\Sset(\kappa,\mb)\cap[c_0,c_1]=\emptyset$, so $c^*(\kappa,\mb)>c_1>c_0$.
+\end{enumerate}
+\end{theorem}
+
+Both parts rest on a window criterion for non-existence, Proposition~\ref{prop:window}, which holds for all $(\kappa,\mb,c)$; part~(a) follows from a uniform choice of its parameters (Proposition~\ref{prop:uniform}), and part~(b) from an explicit verification in rational arithmetic at three points, which is sharper there than the bound of part~(a). The third result describes the minimal speed as a function of $\mb$.
+
+\begin{theorem}[The minimal speed as a function of $\mb$]\label{thm:struct}
+Let $\kappa>0$.
+\begin{enumerate}
+\item[(a)] If $\mb_j,\mb\in(0,1)$, $\mb_j\to\mb$, $c_j\in\Sset(\kappa,\mb_j)$ and $c_j\to c\in(0,\infty)$, then $c\in\Sset(\kappa,\mb)$.
+\item[(b)] The function $\mb\mapsto c^*(\kappa,\mb)$ is non-increasing and right-continuous on $(0,1)$. The set $\Lambda(\kappa):=\{\mb\in(0,1):c^*(\kappa,\mb)=c_0\}$ of far-field densities with linear determinacy is relatively closed in $(0,1)$; it contains $(0,\mb^\#(\kappa)]$, where $\mb^\#(\kappa)=52/(25\kappa+52)>2/(\kappa+2)$, and is disjoint from $[\mb_1(\kappa),1)$. Hence $\mb_{pp}(\kappa):=\inf\big((0,1)\setminus\Lambda(\kappa)\big)$ satisfies $52/(25\kappa+52)\le\mb_{pp}(\kappa)<\mb_1(\kappa)$, and $\mb_{pp}(\kappa)\in\Lambda(\kappa)$.
+\item[(c)] For every $c>0$ there is $\mb_c<1$ such that $c\in\Sset(\kappa,\mb)$ for all $\mb\in[\mb_c,1)$. In particular $c^*(\kappa,\mb)\to0$ as $\mb\uparrow1$. Moreover, as $\mb\uparrow1$ the waves of speed $c$ converge, in the desingularised variable and locally uniformly, to the wave of speed $c$ for $\mb=1$ given by Theorem~\ref{thm:deg}(ii).
+\item[(d)] For $c\in(0,2)$ let $\Phi(c):=\min\{\mb\in(0,1):c\in\Sset(\kappa,\mb)\}$. The minimum exists, $1-c^2/4\le\Phi(c)<1$, and $c\in\Sset(\kappa,\mb)$ if and only if $\mb\ge\Phi(c)$. The function $\Phi$ is lower semicontinuous; $\Phi(c)=1-c^2/4$ for $c\in[c^\#(\kappa),2)$, where $c^\#(\kappa):=2\sqrt{25\kappa/(25\kappa+52)}<c_\kappa$, and $\Phi(c)>2/(\kappa+2)$ for $c<c_\kappa$. The set $\Sset(\kappa,\mb)$ equals $[c^*(\kappa,\mb),\infty)$ for every $\mb\in(0,1)$ if and only if $\Phi$ is non-increasing on $(0,c^\#(\kappa)]$. Finally $1-\Phi(c)<128c^4/\kappa^2$ for $0<c\le\min\{1/(2\pi),\kappa/(16\sqrt2)\}$.
+\end{enumerate}
+\end{theorem}
+
+Parts (a), (b) and (d) are proved in Section~\ref{sec:closed} (part (d) is Proposition~\ref{prop:Phi}), using Theorem~\ref{thm:beyond} and Corollary~\ref{cor:beyond} for the quantities $\mb^\#(\kappa)$ and $c^\#(\kappa)$, and part (c) in Section~\ref{sec:degenerate}. Theorems~\ref{thm:pushed}(a) and~\ref{thm:struct}(c) together show that as $\mb\uparrow1$ the minimal speed tends to $0$, but much more slowly than the linear speed: $c_0\ll c^*\to0$. Section~\ref{sec:pushed} also reports numerical shooting results, clearly labelled as such, which place the transition from pulled to pushed fronts at $\mb\approx0.7655$ for $\kappa=1$; this value is not proved, whereas the bound $\mb_{pp}(\kappa)\ge\mb^\#(\kappa)>2/(\kappa+2)$ is.
+
+\paragraph{Method.} The proof has two independent halves. The first produces a wave of speed exactly $c_0$. The ECM equation can be integrated explicitly: in the desingularised variable of \cite{CSBML} the logit of $m$ is an affine function of $\int_z^\infty n$. This reduces the problem to a single equation $n''+cn'+F[n]=0$ in which $F$ depends on $n$ through a nonlocal term that is \emph{monotone} in the cooperative direction: more cells ahead of a point mean less matrix there and hence faster local growth. Existence then follows from a monotone iteration between explicit upper and lower solutions. In the moving frame the nonlocal term is an infinite distributed delay, so the classical finite-delay theorems of Wu and Zou \cite{WZ} and Ma \cite{Ma} do not apply verbatim; infinite-delay variants exist \cite{WLR}, but we give a short self-contained argument.
+
+The second half is a continuation argument at \emph{fixed speed}, in the far-field density. The waves of a given speed $c$ are trajectories in the two-dimensional unstable manifold of the invaded state, a one-parameter family modulo translation. Eliminating the travelling coordinate in favour of $s=1-n$ turns the system into a planar non-autonomous system for $(-n',\operatorname{logit} m)$ that is cooperative after a change of sign, and an elementary comparison lemma (Lemma~\ref{lem:compare}) orders the whole family. It shows that the far-field density is a strictly increasing function of the parameter, which gives uniqueness, and that once one non-overshooting trajectory exists all higher ones do not overshoot, which, together with a continuity argument, gives part (ii). The idea of varying the shooting parameter at fixed speed is that of \cite[Remark~3.4 and Lemma~3.12]{CSBML}; our proof is self-contained, and its key step, the comparison in the variables $(s,-n',\operatorname{logit}m)$, is different from theirs. Part (iii) then follows by combining (ii) with the critical wave of the first half at the far-field density $1-c^2/4$, at which $c$ is the linear speed.
+
+\paragraph{Where the threshold comes from.} In the leading edge, where $n$ is small and $m$ is close to $\mb$, one has $F[n]\approx rn+r\big(\tfrac{\kappa\mb}{c}\int_z^\infty n-n\big)n$ with $r=1-\mb$. The first correction is a positive, nonlocal contribution generated by the degradation of matrix ahead of the front; it competes with the logistic loss $-rn^2$. At $c=c_0$ the critical tail $n\sim ze^{-c_0z/2}$ gives $\int_z^\infty n\approx 2n/c_0$, and the logistic loss dominates exactly when $\kappa\mb<2r$, that is, $\mb<2/(\kappa+2)$. This is the threshold in Theorem~\ref{thm:main}(iv). It is a threshold for the barrier at the critical speed, not for linear determinacy itself. Theorem~\ref{thm:beyond} shows that a quadratically corrected upper solution, which gains a margin of order $n^2$ in the leading edge, extends linear determinacy to all $\mb\le\mb^\#(\kappa)=52/(25\kappa+52)>2/(\kappa+2)$, so the transition from pulled to pushed fronts occurs strictly above $2/(\kappa+2)$ for every $\kappa>0$; Section~\ref{sec:pushed} shows that linear determinacy fails for some larger $\mb$, and numerical shooting places the transition higher still (about $0.7655$ for $\kappa=1$, against $52/77\approx0.675$ and $2/3$).
+
+\paragraph{Organisation.} Section~\ref{sec:prelim} recalls the model, the weak formulation and the desingularised system, and derives the scalar nonlocal problem. Section~\ref{sec:iteration} develops the monotone iteration, and Section~\ref{sec:barriers} constructs upper and lower solutions, including (Section~\ref{sec:beyond}) the corrected upper solution that gives linear determinacy beyond $2/(\kappa+2)$. Section~\ref{sec:equivalence} proves the equivalence between solutions of the reduced problem and weak travelling waves, together with non-existence below $c_0$. Section~\ref{sec:shooting} contains the continuation argument and the uniqueness theorem, and Section~\ref{sec:proofs} completes the proofs of Theorem~\ref{thm:main}(i)--(v). Section~\ref{sec:closed} proves that the set of speeds is closed, also jointly in $(\mb,c)$, which completes Theorem~\ref{thm:main}(iv) and~(vi) and proves Theorem~\ref{thm:struct}(a),(b). Section~\ref{sec:pushed} proves Theorem~\ref{thm:pushed} and reports numerical shooting results. Section~\ref{sec:degenerate} treats the fully degenerate case $\mb=1$ and the limit $\mb\uparrow1$, proving Theorem~\ref{thm:deg}(ii) and Theorem~\ref{thm:struct}(c). Section~\ref{sec:discussion} lists the problems that remain open. Routine algebraic and calculus estimates are collected in Appendix~\ref{app:tech}, and Appendix~\ref{app:lean} describes the companion Lean development.
+
+\paragraph{Formalization.} A companion development in Lean~4 \cite{Lean4} (toolchain v4.33.1) with the Mathlib library \cite{mathlib} (release tag v4.33.1) formalizes the algebraic, logical and rational-certificate steps of the proof spine of this paper. Of the 214 declarations audited with \texttt{\#print axioms}, 138 depend only on Lean's three standard axioms, and no custom axiom occurs; these include the core inequality of Theorem~\ref{thm:beyond}, Proposition~\ref{prop:uniform}, and the rational inequalities behind the three certificates of Theorem~\ref{thm:pushed}(b). The deep ODE and PDE analytic steps (among them the monotone iteration, the barriers, the equivalence with weak travelling waves, the window criterion, the continuation and closedness arguments and the case $\mb=1$) are not formalized: they are stated in Lean and left as 15 explicit \texttt{sorry} placeholders, all in the file \texttt{Deep.lean}, and the remaining 76 audited declarations depend on at least one of them. Thus the Lean development is a partial formalization, and the proofs in this paper do not depend on it. Appendix~\ref{app:lean} gives the toolchain, the build and audit results and the correspondence between results of the paper and Lean declarations; the complete Lean sources are publicly available as release v1.0.0 (commit \texttt{9afffb3}) of the repository \cite{artifact}. The rational-arithmetic verification in Section~\ref{sec:pushed} is a very small computer-assisted step; for genuine computer-assisted proofs of travelling waves and connecting orbits see, for example, \cite{BCZ,vdBS}.
+
+\paragraph{Notation and parameter ranges.} Table~\ref{tab:notation} collects the speeds, thresholds and sets used throughout, Table~\ref{tab:regimes} states for each range of $\mb$ what is proved and where, and Figure~\ref{fig:regime} shows the proved pulled and pushed regions in the $(\kappa,\mb)$-plane. All results assume $\kappa>0$; boundary values and limits ($\kappa\downarrow0$, $\kappa\to\infty$, $\mb\in\{0,1\}$, $c\downarrow0$) are discussed in Section~\ref{sec:discussion}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Notation, for fixed $\kappa>0$. The quantities in the first block depend on $\mb\in(0,1)$, those in the second only on $\kappa$.}\label{tab:notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Definition & Introduced in\\
+\midrule
+$r,\ \lambda$ & $r=1-\mb$, $\lambda=\sqrt r$ & Section~\ref{sec:prelim}\\
+$c_0$ & $2\sqrt{1-\mb}$, the linear spreading speed & Section~\ref{sec:intro}\\
+$\Sset(\kappa,\mb)$ & set of speeds $c>0$ of weak travelling waves & Definition~\ref{def:weak}\\
+$c^*(\kappa,\mb)$ & $\min\Sset(\kappa,\mb)$, the minimal speed & Theorem~\ref{thm:main}(vi)\\
+\midrule
+$c_\kappa$ & $2\sqrt{\kappa/(\kappa+2)}\in(0,2)$ & Section~\ref{sec:intro}\\
+$\mb^\#(\kappa)$ & $52/(25\kappa+52)\in\big(2/(\kappa+2),1\big)$ & Theorem~\ref{thm:beyond}\\
+$c^\#(\kappa)$ & $2\sqrt{1-\mb^\#(\kappa)}=2\sqrt{25\kappa/(25\kappa+52)}<c_\kappa$ & Theorem~\ref{thm:beyond}\\
+$\mb_1(\kappa)$ & $1-\min\{1/(16\pi^2),\,\kappa^2/2048\}$ & Theorem~\ref{thm:pushed}(a)\\
+$\Lambda(\kappa)$ & $\{\mb\in(0,1):c^*(\kappa,\mb)=c_0\}$, linear determinacy & Theorem~\ref{thm:struct}(b)\\
+$\mb_{pp}(\kappa)$ & $\inf\big((0,1)\setminus\Lambda(\kappa)\big)$, pulled-to-pushed transition & Theorem~\ref{thm:struct}(b)\\
+$\Phi(c)$ & $\min\{\mb\in(0,1):c\in\Sset(\kappa,\mb)\}$, for $0<c<2$ & Theorem~\ref{thm:struct}(d)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{What is proved, for fixed $\kappa>0$, in each range of the far-field density $\mb$.}\label{tab:regimes}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Range of $\mb$ & Result & Reference\\
+\midrule
+$0<\mb<1$ & $\Sset\subset[c_0,\infty)$, closed in $(0,\infty)$; $[\max\{c_0,c^\#(\kappa)\},\infty)\subset\Sset$; $\Sset(\kappa,\mb)$ increases with $\mb$; each wave is unique up to translation, smooth and monotone & Theorem~\ref{thm:main}, Corollary~\ref{cor:beyond}(c)\\
+$0<\mb\le2/(\kappa+2)$ & $\Sset=[c_0,\infty)$, $c^*=c_0$ (pulled) & Theorem~\ref{thm:main}(iv)\\
+$2/(\kappa+2)<\mb\le\mb^\#(\kappa)$ & $\Sset=[c_0,\infty)$, $c^*=c_0$ (pulled) & Theorem~\ref{thm:beyond}\\
+$\mb^\#(\kappa)<\mb<\mb_1(\kappa)$ & open in general; $c_0\le c^*\le c^\#(\kappa)<c_\kappa$; $c^*>c_0$ at $(\kappa,\mb)=(1,0.99)$, $(10,0.96)$, $(100,0.85)$ & Corollary~\ref{cor:beyond}(c), Theorem~\ref{thm:pushed}(b)\\
+$\mb_1(\kappa)\le\mb<1$ & $c^*>c_0$ (pushed); $c^*/c_0\to\infty$ and $c^*\to0$ as $\mb\uparrow1$ & Theorems~\ref{thm:pushed}(a), \ref{thm:struct}(c)\\
+$\mb=1$ & $\Sset=(0,\infty)$, no minimal speed; exactly one wave for each $c>0$, smooth and positive & Theorem~\ref{thm:deg}(ii)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{regime-diagram.pdf}
+\caption{Proved regimes for $\kappa>0$: (a) in the $(\kappa,\mb)$-plane; (b) with $1-\mb$ on a logarithmic scale, which resolves the region near $\mb=1$. Blue: $\mb\le\mb^\#(\kappa)=52/(25\kappa+52)$, where $\Sset(\kappa,\mb)=[c_0,\infty)$ and the front is pulled (Theorem~\ref{thm:beyond}). Dashed: the barrier threshold $2/(\kappa+2)$ of Theorem~\ref{thm:main}(iv), which lies below $\mb^\#(\kappa)$ by less than $0.01$ and is nearly indistinguishable at this scale. Orange: $\mb\ge\mb_1(\kappa)$, where $c^*>c_0$ and the front is pushed (Theorem~\ref{thm:pushed}(a)). Circles: the three points of Theorem~\ref{thm:pushed}(b), where $c^*>c_0$ is verified in rational arithmetic. Grey: the open band; the transition value $\mb_{pp}(\kappa)$ lies in $[\mb^\#(\kappa),\mb_1(\kappa))$ (Theorem~\ref{thm:struct}(b)). The fully degenerate case $\mb=1$ (top edge in (a)) is covered by Theorem~\ref{thm:deg}(ii).}\label{fig:regime}
+\end{figure}
+
+\section{Preliminaries and the desingularised system}\label{sec:prelim}
+
+Throughout, $\kappa>0$ and $\mb\in(0,1)$ are fixed and
+\[
+r:=1-\mb,\qquad \lambda:=\sqrt r,\qquad c_0:=2\lambda=2\sqrt{1-\mb},\qquad \lb:=\log\frac{\mb}{1-\mb},\qquad \sigma(x):=\frac{1}{1+e^{-x}}.
+\]
+Substituting $N(x,t)=N(\xi)$, $M(x,t)=M(\xi)$, $\xi=x-ct$, into \eqref{eq:model} gives
+\begin{equation}\label{eq:tw}
+\big((1-M)N'\big)'+cN'+N(1-N)=0,\qquad cM'=\kappa MN,
+\end{equation}
+which we supplement with the far-field conditions
+\begin{equation}\label{eq:far}
+\lim_{\xi\to-\infty}(N,M)(\xi)=(1,0),\qquad \lim_{\xi\to+\infty}(N,M)(\xi)=(0,\mb).
+\end{equation}
+
+\begin{definition}[cf.\ {\cite[Definition~2.1]{CSBML}}]\label{def:weak}
+A triple $(N,M,c)$ with $c\in\R$ is a \emph{weak travelling wave} if
+\begin{enumerate}
+\item $N,M\in C(\R;[0,1])$, $N$ is locally absolutely continuous, and $(1-M)N'\in L^2(\R)$;
+\item for all $\phi,\psi\in C^1(\R)$ with compact support,
+\begin{align}
+\int_\R\Big\{\big[cN+(1-M)N'\big]\phi'-(1-N)N\phi\Big\}\dd\xi&=0,\label{eq:weakN}\\
+\int_\R M\,\big\{c\,\psi'+\kappa N\psi\big\}\dd\xi&=0;\label{eq:weakM}
+\end{align}
+\item the far-field conditions \eqref{eq:far} hold.
+\end{enumerate}
+We write $\Sset=\Sset(\kappa,\mb)$ for the set of $c>0$ for which a weak travelling wave exists; by Proposition~\ref{prop:forward-moving} no weak travelling wave has $c\le0$, so restricting to $c>0$ loses nothing.
+\end{definition}
+
+\subsection{The desingularised system}
+Following \cite{CSBML}, introduce a new independent variable $y$ through $\dd\xi/\dd y=1-M$ and write $n(y)=N(\xi)$, $m(y)=M(\xi)$ and $p=n'$, where from now on a prime on $n$, $p$ or $m$ denotes differentiation with respect to $y$. Formally, \eqref{eq:tw} becomes
+\begin{equation}\label{eq:desing}
+n'=p,\qquad p'=-cp-n(1-n)(1-m),\qquad m'=\frac{\kappa}{c}\,m(1-m)\,n.
+\end{equation}
+This is the desingularised system of \cite[(2.11)]{CSBML}. The rigorous correspondence between \eqref{eq:desing} and Definition~\ref{def:weak} is established in Section~\ref{sec:equivalence}; it is a genuine change of variables because, along every travelling wave with $\mb\in(0,1)$, $M\le\mb<1$ (the fully degenerate case $\mb=1$ is treated separately in Section~\ref{sec:degenerate}).
+
+\subsection{Reduction to a scalar nonlocal equation}
+For $c>0$ and $0<m<1$ the third equation in \eqref{eq:desing} reads $(\log\frac{m}{1-m})'=\frac{\kappa}{c}n$. Imposing $m(+\infty)=\mb$ gives
+\begin{equation}\label{eq:logit}
+m(z)=\sigma\Big(\lb-\frac{\kappa}{c}\int_z^\infty n(s)\dd s\Big).
+\end{equation}
+This motivates the following notation. Call a measurable function $u:\R\to[0,1]$ \emph{admissible} if $\int_z^\infty u<\infty$ for every $z\in\R$, and set
+\begin{equation}\label{eq:F}
+I_u(z):=\int_z^\infty u(s)\dd s,\qquad m_u:=\sigma\Big(\lb-\frac{\kappa}{c}I_u\Big),\qquad F[u]:=u(1-u)(1-m_u).
+\end{equation}
+A bounded admissible $C^2$ function $n$ with values in $[0,1]$ then gives a solution $(n,n',m_n)$ of \eqref{eq:desing} with $m_n(+\infty)=\mb$ if and only if it solves the \emph{reduced problem}
+\begin{equation}\label{eq:reduced}
+n''+cn'+F[n]=0\quad\text{on }\R .
+\end{equation}
+
+\begin{lemma}\label{lem:F}
+Let $u,v$ be admissible.
+\begin{enumerate}
+\item[(a)] $m_u$ is continuous, nondecreasing, and $0<m_u\le\mb$. If $v\le u$, then $m_u\le m_v$.
+\item[(b)] $r\,u(1-u)\le F[u]\le u(1-u)$.
+\item[(c)] With $s_u:=\frac{\kappa}{c}I_u$ one has $\dfrac{\mb-m_u}{1-m_u}=\mb\big(1-e^{-s_u}\big)$. Consequently, at any point where $u>0$,
+\[
+F[u]\le r\,u\iff \mb\big(1-e^{-s_u}\big)\le u,
+\]
+and a sufficient condition for $F[u]\le ru$ is $\dfrac{\kappa\mb}{c}\,I_u\le u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $I_u$ is continuous, nonincreasing and nonnegative, and $\sigma$ is increasing with $\sigma(\lb)=\mb$; if $v\le u$ then $I_v\le I_u$. (b) follows from $0<m_u\le\mb$. (c) The identity and the equivalence are elementary algebra, carried out in Appendix~\ref{app:F}. The last assertion follows from $1-e^{-s}\le s$.
+\end{proof}
+
+It is convenient to introduce the linear operator and the residual
+\begin{equation}\label{eq:L}
+\mathcal L[w]:=w''+cw'+rw,\qquad \mathcal R[w]:=w''+cw'+F[w]=\mathcal L[w]-\big(rw-F[w]\big).
+\end{equation}
+For $\mu\in\R$, $\mathcal L[e^{-\mu z}]=P(\mu)e^{-\mu z}$ with $P(\mu):=\mu^2-c\mu+r$. For $c>c_0$ we write $\lambda_\mp=\frac12\big(c\mp\sqrt{c^2-4r}\big)$ for the roots of $P$, so that $0<\lambda_-<c/2<\lambda_+$ and $P<0$ on $(\lambda_-,\lambda_+)$. A direct computation (Lemma~\ref{lem:roots} in Appendix~\ref{app:roots}) gives
+\begin{equation}\label{eq:clm}
+c\lambda_-(c)=\frac{2r}{1+\sqrt{1-4r/c^2}},
+\end{equation}
+which decreases strictly from $2r$ (as $c\downarrow c_0$) to $r$ (as $c\to\infty$).
+
+\section{Monotone iteration and functional-analytic framework}\label{sec:iteration}
+
+Fix $c>0$ and set $\beta:=1$. Let $\mu_-<0<\mu_+$ be the roots of $\mu^2+c\mu-\beta=0$, and define
+\begin{equation}\label{eq:G}
+G(y):=\frac{1}{\mu_+-\mu_-}\begin{cases}e^{\mu_-y},&y\ge0,\\ e^{\mu_+y},&y<0.\end{cases}
+\end{equation}
+Then $G>0$, $G$ is Lipschitz, $G\in L^1(\R)$ with $\int_\R G=1/\beta$ (since $\mu_+\mu_-=-\beta$), $G''+cG'-\beta G=0$ on $\R\setminus\{0\}$, and $G'$ has a single jump, $G'(0^+)-G'(0^-)=-1$. Thus $G$ is the bounded Green's function of $-\big(\frac{\dd^2}{\dd y^2}+c\frac{\dd}{\dd y}-\beta\big)$.
+
+\subsection{Function space and operator}
+Let $\nlo\le\nup$ be admissible functions; they will be the lower and upper solutions constructed in Section~\ref{sec:barriers}. The working set is the order interval
+\[
+X:=\{u:\R\to\R \text{ measurable}:\ \nlo\le u\le\nup \text{ a.e.}\}.
+\]
+For $u\in X$ put $H[u]:=\beta u+F[u]$ and
+\begin{equation}\label{eq:T}
+(Tu)(z):=\int_\R G(z-s)\,H[u](s)\dd s .
+\end{equation}
+
+\begin{lemma}[Well-definedness]\label{lem:welldef}
+For $u\in X$: $0\le I_u\le I_{\nup}<\infty$, $I_u$ is locally absolutely continuous with $I_u'=-u$ a.e., $m_u$ is continuous with values in $(0,\mb]$, and $H[u]$ is measurable with $0\le H[u]\le \beta+\frac14$. Consequently $Tu\in C^1(\R)$, $0\le Tu\le 1+\frac{1}{4\beta}$ and $|(Tu)'|\le(\beta+\frac14)\|G'\|_{L^1}$.
+\end{lemma}
+
+\begin{proof}
+The statements about $I_u$ and $m_u$ follow from $0\le u\le\nup$ and Lemma~\ref{lem:F}(a); the bound on $H[u]$ follows from $0\le u\le 1$ and $0\le F[u]\le\frac14$. Since $G$ is Lipschitz with $G'\in L^1$, differentiation under the integral sign is justified by dominated convergence.
+\end{proof}
+
+No Lipschitz estimate in the supremum norm and no compactness argument is used below.
+
+\subsection{Order preservation and the upper/lower-solution lemma}
+
+\begin{lemma}[Order preservation]\label{lem:order}
+If $u,v\in X$ and $v\le u$, then $H[v]\le H[u]$ pointwise, and hence $Tv\le Tu$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:F}(a), $m_u\le m_v$. Expanding,
+\[
+H[u]-H[v]=\beta(u-v)+(u-v)(1-u-v)(1-m_u)+v(1-v)(m_v-m_u).
+\]
+Since $1-u-v\ge-1$ and $0<1-m_u\le1$, the middle term is at least $-(u-v)$; the last term is nonnegative. Hence $H[u]-H[v]\ge(\beta-1)(u-v)=0$. Positivity of $G$ gives $Tv\le Tu$.
+\end{proof}
+
+\begin{lemma}[Upper and lower solutions with corners]\label{lem:kinks}
+Let $w\in X$ be continuous and bounded with bounded derivative, of class $C^2$ outside a finite set $\{z_1,\dots,z_K\}$, with bounded second derivative $\{w''\}$ there and one-sided derivatives $w'(z_k^\pm)$. Put $[w']_k:=w'(z_k^+)-w'(z_k^-)$ and $\mathcal R[w]:=\{w''\}+cw'+F[w]$, defined off $\{z_k\}$. Then, for every $z\in\R$,
+\begin{equation}\label{eq:kinkid}
+(Tw-w)(z)=\int_\R G(z-s)\,\mathcal R[w](s)\dd s+\sum_{k=1}^K[w']_k\,G(z-z_k).
+\end{equation}
+In particular:
+\begin{enumerate}
+\item if $\mathcal R[w]\le0$ off $\{z_k\}$ and $[w']_k\le0$ for all $k$, then $Tw\le w$ (\emph{upper solution});
+\item if $\mathcal R[w]\ge0$ off $\{z_k\}$ and $[w']_k\ge0$ for all $k$, then $Tw\ge w$ (\emph{lower solution}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $z$. All boundary terms at $s=\pm\infty$ below vanish, because $w$ and $w'$ are bounded while $G$ and $G'$ decay exponentially. Since $\frac{\dd}{\dd s}G(z-s)=-G'(z-s)$, three integrations by parts give the following.
+
+First, integrating by parts on each interval between consecutive corners, where $w'$ is $C^1$, and using continuity of $G$,
+\[
+\int_\R G(z-s)\{w''\}(s)\dd s=-\sum_{k}[w']_k\,G(z-z_k)+\int_\R G'(z-s)\,w'(s)\dd s .
+\]
+Second, since $G$ and $w$ are continuous, $\int_\R G(z-s)w'(s)\dd s=\int_\R G'(z-s)w(s)\dd s$. Third, splitting at $s=z$, where $G'(z-s)$ jumps,
+\begin{align*}
+\int_\R G'(z-s)w'(s)\dd s&=\big(G'(0^+)-G'(0^-)\big)w(z)+\int_\R G''(z-s)w(s)\dd s\\
+&=-w(z)+\int_\R G''(z-s)w(s)\dd s,
+\end{align*}
+where $G''$ denotes the pointwise second derivative on $\R\setminus\{0\}$. Combining the three identities and using $G''+cG'-\beta G=0$ off $0$,
+\[
+\int_\R G(z-s)\big(\{w''\}+cw'-\beta w\big)(s)\dd s=-w(z)-\sum_k[w']_kG(z-z_k).
+\]
+Adding $(Tw)(z)=\int_\R G(z-s)\big(\beta w+F[w]\big)(s)\dd s$ gives \eqref{eq:kinkid}. The two consequences follow from $G>0$.
+\end{proof}
+
+The sign conventions are thus: an upper solution may have concave corners (the derivative jumps down), a lower solution convex corners (the derivative jumps up). The identity \eqref{eq:kinkid} uses only the linear part of the equation and holds for any reaction term.
+
+\subsection{Iteration, convergence and regularity}
+
+\begin{proposition}\label{prop:iter}
+Let $\nup$ be an upper solution and $\nlo$ a lower solution in the sense of Lemma~\ref{lem:kinks}, with $0\le\nlo\le\nup\le1$, and assume that $\nup$ is admissible and nonincreasing. Define $n_0:=\nup$ and $n_{k+1}:=Tn_k$. Then:
+\begin{enumerate}
+\item[(a)] $\nlo\le n_{k+1}\le n_k\le\nup$ for all $k$, and every $n_k$ is nonincreasing;
+\item[(b)] $n_k\downarrow n$ pointwise, where $n\in X$ is nonincreasing and $n=Tn$;
+\item[(c)] $n\in C^\infty(\R)$ and $n$ solves \eqref{eq:reduced} classically; moreover $n'$ is bounded and uniformly continuous.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $u\in X$, Lemmas~\ref{lem:order} and \ref{lem:kinks} give $\nlo\le T\nlo\le Tu\le T\nup\le\nup$, so $T$ maps $X$ into itself. Since $n_1=T\nup\le\nup=n_0$, induction with Lemma~\ref{lem:order} yields $n_{k+1}\le n_k$. For monotonicity in $z$, write $H[u](z)=g(u(z),m_u(z))$ with $g(\nu,\mu):=\beta\nu+\nu(1-\nu)(1-\mu)$. On $[0,1]^2$, $\partial_\nu g=\beta+(1-2\nu)(1-\mu)\ge0$ and $\partial_\mu g=-\nu(1-\nu)\le0$. If $u$ is nonincreasing, then $m_u$ is nondecreasing, hence $H[u]$ is nonincreasing, and so is $Tu=G*H[u]$, because $G>0$ and convolution commutes with translation. As $\nup$ is nonincreasing, so is every $n_k$.
+
+(b) The pointwise limit $n$ exists, is measurable, nonincreasing and lies in $X$. For each $z$, $I_{n_k}(z)\to I_n(z)$ by monotone convergence (the integrands are dominated by $\nup$ on $[z,\infty)$). Since $F[u](z)$ depends continuously on $(u(z),I_u(z))$, we get $H[n_k]\to H[n]$ pointwise. As $0\le H[n_k]\le\beta+\frac14$ and $G\in L^1$, dominated convergence gives $Tn_k(z)\to Tn(z)$, hence $n=Tn$.
+
+(c) By Lemma~\ref{lem:welldef}, $n=Tn\in C^1$. Then $I_n\in C^1$ and $H[n]$ is continuous, so $n=G*H[n]\in C^2$ and $n''+cn'-\beta n=-H[n]$, i.e.\ \eqref{eq:reduced}, holds classically. If $n\in C^k$, the right-hand side of $n''=\beta n-cn'-H[n]$ is $C^{k-1}$, hence $n\in C^{k+1}$; thus $n\in C^\infty$. Finally, $n'$ is bounded by Lemma~\ref{lem:welldef}, and $n''=-cn'-F[n]$ is bounded, so $n'$ is uniformly continuous.
+\end{proof}
+
+\subsection{Limits at infinity and strict monotonicity}
+
+\begin{proposition}\label{prop:limits}
+In the setting of Proposition~\ref{prop:iter} assume in addition that $\nup(z)\to0$ as $z\to+\infty$ and $\nlo\not\equiv0$. Then
+\[
+\lim_{z\to-\infty}(n,m_n)=(1,0),\qquad\lim_{z\to+\infty}(n,m_n)=(0,\mb),\qquad \lim_{z\to\pm\infty}n'=0,
+\]
+and $0<n<1$, $n'<0$, $0<m_n<\mb$, $m_n'>0$ on $\R$.
+\end{proposition}
+
+\begin{proof}
+\emph{At $+\infty$.} $0\le n\le\nup\to0$, and $I_n\le I_{\nup}\to0$, so $m_n\to\sigma(\lb)=\mb$.
+
+\emph{At $-\infty$.} The limit $L:=n(-\infty)$ exists by monotonicity. Since $n$ is nonincreasing and $n\ge\nlo\not\equiv0$, there is $z_*$ with $n\ge n(z_*)>0$ on $(-\infty,z_*]$; thus $L>0$ and $I_n(z)\to\infty$ as $z\to-\infty$, whence $m_n(z)\to0$ and $F[n](z)\to L(1-L)$. Because $n$ has finite limits at $\pm\infty$ and $n'$ is uniformly continuous, $n'(z)\to0$ as $z\to\pm\infty$ (Lemma~\ref{lem:barbalat}). Integrating \eqref{eq:reduced} over $[z,z+1]$,
+\[
+n'(z+1)-n'(z)+c\big(n(z+1)-n(z)\big)=-\int_z^{z+1}F[n](s)\dd s .
+\]
+Letting $z\to-\infty$, the left side tends to $0$ and the right side to $-L(1-L)$; hence $L=1$.
+
+\emph{Strict inequalities.} Write $p=n'$ and $m=m_n$, so that $(n,p,m)$ solves \eqref{eq:desing}. Regard the first two equations as a non-autonomous system for $(n,p)$ with the continuous coefficient $m(z)$; it is locally Lipschitz in $(n,p)$. If $n(z_1)=1$ for some $z_1$, then $z_1$ is a maximum of $n$ and $p(z_1)=0$; the constant $(1,0)$ solves the same system, so $n\equiv1$ by uniqueness, contradicting $n(+\infty)=0$. The case $n(z_1)=0$ is excluded in the same way, using $n(-\infty)=1$. Hence $0<n<1$. We know $p\le0$. If $p(z_1)=0$, then $p'(z_1)=-n(1-n)(1-m)(z_1)<0$, so $p>0$ immediately to the left of $z_1$, a contradiction; thus $p<0$. Finally $I_n>0$ gives $m<\mb$, and $m'=\frac{\kappa}{c}m(1-m)n>0$.
+\end{proof}
+
+\section{Upper and lower solutions and main theorems}\label{sec:barriers}
+
+\subsection{The critical speed}
+
+\begin{proposition}\label{prop:critical}
+Assume $\kappa\mb<2r$, i.e.\ $\mb<2/(\kappa+2)$, and let $c=c_0=2\lambda$. Choose $z_2$ with
+\[
+z_2>\frac1\lambda\qquad\text{and}\qquad z_2\ge\frac{\kappa\mb}{\lambda(2r-\kappa\mb)},
+\]
+put $A:=e^{\lambda z_2}/z_2$, fix $A'\in(0,\lambda e]$, set $C_\lambda:=\max_{z>0}z^{7/2}e^{-\lambda z}=\big(\tfrac{7}{2\lambda e}\big)^{7/2}$ (Appendix~\ref{app:tail}), and take $q\ge4rA'^2C_\lambda$. Define
+\[
+\nup(z)=\begin{cases}1,&z<z_2,\\ Aze^{-\lambda z},&z\ge z_2,\end{cases}\qquad
+\nlo(z)=\begin{cases}\max\big\{0,(A'z-q\sqrt z)e^{-\lambda z}\big\},&z>0,\\ 0,&z\le0.\end{cases}
+\]
+Then $\nup$ is an upper solution and $\nlo$ a lower solution in the sense of Lemma~\ref{lem:kinks}, and $0\le\nlo\le\nup\le1$. Consequently \eqref{eq:reduced} with $c=c_0$ has a solution $n$ with all the properties listed in Propositions~\ref{prop:iter} and \ref{prop:limits}, which in addition satisfies
+\begin{equation}\label{eq:tailA}
+(A'z-q\sqrt z)\,e^{-\lambda z}\le n(z)\le Az\,e^{-\lambda z}\qquad(z\ge z_2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Upper solution.} The function $z\mapsto e^{\lambda z}/z$ attains its minimum $\lambda e$ on $(0,\infty)$ at $z=1/\lambda$ and increases on $(1/\lambda,\infty)$; hence $A>\lambda e$, $\nup$ is continuous, nonincreasing (since $ze^{-\lambda z}$ decreases for $z>1/\lambda$), bounded by $1$ and admissible. On $(-\infty,z_2)$, $\mathcal R[\nup]=F[1]=0$. On $(z_2,\infty)$ we use $\mathcal L[ze^{-\lambda z}]=0$, which holds because $\lambda$ is a double root of $P$ when $c=c_0$, so that $\mathcal R[\nup]=F[\nup]-r\nup$. For $z\ge z_2$ the integral $I_{\nup}(z)$ involves only the tail branch, and (Appendix~\ref{app:tail})
+\[
+I_{\nup}(z)=A\int_z^\infty te^{-\lambda t}\dd t=\frac{\nup(z)}{\lambda}\Big(1+\frac{1}{\lambda z}\Big).
+\]
+By Lemma~\ref{lem:F}(c), $F[\nup]\le r\nup$ holds provided $\frac{\kappa\mb}{2\lambda}\cdot\frac1\lambda(1+\frac{1}{\lambda z})\le1$, i.e.\ $\frac{\kappa\mb}{2r}(1+\frac1{\lambda z})\le1$, which is equivalent to $z\ge\kappa\mb/(\lambda(2r-\kappa\mb))$ and therefore holds for all $z\ge z_2$. At the corner, $[\nup']=Ae^{-\lambda z_2}(1-\lambda z_2)<0$.
+
+\emph{Lower solution.} For $z>0$, with $f(z)=A'z-q\sqrt z$, one has $\mathcal L[fe^{-\lambda z}]=f''e^{-\lambda z}=\frac q4z^{-3/2}e^{-\lambda z}$. On the support $z>z_0:=(q/A')^2$ of $\nlo$, Lemma~\ref{lem:F}(b) gives $F[\nlo]\ge r\nlo-r\nlo^2$, so
+\[
+\mathcal R[\nlo]\ge\mathcal L[\nlo]-r\nlo^2\ge e^{-\lambda z}\Big(\frac q4z^{-3/2}-rA'^2z^2e^{-\lambda z}\Big)\ge \frac{z^{-3/2}e^{-\lambda z}}{4}\big(q-4rA'^2C_\lambda\big)\ge0 .
+\]
+Off the support $\mathcal R[\nlo]=0$. At $z_0$, $[\nlo']=\frac{A'}2e^{-\lambda z_0}>0$. Moreover $\nlo\le A'ze^{-\lambda z}\le A'/(\lambda e)\le1$.
+
+\emph{Ordering.} For $z<z_2$, $\nlo\le1=\nup$. For $z\ge z_2$, $\nlo\le A'ze^{-\lambda z}\le Aze^{-\lambda z}=\nup$ because $A'\le\lambda e<A$. Both barriers are bounded with bounded first and second derivatives off their corners, so Lemma~\ref{lem:kinks} applies, and Propositions~\ref{prop:iter} and \ref{prop:limits} give the solution; \eqref{eq:tailA} is $\nlo\le n\le\nup$.
+\end{proof}
+
+\subsection{Supercritical speeds}
+
+\begin{proposition}\label{prop:super}
+Let $c>c_0$ and assume $\kappa\mb\le c\lambda_-(c)$. Fix $\varepsilon\in(0,\min\{\lambda_-,\lambda_+-\lambda_-\})$ and $M>1$ with $M\ge r/|P(\lambda_-+\varepsilon)|$, and define
+\[
+\nup(z)=\min\{1,e^{-\lambda_-z}\},\qquad \nlo(z)=\max\big\{0,\,e^{-\lambda_-z}-Me^{-(\lambda_-+\varepsilon)z}\big\}.
+\]
+Then $\nup$ is an upper solution, $\nlo$ is a lower solution, and $0\le\nlo\le\nup\le1$. Consequently \eqref{eq:reduced} has a solution $n$ with the properties of Propositions~\ref{prop:iter} and \ref{prop:limits}, and $\nlo\le n\le\nup$.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper solution.} $\nup$ is continuous, nonincreasing and admissible. For $z<0$, $\mathcal R[\nup]=F[1]=0$. For $z>0$, $\mathcal L[\nup]=P(\lambda_-)\nup=0$ and $I_{\nup}=\nup/\lambda_-$, so by Lemma~\ref{lem:F}(c) $\mathcal R[\nup]=F[\nup]-r\nup\le0$ provided $\kappa\mb/(c\lambda_-)\le1$, which is our hypothesis. At $z=0$, $[\nup']=-\lambda_-<0$.
+
+\emph{Lower solution.} The support of $\nlo$ is $z>z_0:=(\log M)/\varepsilon>0$. There, since $\lambda_-<\lambda_-+\varepsilon<\lambda_+$,
+\[
+\mathcal L[\nlo]=-MP(\lambda_-+\varepsilon)e^{-(\lambda_-+\varepsilon)z}=M|P(\lambda_-+\varepsilon)|e^{-(\lambda_-+\varepsilon)z},
+\]
+and, using $F[\nlo]\ge r\nlo-r\nlo^2$, $\nlo\le e^{-\lambda_-z}$ and $\varepsilon\le\lambda_-$,
+\[
+\mathcal R[\nlo]\ge M|P(\lambda_-+\varepsilon)|e^{-(\lambda_-+\varepsilon)z}-re^{-2\lambda_-z}\ge\big(M|P(\lambda_-+\varepsilon)|-r\big)e^{-(\lambda_-+\varepsilon)z}\ge0 .
+\]
+At $z_0$ the derivative jumps from $0$ to a positive value, so $[\nlo']>0$.
+
+\emph{Ordering.} $\nlo>0$ only for $z>0$, where $\nlo<e^{-\lambda_-z}=\nup$. The remaining assertions follow as in Proposition~\ref{prop:critical}.
+\end{proof}
+
+\subsection{Consequences of the barriers}
+
+\begin{theoremA}
+If $\kappa\mb<2(1-\mb)$, i.e.\ $\mb<2/(\kappa+2)$, then $c_0\in\Sset(\kappa,\mb)$. The wave of speed $c_0$ is of class $C^\infty$ with $0<N<1$, $N'<0$, $0<M<\mb$, $M'>0$, and its tail satisfies \eqref{eq:tailA} in the desingularised variable.
+\end{theoremA}
+
+\begin{proposition}\label{prop:interval}
+For all $\kappa>0$ and $\mb\in(0,1)$, every $c>c_0$ with $\kappa\mb\le c\lambda_-(c)$ belongs to $\Sset(\kappa,\mb)$. In particular $(c_0,\infty)\subset\Sset(\kappa,\mb)$ if $\kappa\mb\le1-\mb$, and $(c_0,c_1]\subset\Sset(\kappa,\mb)$ if $1-\mb<\kappa\mb<2(1-\mb)$, where $c_1:=\kappa\mb/\sqrt{\kappa\mb-(1-\mb)}$.
+\end{proposition}
+
+Proposition~\ref{prop:interval} is not needed for Theorem~\ref{thm:main} beyond the case $c\ge2$ of its proof; we record it because it gives, for $\mb\le1/(\kappa+1)$, a proof of existence for all $c>c_0$ by barriers alone. The proofs of Theorem~A and Proposition~\ref{prop:interval} are completed in Section~\ref{sec:proofs}, after the equivalence with weak travelling waves has been established.
+
+\subsection{Critical waves beyond the barrier threshold}\label{sec:beyond}
+
+The barrier of Proposition~\ref{prop:critical} requires $\kappa\mb<2(1-\mb)$ because the bare tail $Aze^{-\lambda z}$ is annihilated by $\mathcal L$, so the residual has no room to absorb the positive nonlocal term. Subtracting a quadratic correction makes $\mathcal L$ strictly negative on the tail and gives room of the same order as that term.
+
+\begin{theorem}\label{thm:beyond}
+Let $\kappa>0$ and put
+\[
+\mb^\#(\kappa):=\frac{52}{25\kappa+52},\qquad c^\#(\kappa):=2\sqrt{1-\mb^\#(\kappa)}=2\sqrt{\frac{25\kappa}{25\kappa+52}} .
+\]
+Then $\mb^\#(\kappa)>2/(\kappa+2)$ and $c^\#(\kappa)<c_\kappa$. If $0<\mb\le\mb^\#(\kappa)$, then $c_0=2\sqrt{1-\mb}\in\Sset(\kappa,\mb)$; in fact $\Sset(\kappa,\mb)=[c_0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+The inequality $\mb\le\mb^\#$ is equivalent to $\kappa\mb\le\frac{52}{25}(1-\mb)$, and $\frac{52}{25}>2$ gives $\mb^\#>2/(\kappa+2)$ and $c^\#<c_\kappa$. If $\mb\le2/(\kappa+2)$, everything is Theorem~\ref{thm:main}(iv). So let $2/(\kappa+2)<\mb\le\mb^\#$ and define $\delta\in(0,\frac1{25}]$ by $\kappa\mb=2r(1+\delta)$, i.e.\ $\kappa/(2r)=(1+\delta)/\mb$. Recall $r=1-\mb=\lambda^2$ and $c=c_0=2\lambda$.
+
+\emph{Constants.} Put $\rho:=\frac18$, $y_2:=4-2\sqrt2$ (the smaller root of $y-\rho y^2=1$; note $1<y_2<2<1/(2\rho)$; the letter $\beta$ is reserved for the shift in Section~\ref{sec:iteration} and the parameter of Theorem~\ref{thm:pushed}), $z_2:=200/\lambda$ and $A:=\lambda y_2e^{200}/200$, so that $Az_2e^{-\lambda z_2}=y_2$. Set $Y(z):=Aze^{-\lambda z}$, $\varphi:=Y-\rho Y^2$ and
+\[
+\nup(z):=1\ \ (z<z_2),\qquad \nup(z):=\varphi(z)\ \ (z\ge z_2).
+\]
+Write $x:=\lambda z$; on $[z_2,\infty)$ we have $x\ge200$.
+
+\emph{Shape.} Since $\lambda z_2=200>1$, $Y$ is strictly decreasing on $[z_2,\infty)$ with $0<Y\le y_2$. The map $y\mapsto y-\rho y^2$ is strictly increasing on $[0,1/(2\rho)]=[0,4]$, so $\varphi$ is strictly decreasing on $[z_2,\infty)$, $\varphi(z_2)=1$, $0<\varphi\le1$ and $\varphi\to0$. Thus $\nup$ is continuous, nonincreasing, admissible, with values in $(0,1]$, and is smooth off $z_2$ with bounded first and second derivatives. At the corner, $[\nup']=\varphi'(z_2)=(1-2\rho y_2)Y'(z_2)=(1-2\rho y_2)Ae^{-\lambda z_2}(1-\lambda z_2)<0$.
+
+\emph{The linear part.} Because $\lambda$ is a double root of $P$, $\mathcal L[ze^{-\lambda z}]=0$. A direct computation gives $\mathcal L[z^2e^{-2\lambda z}]=(\lambda^2z^2-4\lambda z+2)e^{-2\lambda z}$. Hence on $(z_2,\infty)$
+\[
+-\mathcal L[\varphi]=\rho A^2(\lambda^2z^2-4\lambda z+2)e^{-2\lambda z}=r\rho Y^2\Big(1-\frac4x+\frac2{x^2}\Big)\ge\frac{49}{50}\,r\rho Y^2 ,
+\]
+using $x\ge200$.
+
+\emph{The reaction part.} Let $s:=\frac{\kappa}{c}I_\varphi$ and $E:=1-e^{-s}\in(0,1)$. By Lemma~\ref{lem:F}(c), $(1-m_\varphi)(1-\mb E)=r$, hence
+\[
+F[\varphi]-r\varphi=r\varphi\Big(\frac{1-\varphi}{1-\mb E}-1\Big)=r\varphi\,\frac{\mb E-\varphi}{1-\mb E}.
+\]
+For $z\ge z_2$ the integral involves only the tail branch, and $\varphi\le Y$, so
+\[
+I_\varphi(z)\le\int_z^\infty Y=\frac{Y(z)}{\lambda}\Big(1+\frac1x\Big),\qquad s\le\frac{\kappa}{2\lambda^2}\,Y\Big(1+\frac1x\Big)=k\,t,\quad t:=\frac{Y}{\mb},\quad k:=(1+\delta)\Big(1+\frac1x\Big).
+\]
+Note $1<k\le\bar k:=\frac{26}{25}\cdot\frac{201}{200}=1+\frac{113}{2500}$. Put $E_0:=1-e^{-kt}\ge E$. Since $E\mapsto(\mb E-\varphi)/(1-\mb E)$ is increasing on $[0,1]$, $F[\varphi]-r\varphi\le r\varphi(\mb E_0-\varphi)/(1-\mb E_0)$.
+
+\emph{Residual.} By the two previous steps, $\mathcal R[\varphi]\le0$ at a point of $(z_2,\infty)$ provided
+\begin{equation}\label{eq:beyond-suff}
+\tfrac{49}{50}\,\rho\,Y^2(1-\mb E_0)\ge\varphi\,(\mb E_0-\varphi).
+\end{equation}
+If $\mb E_0\le\varphi$ this is trivial. Otherwise, as $0<\varphi=Y(1-\rho Y)\le Y$, it suffices that
+\begin{equation}\label{eq:beyond-suff2}
+\tfrac{49}{50}\,\rho\,Y(1-\mb E_0)\ge\mb E_0-Y+\rho Y^2 .
+\end{equation}
+Let $g(\tau):=\tau-1+e^{-\tau}=\tau^2\int_0^1(1-\vartheta)e^{-\vartheta\tau}\dd\vartheta$, which is increasing on $[0,\infty)$, while $g(\tau)/\tau^2$ is nonincreasing. Then
+\[
+\mb E_0-Y=\mb\big(1-e^{-kt}-kt\big)+(k-1)\mb t=(k-1)Y-\mb\,g(kt)\le(k-1)Y-\mb\,g(t).
+\]
+Since $t=Y/\mb\le y_2/\mb<t_0:=2/\mb$, we get $g(t)\ge t^2g(t_0)/t_0^2$, i.e.\ $\mb\,g(t)\ge Y^2g(t_0)/(2t_0)$. The function $g(\tau)/\tau=1-\int_0^1e^{-\vartheta\tau}\dd\vartheta$ is nondecreasing and $t_0\ge2$, so $g(t_0)/(2t_0)\ge g(2)/4=\gamma:=\frac{1+e^{-2}}4>0.2838$. Consequently \eqref{eq:beyond-suff2} follows from
+\begin{equation}\label{eq:beyond-suff3}
+\tfrac{49}{50}\,\rho\,(1-\mb E_0)+(\gamma-\rho)\,Y\ge k-1 .
+\end{equation}
+Here $k-1\le\frac{113}{2500}=0.0452$ and $\gamma-\rho>0.1588$. If $kY\le\frac12$, then $\mb E_0\le\mb kt=kY\le\frac12$, and the left side of \eqref{eq:beyond-suff3} is at least $\frac{49}{50}\cdot\frac18\cdot\frac12=\frac{49}{800}>0.0612$. If $kY>\frac12$, then $Y>1/(2\bar k)$ and the left side is at least $0.1588/(2\bar k)>0.0759$. In both cases \eqref{eq:beyond-suff3} holds. Hence $\mathcal R[\nup]\le0$ on $(z_2,\infty)$; on $(-\infty,z_2)$, $\mathcal R[\nup]=F[1]=0$.
+
+\emph{Lower solution and ordering.} Let $\nlo$ be the lower solution of Proposition~\ref{prop:critical} with some $A'\in(0,\lambda e]$ and $q\ge4rA'^2C_\lambda$; its verification there uses only Lemma~\ref{lem:F}(b) and not the hypothesis $\kappa\mb<2r$. For $z<z_2$, $\nlo\le1=\nup$. For $z\ge z_2$, $\varphi=Y(1-\rho Y)\ge(1-\rho y_2)\,Aze^{-\lambda z}$, and $(1-\rho y_2)A=\frac{2+\sqrt2}{4}\cdot\frac{\lambda y_2e^{200}}{200}>\lambda e\ge A'$; hence $\nlo\le A'ze^{-\lambda z}\le\nup$.
+
+\emph{Conclusion.} Lemma~\ref{lem:kinks} applies to $\nup$ and $\nlo$, and Propositions~\ref{prop:iter} and~\ref{prop:limits} (note $\nup\to0$, $\nlo\not\equiv0$) give a solution of \eqref{eq:reduced} with $c=c_0$ and all the properties listed there; Proposition~\ref{prop:forward} turns it into a weak travelling wave. Thus $c_0\in\Sset(\kappa,\mb)$.
+
+Finally, let $c\in(c_0,\infty)$. If $c\ge c_\kappa$ then $c\in\Sset(\kappa,\mb)$ by Theorem~\ref{thm:main}(iii) and closedness. If $c_0<c<c_\kappa$, put $\mb_b:=1-c^2/4$; then $2/(\kappa+2)<\mb_b<\mb\le\mb^\#$, so $c=2\sqrt{1-\mb_b}\in\Sset(\kappa,\mb_b)$ by what has just been proved, and $c\in\Sset(\kappa,\mb)$ by Theorem~\ref{thm:main}(ii). With Theorem~\ref{thm:main}(i) this gives $\Sset(\kappa,\mb)=[c_0,\infty)$.
+\end{proof}
+
+\begin{corollary}\label{cor:beyond}
+Let $\kappa>0$. Then:
+\begin{enumerate}
+\item[(a)] $(0,\mb^\#(\kappa)]\subset\Lambda(\kappa)$; in particular $\mb_{pp}(\kappa)\ge\mb^\#(\kappa)=\frac{52}{25\kappa+52}>\frac2{\kappa+2}$. The pulled-to-pushed transition therefore occurs strictly above the barrier threshold, for every $\kappa>0$.
+\item[(b)] $\Phi(c)=1-c^2/4$ for every $c\in[c^\#(\kappa),2)$; in particular $\Phi$ is strictly decreasing on $[c^\#(\kappa),2)$.
+\item[(c)] For every $\mb\in(0,1)$, $[\max\{c_0,c^\#(\kappa)\},\infty)\subset\Sset(\kappa,\mb)$; hence $c^*(\kappa,\mb)\le\max\{c_0,c^\#(\kappa)\}$, and $c^*(\kappa,\mb)\le c^\#(\kappa)<c_\kappa$ whenever $\mb\ge\mb^\#(\kappa)$.
+\item[(d)] $\Sset(\kappa,\mb)=[c^*(\kappa,\mb),\infty)$ for every $\mb\in(0,1)$ if and only if $\Phi$ is non-increasing on $(0,c^\#(\kappa)]$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:beyond} and the definition of $\mb_{pp}$. (b) For $c\in[c^\#,c_\kappa)$, $\mb:=1-c^2/4\in(2/(\kappa+2),\mb^\#]$ and $c=c_0(\mb)\in\Sset(\kappa,\mb)$, so $\Phi(c)\le1-c^2/4$; Proposition~\ref{prop:Phi}(a) gives equality; on $[c_\kappa,2)$ use Proposition~\ref{prop:Phi}(c). (c) Let $c\ge\max\{c_0,c^\#\}$. If $c\ge2$ use Theorem~\ref{thm:main}(iii). If $c<2$, by (b) $\Phi(c)=1-c^2/4\le1-c_0^2/4=\mb$, so $c\in\Sset(\kappa,\mb)$ by Proposition~\ref{prop:Phi}(a). (d) As in Proposition~\ref{prop:Phi}(d), with (b) replacing Proposition~\ref{prop:Phi}(c): if $c<c^\#\le c'<2$ then $\Phi(c)\ge1-c^2/4>1-(c^\#)^2/4=\mb^\#\ge\Phi(c')$.
+\end{proof}
+
+\begin{remark}
+The constant $\frac{52}{25}$ in $\kappa\mb\le\frac{52}{25}(1-\mb)$ is not optimised; it comes from the choices $\rho=\frac18$ and $\lambda z_2=200$. At $\kappa=1$ Theorem~\ref{thm:beyond} gives $\mb_{pp}(1)\ge\frac{52}{77}=0.6753\ldots$, against $2/3$ from the bare barrier and the numerical value $\approx0.7655$ of Section~\ref{sec:pushed}. A numerical evaluation of the exact residual (with the exact $I_\varphi$, not the upper bound used above) at $\kappa\in\{10^{-3},\dots,10^{4}\}$ gives $\inf(\text{left}-\text{right side of \eqref{eq:beyond-suff}})/Y^2\approx0.078>0$; this is only a consistency check and is not used in the proof.
+\end{remark}
+
+\section{Equivalence with weak travelling waves and non-existence below \texorpdfstring{$c_0$}{c0}}\label{sec:equivalence}
+
+\subsection{From the reduced problem to weak travelling waves}
+
+\begin{proposition}\label{prop:forward}
+Let $c>0$ and let $n$ be a solution of \eqref{eq:reduced} with the properties of Proposition~\ref{prop:limits}, and put $m=m_n$. Define $\xi(y):=\int_0^y(1-m(t))\dd t$, and $N:=n\circ\xi^{-1}$, $M:=m\circ\xi^{-1}$. Then $(N,M,c)$ is a weak travelling wave in the sense of Definition~\ref{def:weak}; in fact $N,M\in C^\infty$ and \eqref{eq:tw} holds classically. Moreover
+\begin{equation}\label{eq:L2}
+\int_\R\big((1-M)N_\xi\big)^2\dd\xi\le\int_\R n'(y)^2\dd y\le\frac{1}{4c}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $0<m<\mb$, we have $r<\xi'=1-m<1$, so $\xi$ is a $C^\infty$ increasing bijection of $\R$ onto $\R$. By the chain rule $N_\xi=n'/(1-m)$, so $(1-M)N_\xi=n'$, and
+\[
+\big((1-M)N_\xi\big)_\xi=\frac{n''}{1-m}=-cN_\xi-N(1-N),\qquad M_\xi=\frac{m'}{1-m}=\frac{\kappa}{c}MN .
+\]
+Thus \eqref{eq:tw} holds classically; integrating against compactly supported $C^1$ test functions gives \eqref{eq:weakN}--\eqref{eq:weakM}. The values lie in $[0,1]$, and \eqref{eq:far} follows from Proposition~\ref{prop:limits} because $\xi(y)\to\pm\infty$ as $y\to\pm\infty$.
+
+For \eqref{eq:L2}, multiply \eqref{eq:reduced} by $n'$ and integrate over $[a,b]$:
+\[
+c\int_a^bn'^2\dd y=\tfrac12n'(a)^2-\tfrac12n'(b)^2-\int_a^bF[n]\,n'\dd y\le\tfrac12n'(a)^2+\tfrac14\big(n(a)-n(b)\big),
+\]
+using $n'<0$ and $0\le F[n]\le\frac14$. Letting $a\to-\infty$, $b\to+\infty$ and using $n'\to0$ gives $\int_\R n'^2\le1/(4c)$. Finally $\int_\R((1-M)N_\xi)^2\dd\xi=\int_\R n'^2(1-m)\dd y\le\int_\R n'^2\dd y$.
+\end{proof}
+
+\subsection{Regularity of arbitrary weak travelling waves}
+
+\begin{proposition}\label{prop:backward}
+Let $(N,M,c)$ be a weak travelling wave with $c>0$. Then:
+\begin{enumerate}
+\item[(a)] $M\in C^1$, $M'=\frac{\kappa}{c}NM\ge0$, and $0\le M\le\mb<1$;
+\item[(b)] $N\in C^2$ and the first equation of \eqref{eq:tw} holds classically;
+\item[(c)] with $\chi(\xi):=\int_0^\xi\frac{\dd t}{1-M(t)}$, the functions $n:=N\circ\chi^{-1}$, $m:=M\circ\chi^{-1}$ satisfy $n''+cn'+n(1-n)(1-m)=0$ and $m'=\frac{\kappa}{c}m(1-m)n$ classically on $\R$;
+\item[(d)] $N>0$ on $\R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By \eqref{eq:weakM}, $cM'=\kappa NM$ in $\mathcal D'(\R)$. The right-hand side is continuous, so $M\in C^1$ with $M'=\frac\kappa cNM\ge0$. As $M$ is nondecreasing with $M(+\infty)=\mb$, $M\le\mb$.
+
+(b) Since $1-M\ge r>0$, $N'=\big((1-M)N'\big)/(1-M)\in L^2_{\mathrm{loc}}$. By \eqref{eq:weakN}, $w:=cN+(1-M)N'$ satisfies $w'=-(1-N)N$ in $\mathcal D'(\R)$; the right-hand side is continuous, so $w$ coincides a.e.\ with a $C^1$ function. Hence $N'=(w-cN)/(1-M)$ a.e., with continuous right-hand side; as $N$ is locally absolutely continuous, $N\in C^1$. Then $(1-M)N'=w-cN\in C^1$, and since $M\in C^1$ and $1-M\ge r$, $N'\in C^1$, i.e.\ $N\in C^2$. The equation holds classically.
+
+(c) $\chi$ is a $C^2$ bijection of $\R$ with $1\le\chi'\le1/r$, and the chain rule applied to (a)--(b) gives the stated equations.
+
+(d) If $N(\xi_1)=0$ for some $\xi_1$, then, as $N\ge0$ and $N\in C^1$, also $N'(\xi_1)=0$. In the variable of (c), $(n,n')$ solves a non-autonomous system with continuous coefficient $m$, locally Lipschitz in $(n,n')$, which is also solved by $(0,0)$. By uniqueness $n\equiv0$, contradicting $N(-\infty)=1$.
+\end{proof}
+
+In particular, weak travelling waves with $\mb<1$ are never sharp fronts, and the desingularisation is a genuine change of variables for every weak travelling wave.
+
+\begin{proposition}[Waves move forward]\label{prop:forward-moving}
+Let $\kappa>0$, $\mb\in(0,1]$ and let $(N,M,c)$ satisfy items~1 and~2 of Definition~\ref{def:weak} together with $(N,M)(-\infty)=(1,0)$ and $(N,M)(+\infty)=(0,\mb)$. Then $c>0$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:weakM}, $cM'=\kappa NM$ in $\mathcal D'(\R)$; the right-hand side is continuous.
+
+\emph{Case $c<0$.} Then $M\in C^1$ and $M'=\kappa NM/c\le0$, so $M$ is nonincreasing; since $M\ge0$ and $M(-\infty)=0$, $M\equiv0$, contradicting $M(+\infty)=\mb>0$.
+
+\emph{Case $c=0$.} Now $NM=0$ in $\mathcal D'$, hence everywhere, since $NM$ is continuous. As $M(+\infty)=\mb>0$, $N=0$ on some half-line $[R,\infty)$, and as $N(-\infty)=1$, the number $a:=\inf\{\xi:N(\xi)=0\}$ is finite, with $N(a)=0$ and $N>0$ on $(-\infty,a)$. Hence $M=0$ on $(-\infty,a]$. Put $w:=(1-M)N'\in L^2(\R)$. By \eqref{eq:weakN} with $c=0$, $w'=-(1-N)N$ in $\mathcal D'(\R)$, so $w$ coincides a.e.\ with a $C^1$ function, which we use from now on. On $(-\infty,a]$ we have $M=0$, so $N'=w$ a.e.; since $N$ is locally absolutely continuous and $w$ is continuous, $N\in C^1((-\infty,a])$ with $N'=w$, and $N''=w'=-(1-N)N$ on $(-\infty,a)$. Moreover $w\in L^2(-\infty,a)$ and $|w'|\le\frac14$, so $w$ is uniformly continuous and square integrable, hence $w(\xi)\to0$ as $\xi\to-\infty$. The energy $E:=\frac12w^2+\frac12N^2-\frac13N^3$ satisfies $E'=w\,w'+(N-N^2)N'=0$ on $(-\infty,a)$, and $E\to\frac12-\frac13=\frac16$ as $\xi\to-\infty$. At $\xi=a$, where $N=0$, this gives $w(a)^2=\frac13$. Since $N>0$ on $(-\infty,a)$ and $N(a)=0$, $N'(a)=w(a)\le0$, hence $w(a)=-1/\sqrt3$. By continuity $w<0$ and $1-M>\frac12$ on $[a,a+\delta]$ for some $\delta>0$, so $N'=w/(1-M)<0$ a.e.\ there, and $N(a+\delta)<N(a)=0$. This contradicts $N\ge0$.
+\end{proof}
+
+Part (ii) of Theorem~\ref{thm:deg}, the case $\mb=1$, is proved in Section~\ref{sec:degenerate}.
+
+\subsection{Non-existence below the linear speed}
+
+\begin{theorem}\label{thm:nonexist}
+For every $\kappa>0$ and $\mb\in(0,1)$, $\Sset(\kappa,\mb)\subset[c_0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Let $(N,M,c)$ be a weak travelling wave with $0<c<c_0$, and let $(n,m)$ be as in Proposition~\ref{prop:backward}(c). Then $n>0$, and $a(y):=(1-n)(1-m)\to r$ as $y\to+\infty$. The function $w:=e^{cy/2}n>0$ satisfies
+\[
+w''+\Big(a(y)-\frac{c^2}{4}\Big)w=0 .
+\]
+Put $\delta:=\frac12(r-c^2/4)>0$ and choose $y_*$ with $a-c^2/4\ge\delta$ on $[y_*,\infty)$. With $T:=\pi/\sqrt\delta$, the function $w>0$ solves $w''+qw=0$ on $[y_*,y_*+T]$ with $q:=a-c^2/4\ge\delta=\pi^2/T^2$, which is impossible by Lemma~\ref{lem:sturm}.
+\end{proof}
+
+This argument uses neither a shooting parameter nor any information on the global structure of the phase space; it applies to every weak travelling wave.
+
+\section{Continuation in the far-field density, and uniqueness}\label{sec:shooting}
+
+Throughout this section $c>0$ and $\kappa>0$ are fixed, while the far-field density is allowed to vary. We write \eqref{eq:desing} as $\dot X=V(X)$ with $X=(n,p,m)\in\R^3$, where the dot denotes $\dd/\dd y$ and $V$ is a polynomial vector field. We use the standard theorems on existence, uniqueness and continuous dependence on initial data, the comparison principle for scalar first-order equations, and the local unstable manifold theorem for hyperbolic equilibria, all as in \cite{Hartman}. For $0<g\le c^2/4$ we write
+\[
+\lambda_-(g):=\tfrac12\big(c-\sqrt{c^2-4g}\big)\in(0,c/2],
+\]
+which is continuous and strictly increasing in $g$; it is the root $\lambda_-$ of Section~\ref{sec:prelim}, regarded as a function of $g$ in place of $r$ at fixed $c$.
+
+\subsection{The unstable manifold of the invaded state}
+The point $P_1:=(1,0,0)$ is an equilibrium of \eqref{eq:desing}, and
+\[
+DV(P_1)=\begin{pmatrix}0&1&0\\1&-c&0\\0&0&\kappa/c\end{pmatrix}.
+\]
+Its eigenvalues are $\mu_-<0<\mu_+$, the roots of $\mu^2+c\mu-1=0$, and $\kappa/c>0$, with eigenvectors $(1,\mu_\pm,0)^{\mathsf T}$ and $(0,0,1)^{\mathsf T}$. The unstable eigenspace $E^u$ is the plane $p=\mu_+(n-1)$, a graph over the $(n,m)$-plane. We use the coordinate $u:=1-n$.
+
+\begin{lemma}\label{lem:Wu}
+There exist $\varepsilon\in(0,\frac12)$, a neighbourhood $U$ of $P_1$ and a $C^2$ function $Q:[0,\varepsilon]^2\to\R$ such that, with
+\[
+W:=\{(1-u,\,-Q(u,m),\,m):\ (u,m)\in[0,\varepsilon]^2\}\subset U,
+\]
+the following hold.
+\begin{enumerate}
+\item[(a)] Every point of $W$ lies on a solution that stays in $W$ for all earlier times and tends to $P_1$ as $y\to-\infty$.
+\item[(b)] If $X$ is a solution with $X(y)\to P_1$ as $y\to-\infty$ and $n<1$, $m>0$ for all sufficiently negative $y$, then $X(y)\in W$ for all sufficiently negative $y$.
+\item[(c)] $Q(0,m)=0$ for $m\in[0,\varepsilon]$, and $Q(u,m)=u\,q(u,m)$ with $q\in C^1([0,\varepsilon]^2)$ and $q\ge\mu_+/2$.
+\end{enumerate}
+On $W$ the coordinates $(u,m)$ evolve according to
+\begin{equation}\label{eq:onW}
+\dot u=u\,q(u,m),\qquad \dot m=\frac{\kappa}{c}\,m(1-m)(1-u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the unstable manifold theorem there is a neighbourhood $U$ of $P_1$ such that the set $W^u_{\rm loc}$ of points of $U$ whose backward orbit stays in $U$ and tends to $P_1$ is an embedded $C^2$ surface tangent to $E^u$ at $P_1$. Since $E^u$ is a graph over the $(n,m)$-plane, after shrinking $U$ the surface $W^u_{\rm loc}$ is a graph $p=-Q(u,m)$ over a neighbourhood $\mathcal N$ of $(u,m)=(0,0)$, with $Q\in C^2$, $Q(0,0)=0$ and $\nabla Q(0,0)=(\mu_+,0)$. Choose $\varepsilon$ with $[0,\varepsilon]^2\subset\mathcal N$ and such that the segment $\{(1,0,m):0\le m\le\varepsilon\}$ lies in $U$.
+
+(c) For $0<m\le\varepsilon$ the point $(1,0,m)$ lies on the solution $\big(1,0,\sigma(\operatorname{logit}m+\kappa(y-y_0)/c)\big)$, whose backward orbit stays in that segment and tends to $P_1$; hence $(1,0,m)\in W^u_{\rm loc}$ and $Q(0,m)=0$. Therefore $Q(u,m)=u\,q(u,m)$ with $q(u,m)=\int_0^1\partial_uQ(tu,m)\dd t$, which is $C^1$ with $q(0,0)=\mu_+$; shrinking $\varepsilon$ gives $q\ge\mu_+/2$. On the graph, $\dot u=-\dot n=-p=Q(u,m)$, and \eqref{eq:onW} follows.
+
+(a) Let $x\in W$. Its backward orbit lies in $W^u_{\rm loc}$, so its coordinates $(u,m)$ move by \eqref{eq:onW} as long as they stay in $\mathcal N$. The lines $u=0$ and $m=0$ are invariant for \eqref{eq:onW}, and on $[0,\varepsilon]^2$ both $\dot u\ge0$ and $\dot m\ge0$; hence, backward in time, $(u,m)$ stays in $[0,\varepsilon]^2$, that is, the backward orbit stays in $W$.
+
+(b) A solution that tends to $P_1$ as $y\to-\infty$ lies in $U$ for all sufficiently negative $y$, so its points belong to $W^u_{\rm loc}$ there, and its coordinates $(u,m)$ tend to $(0,0)$. Since $u=1-n>0$ and $m>0$, they lie in $(0,\varepsilon]^2$ for $y$ sufficiently negative.
+\end{proof}
+
+\subsection{The shooting family}
+Let $\gamma:[0,1]\to[0,\varepsilon]^2$ parametrise the outer boundary $\{u=\varepsilon\}\cup\{m=\varepsilon\}$ of the square:
+\[
+\gamma(\theta)=(\varepsilon,\,2\varepsilon\theta)\ \ (0\le\theta\le\tfrac12),\qquad \gamma(\theta)=(2\varepsilon(1-\theta),\,\varepsilon)\ \ (\tfrac12\le\theta\le1).
+\]
+For $\theta\in[0,1]$ let $X_\theta=(n_\theta,p_\theta,m_\theta)$ be the maximal solution of \eqref{eq:desing} with
+\[
+X_\theta(0)=\big(1-\gamma_1(\theta),\,-Q(\gamma(\theta)),\,\gamma_2(\theta)\big)\in W .
+\]
+
+\begin{lemma}\label{lem:family}
+\begin{enumerate}
+\item[(a)] $\theta\mapsto X_\theta(0)$ is continuous on $[0,1]$, and $X_1(y)=\big(1,0,\sigma(\operatorname{logit}\varepsilon+\kappa y/c)\big)$ for all $y\in\R$.
+\item[(b)] Let $\theta\in(0,1)$. Then $X_\theta(y)\in W$ for $y\le0$, $X_\theta(y)\to P_1$ as $y\to-\infty$, and on $(-\infty,0]$ the functions $u_\theta:=1-n_\theta$ and $m_\theta$ are positive and strictly increasing. Consequently there is a $C^1$ function $M_\theta$ on $(0,\gamma_1(\theta)]$ with $m_\theta(y)=M_\theta(u_\theta(y))$ for $y\le0$.
+\item[(c)] If $0<\theta_1<\theta_2<1$, then $M_{\theta_1}<M_{\theta_2}$ on $(0,\min\{\gamma_1(\theta_1),\gamma_1(\theta_2)\}]$.
+\item[(d)] If $X$ is a solution of \eqref{eq:desing} with $X(y)\to P_1$ as $y\to-\infty$ and with $n<1$, $m>0$ for all sufficiently negative $y$, then $X(y)=X_\theta(y-\tau)$ for all $y$, for some $\theta\in(0,1)$ and $\tau\in\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is immediate from the continuity of $\gamma$ and $Q$, and from $Q(0,\varepsilon)=0$.
+
+(b) By Lemma~\ref{lem:Wu}(a), $X_\theta(y)\in W$ for $y\le0$ and $X_\theta(y)\to P_1$. For $\theta\in(0,1)$ both coordinates of $\gamma(\theta)$ are positive; by \eqref{eq:onW}, with $q>0$ and $0<m<1$, $u<1$, the coordinates $u_\theta$ and $m_\theta$ remain positive and are strictly increasing on $(-\infty,0]$. Hence $u_\theta$ is a $C^1$ bijection of $(-\infty,0]$ onto $(0,\gamma_1(\theta)]$ with positive derivative, and $M_\theta:=m_\theta\circ u_\theta^{-1}$ is $C^1$.
+
+(c) For $u\in(0,\varepsilon]$ each $M_\theta$ solves
+\[
+\frac{\dd M}{\dd u}=\frac{\kappa\,M(1-M)(1-u)}{c\,u\,q(u,M)},
+\]
+whose right-hand side is $C^1$ in $M$. If $M_{\theta_1}$ and $M_{\theta_2}$ agreed at one point, they would agree on their common domain, so $X_{\theta_1}$ and $X_{\theta_2}$ would be the same orbit, and $X_{\theta_1}(0)$, $X_{\theta_2}(0)$ would be two points of that orbit on the part of $W$ over the outer boundary. Along an orbit in $W$, however, $u$ and $m$ are strictly increasing, so the orbit meets $\{u=\varepsilon\}\cup\{m=\varepsilon\}$ at most once. Hence $\theta_1=\theta_2$, a contradiction; the two graphs are therefore strictly ordered on the common domain $(0,\bar u]$, $\bar u:=\min\{\gamma_1(\theta_1),\gamma_1(\theta_2)\}$, and it suffices to compare them at $\bar u$. If $\theta_2\le\frac12$, then $\bar u=\varepsilon$ and $M_{\theta_i}(\varepsilon)=2\varepsilon\theta_i$. If $\theta_2>\frac12$, then $\bar u=\gamma_1(\theta_2)<\gamma_1(\theta_1)$ and $M_{\theta_2}(\bar u)=\varepsilon$, while $M_{\theta_1}(\bar u)<M_{\theta_1}(\gamma_1(\theta_1))\le\varepsilon$ because $M_{\theta_1}$ is strictly increasing. In both cases $M_{\theta_1}(\bar u)<M_{\theta_2}(\bar u)$.
+
+(d) By Lemma~\ref{lem:Wu}(b), $X(y)\in W$ with $(u,m)\in(0,\varepsilon]^2$ for all $y\le y_1$. As long as $X$ stays in $W$, its coordinates $(u,m)$ are strictly increasing by \eqref{eq:onW}. (Points of $W^u_{\rm loc}$ remain in $W^u_{\rm loc}$ as long as they stay in $U$, and $W$ is a compact subset of $U$; hence $X$ stays in $W$ until its coordinates reach the outer boundary $\{u=\varepsilon\}\cup\{m=\varepsilon\}$.) The coordinates cannot remain in $[0,\varepsilon]^2$ for all $y\ge y_1$: being increasing and bounded they would converge to an equilibrium of \eqref{eq:onW}, and the only equilibrium in $[0,\varepsilon]^2$ is $(0,0)$, because $uq=0$ forces $u=0$ and then $m(1-m)=0$ forces $m=0$; but the coordinates are positive and increasing, so they cannot tend to $(0,0)$. Let $\tau$ be the first time with $u(\tau)=\varepsilon$ or $m(\tau)=\varepsilon$. Then $X(\tau)\in W$ lies over the outer boundary, $X(\tau)=X_\theta(0)$ for the $\theta\in(0,1)$ with $\gamma(\theta)=(u(\tau),m(\tau))$, and $X(y)=X_\theta(y-\tau)$ by uniqueness.
+\end{proof}
+
+\subsection{Phase variables and the comparison lemma}
+For $\theta\in(0,1)$ put $T_\theta:=\sup\{y:\ n_\theta>0\text{ on }(-\infty,y)\}\in(0,\infty]$.
+
+\begin{lemma}\label{lem:inv}
+Let $\theta\in(0,1)$. The solution $X_\theta$ exists on $(-\infty,T_\theta)$, and there $0<n_\theta<1$, $-\frac1{4c}\le p_\theta<0$ and $0<m_\theta<1$. If $T_\theta<\infty$, then $n_\theta(T_\theta)=0$ and $p_\theta(T_\theta)<0$. If $T_\theta=\infty$, then the limits $n_\infty(\theta):=\lim_{y\to\infty}n_\theta(y)\in[0,1)$ and $m_\infty(\theta):=\lim_{y\to\infty}m_\theta(y)\in(0,1]$ exist, $p_\theta(y)\to0$, and $n_\infty(\theta)=0$ or $m_\infty(\theta)=1$.
+\end{lemma}
+
+The proof is routine and is given in Appendix~\ref{app:inv}. On $(-\infty,T_\theta)$ the function $s:=1-n_\theta(y)$ is strictly increasing, from $0$ to $\bar s_\theta:=1-\lim_{y\uparrow T_\theta}n_\theta(y)\in(0,1]$. We use $s$ as the independent variable and set
+\[
+Q_\theta(s):=-p_\theta(y),\qquad L_\theta(s):=\operatorname{logit}m_\theta(y)=\log\frac{m_\theta(y)}{1-m_\theta(y)}\qquad\text{where }s=1-n_\theta(y).
+\]
+Since $\dd s/\dd y=Q_\theta>0$, \eqref{eq:desing} becomes
+\begin{equation}\label{eq:phase}
+\frac{\dd Q_\theta}{\dd s}=-c+\frac{s(1-s)(1-m_\theta)}{Q_\theta},\qquad \frac{\dd L_\theta}{\dd s}=\frac{\kappa}{c}\,\frac{1-s}{Q_\theta},\qquad m_\theta=\sigma(L_\theta),
+\end{equation}
+on $(0,\bar s_\theta)$. Moreover $Q_\theta(s)\to0$ as $s\downarrow0$, and $m_\theta=M_\theta(s)$ for $s\le\gamma_1(\theta)$. If $T_\theta<\infty$, then $\bar s_\theta=1$ and $Q_\theta(s)\to-p_\theta(T_\theta)>0$ as $s\uparrow1$. If $T_\theta=\infty$ and $n_\infty(\theta)=0$, then $\bar s_\theta=1$, $Q_\theta(s)\to0$ and $L_\theta(s)\to\operatorname{logit}m_\infty(\theta)$ as $s\uparrow1$. If $T_\theta=\infty$ and $n_\infty(\theta)>0$, then $\bar s_\theta<1$ and $m_\theta\to1$ as $s\uparrow\bar s_\theta$.
+
+In the variables $(Q,-L)$ the system \eqref{eq:phase} is cooperative: the right-hand side for $Q$ increases with $-L$, and that for $-L$ increases with $Q$. The following lemma is the corresponding comparison principle, adapted to the singular initial point $s=0$.
+
+\begin{lemma}[Comparison]\label{lem:compare}
+Let $0<\theta_1<\theta_2<1$ and $\bar s:=\min\{\bar s_{\theta_1},\bar s_{\theta_2}\}$. Then, on $(0,\bar s)$,
+\[
+Q_{\theta_2}<Q_{\theta_1},\qquad L_{\theta_2}>L_{\theta_1},\qquad\text{and } L_{\theta_2}-L_{\theta_1}\text{ is strictly increasing.}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Q_i,L_i,m_i$ for $Q_{\theta_i},L_{\theta_i},m_{\theta_i}$. By Lemma~\ref{lem:family}(c), and since $m_i=M_{\theta_i}(s)$ for small $s$, there is $s_0\in(0,\bar s)$ with $L_2>L_1$ on $(0,s_0]$. Let $s_*:=\sup\{\varsigma\in(0,\bar s): L_2>L_1\text{ on }(0,\varsigma)\}\ge s_0$. By \eqref{eq:phase}, $D:=Q_1-Q_2$ satisfies on $(0,\bar s)$
+\[
+D'=s(1-s)\,\frac{(1-m_1)Q_2-(1-m_2)Q_1}{Q_1Q_2}=-a(s)D+b(s),
+\]
+with
+\[
+a:=\frac{s(1-s)(1-m_1)}{Q_1Q_2},\qquad b:=\frac{s(1-s)(m_2-m_1)}{Q_2},
+\]
+where we used $(1-m_1)Q_2-(1-m_2)Q_1=-(1-m_1)D+(m_2-m_1)Q_1$. The functions $a$ and $b$ are continuous, $a>0$, and $b>0$ on $(0,s_*)$. For $0<t<s<s_*$, variation of constants gives
+\[
+D(s)=D(t)\,e^{-\int_t^sa}+\int_t^se^{-\int_\tau^sa}\,b(\tau)\dd\tau .
+\]
+Fix $s$ and $t_1\in(0,s)$. For $t<t_1$ the integral is at least $I_1:=\int_{t_1}^se^{-\int_\tau^sa}b(\tau)\dd\tau>0$, while $|D(t)e^{-\int_t^sa}|\le|D(t)|\le Q_1(t)+Q_2(t)\to0$ as $t\downarrow0$. Hence $D(s)\ge I_1>0$. Thus $Q_2<Q_1$ on $(0,s_*)$, and by \eqref{eq:phase}
+\[
+(L_2-L_1)'=\frac{\kappa}{c}\,\frac{(1-s)\,D}{Q_1Q_2}>0\qquad\text{on }(0,s_*),
+\]
+so $L_2-L_1$ is strictly increasing there. If $s_*<\bar s$, then $(L_2-L_1)(s_*)\ge(L_2-L_1)(s_0)>0$, and by continuity $L_2>L_1$ on $(0,s_*+\delta)$ for some $\delta>0$, contradicting the definition of $s_*$. Hence $s_*=\bar s$.
+\end{proof}
+
+\subsection{Decay, trapping, and the link with travelling waves}
+
+\begin{lemma}[Decay]\label{lem:decay}
+Let $\theta\in(0,1)$ with $T_\theta=\infty$, $n_\infty(\theta)=0$ and $m_\infty:=m_\infty(\theta)<1$, and set $\gamma_\infty:=(1-m_\infty)/2$. Then $c^2\ge4\gamma_\infty$, and for every $\omega\in(0,\lambda_-(\gamma_\infty))$ there is $Y$ with $-p_\theta\ge\omega\,n_\theta$ on $[Y,\infty)$; in particular $n_\theta(y)\le n_\theta(Y)e^{-\omega(y-Y)}$ for $y\ge Y$, and $\int_0^\infty n_\theta<\infty$.
+\end{lemma}
+
+\begin{proof}
+The function $w:=-p_\theta/n_\theta>0$ satisfies $\dot w=w^2-cw+g$ with $g:=(1-n_\theta)(1-m_\theta)\to1-m_\infty=2\gamma_\infty$, so $g\ge\gamma_\infty$ on some $[Y_0,\infty)$, and $w$ is finite on $\R$. Lemma~\ref{lem:riccati}(ii) gives the assertions; the bound on $n_\theta$ follows by integrating $\dot n_\theta\le-\omega n_\theta$.
+\end{proof}
+
+\begin{lemma}[Trapping]\label{lem:trap}
+Let $\theta\in(0,1)$ with $T_\theta=\infty$. Let $m_1\in(0,1)$, put $g_*:=(1-m_1)/2$, assume $c^2\ge4g_*$, and put $\omega_*:=\lambda_-(g_*)$. Suppose that at some $y_0$
+\[
+n_\theta(y_0)\le\eta\le\tfrac12,\qquad -p_\theta(y_0)\ge\omega_*\,n_\theta(y_0),\qquad \ell_0:=\operatorname{logit}m_\theta(y_0)+\frac{\kappa\eta}{c\,\omega_*}<\operatorname{logit}m_1 .
+\]
+Then $\operatorname{logit}m_\infty(\theta)\le\ell_0$; in particular $m_\infty(\theta)<m_1<1$.
+\end{lemma}
+
+\begin{proof}
+Let $Y_*:=\sup\{y\ge y_0:\ m_\theta\le m_1\text{ on }[y_0,y]\}$; $Y_*>y_0$ because $m_\theta(y_0)<m_1$. On $[y_0,Y_*)$ we have $n_\theta\le n_\theta(y_0)\le\frac12$, since $n_\theta$ is decreasing, and therefore $g=(1-n_\theta)(1-m_\theta)\ge\frac12(1-m_1)=g_*$. By Lemma~\ref{lem:riccati}(i), $w=-p_\theta/n_\theta\ge\omega_*$ on $[y_0,Y_*)$, so $n_\theta(y)\le\eta e^{-\omega_*(y-y_0)}$ there and
+\[
+\operatorname{logit}m_\theta(y)=\operatorname{logit}m_\theta(y_0)+\frac{\kappa}{c}\int_{y_0}^yn_\theta\le\ell_0<\operatorname{logit}m_1\qquad(y_0\le y<Y_*).
+\]
+If $Y_*<\infty$, continuity would give $m_\theta(Y_*)<m_1$ and hence $m_\theta\le m_1$ beyond $Y_*$, a contradiction. So $Y_*=\infty$, and letting $y\to\infty$ gives the claim.
+\end{proof}
+
+\begin{lemma}[From trajectories to waves]\label{lem:totw}
+Let $\theta\in(0,1)$ with $T_\theta=\infty$, $n_\infty(\theta)=0$ and $m_\infty(\theta)=:\mb<1$. Then $n:=n_\theta$ solves the reduced problem \eqref{eq:reduced} with this value of $\mb$ and has all the properties listed in Proposition~\ref{prop:limits}. Consequently, by Proposition~\ref{prop:forward}, $c\in\Sset(\kappa,\mb)$.
+\end{lemma}
+
+\begin{proof}
+The solution is $C^\infty$, since $V$ is polynomial. By Lemmas~\ref{lem:family}(b) and \ref{lem:inv}, $0<n<1$, $n'=p_\theta<0$, $(n,p_\theta,m_\theta)\to(1,0,0)$ as $y\to-\infty$ and $(n,p_\theta)\to(0,0)$ as $y\to+\infty$. By Lemma~\ref{lem:decay}, $n$ is admissible. Since $(\operatorname{logit}m_\theta)'=\kappa n/c$ and $\operatorname{logit}m_\theta\to\operatorname{logit}\mb$ as $y\to\infty$, we get $\operatorname{logit}m_\theta(z)=\lb-\frac\kappa c\int_z^\infty n$, i.e.\ $m_\theta=m_n$ as in \eqref{eq:F}. Hence $n''+cn'+F[n]=0$, $0<m_n<\mb$ and $m_n'>0$. These are the properties of Proposition~\ref{prop:limits}.
+\end{proof}
+
+\begin{lemma}[Weak waves belong to the family]\label{lem:inF}
+Let $(N,M,c)$ be a weak travelling wave with $c>0$ and far-field density $\mb\in(0,1)$, let $(n,m)$ be as in Proposition~\ref{prop:backward}(c), and put $p:=n'$. Then there are $\theta\in(0,1)$ and $\tau\in\R$ with $(n,p,m)(y)=X_\theta(y-\tau)$ for all $y$. Moreover $T_\theta=\infty$, $n_\infty(\theta)=0$, $m_\infty(\theta)=\mb$, and $p<0$ on $\R$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:backward}, $(n,p,m)$ is a $C^1$ solution of \eqref{eq:desing} on $\R$ with $n>0$, and, since $\chi(\xi)\to\pm\infty$ as $\xi\to\pm\infty$, $(n,m)\to(1,0)$ as $y\to-\infty$ and $(n,m)\to(0,\mb)$ as $y\to+\infty$. If $n(y_1)=1$ for some $y_1$, then $y_1$ is a maximum of $n\le1$, so $p(y_1)=0$; the constant $(1,0)$ solves the non-autonomous system $\dot n=p$, $\dot p=-cp-n(1-n)(1-m(y))$, so $n\equiv1$ by uniqueness, contradicting $n(+\infty)=0$. Thus $0<n<1$. Since $m\equiv0$ solves $\dot m=\frac\kappa cm(1-m)n$ and $m(+\infty)=\mb>0$, $m$ never vanishes; also $m\le\mb<1$.
+
+We show $p\to0$ as $y\to-\infty$. Put $f:=n(1-n)(1-m)$, which tends to $0$ as $y\to-\infty$, and $h(y):=e^{cy}p(y)$. Then $\dot h=-e^{cy}f$, so $h(y)\to H\in\R$ as $y\to-\infty$. If $H\ne0$, then $|p(y)|\ge\frac12|H|e^{-cy}$ for $y$ sufficiently negative, with a fixed sign, and $n(y)=n(y_2)-\int_y^{y_2}p$ would be unbounded as $y\to-\infty$; this is impossible. Hence $H=0$, $p(y)=-e^{-cy}\int_{-\infty}^ye^{ct}f(t)\dd t$, and $|p(y)|\le\frac1c\sup_{t\le y}|f(t)|\to0$.
+
+Thus $(n,p,m)\to P_1$ as $y\to-\infty$, with $n<1$ and $m>0$, and Lemma~\ref{lem:family}(d) provides $\theta$ and $\tau$. Since $n>0$ on $\R$, $T_\theta=\infty$; Lemma~\ref{lem:inv} gives $p<0$, and the far-field conditions give $n_\infty(\theta)=0$ and $m_\infty(\theta)=\mb$.
+\end{proof}
+
+\subsection{Continuation and uniqueness}
+
+\begin{theorem}[Monotonicity in the far-field density]\label{thm:cont}
+Let $\kappa,c>0$ and $0<\mb_b<\mb<1$. If $c\in\Sset(\kappa,\mb_b)$, then $c\in\Sset(\kappa,\mb)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:inF}, a weak travelling wave of speed $c$ and far-field density $\mb_b$ corresponds to some $\theta_b\in(0,1)$ with $T_{\theta_b}=\infty$, $n_\infty(\theta_b)=0$ and $m_\infty(\theta_b)=\mb_b$. In particular $\bar s_{\theta_b}=1$ and $Q_{\theta_b}(s)\to0$ as $s\uparrow1$.
+
+\emph{Step 1: no trajectory above $\theta_b$ overshoots.} Let $\theta\in(\theta_b,1)$ and suppose $T_\theta<\infty$. Then $\bar s_\theta=1$ and $Q_\theta(s)\to-p_\theta(T_\theta)>0$ as $s\uparrow1$. By Lemma~\ref{lem:compare}, applied on $(0,1)$, $Q_\theta<Q_{\theta_b}$; letting $s\uparrow1$ gives $-p_\theta(T_\theta)\le0$, a contradiction. Hence $T_\theta=\infty$ for all $\theta\in[\theta_b,1)$, and $\mu(\theta):=m_\infty(\theta)\in(0,1]$ is defined there.
+
+\emph{Step 2: the set $A:=\{\theta\in[\theta_b,1):\mu(\theta)<1\}$ is an interval containing $\theta_b$, and $\mu$ is strictly increasing on $A$.} Let $\theta_b\le\theta_1<\theta_2<1$ with $\theta_2\in A$. By Lemma~\ref{lem:inv}, $n_\infty(\theta_2)=0$, so $\bar s_{\theta_2}=1$ and $m_{\theta_2}(s)<1$ is continuous on $(0,1)$. If $n_\infty(\theta_1)>0$, then $\bar s_{\theta_1}<1$ and $m_{\theta_1}(s)\to1$ as $s\uparrow\bar s_{\theta_1}$, whereas $m_{\theta_2}>m_{\theta_1}$ on $(0,\bar s_{\theta_1})$ by Lemma~\ref{lem:compare}; this would give $m_{\theta_2}(\bar s_{\theta_1})\ge1$, which is impossible. Hence $\bar s_{\theta_1}=1$, and Lemma~\ref{lem:compare} on $(0,1)$ gives $L_{\theta_1}\le L_{\theta_2}-\delta_0$ on $[\frac12,1)$, where $\delta_0:=(L_{\theta_2}-L_{\theta_1})(\frac12)>0$. Letting $s\uparrow1$, $\operatorname{logit}\mu(\theta_1)\le\operatorname{logit}\mu(\theta_2)-\delta_0$. Thus $\theta_1\in A$ and $\mu(\theta_1)<\mu(\theta_2)$.
+
+\emph{Step 3: $A$ is relatively open in $[\theta_b,1)$ and $\mu$ is continuous on $A$.} Fix $\theta_0\in A$, put $m_0:=\mu(\theta_0)$, $m_1:=(1+m_0)/2$, $g_*:=(1-m_0)/4=(1-m_1)/2$ and $\gamma_0:=(1-m_0)/2$, and let $\epsilon\in(0,\operatorname{logit}m_1-\operatorname{logit}m_0)$. By Lemma~\ref{lem:decay}, $c^2\ge4\gamma_0>4g_*$, so $\omega_*:=\lambda_-(g_*)$ is defined and $\omega_*<\lambda_-(\gamma_0)$. Choose $\eta\in(0,\frac12]$ with $\kappa\eta/(c\,\omega_*)<\epsilon/3$. By Lemma~\ref{lem:decay} (with some $\omega\in(\omega_*,\lambda_-(\gamma_0))$) and since $n_{\theta_0}\to0$ and $m_{\theta_0}\uparrow m_0$, there is $y_0$ with
+\[
+n_{\theta_0}(y_0)<\eta,\qquad -p_{\theta_0}(y_0)>\omega_*\,n_{\theta_0}(y_0),\qquad \operatorname{logit}m_{\theta_0}(y_0)>\operatorname{logit}m_0-\epsilon/3 .
+\]
+By Lemma~\ref{lem:family}(a) and continuous dependence on initial data on the compact interval between $0$ and $y_0$, there is $\delta>0$ such that for every $\theta\in[\theta_b,1)$ with $|\theta-\theta_0|<\delta$ the same three strict inequalities hold with $\theta$ in place of $\theta_0$, and $|\operatorname{logit}m_\theta(y_0)-\operatorname{logit}m_{\theta_0}(y_0)|<\epsilon/3$. For such $\theta$, $T_\theta=\infty$ by Step 1, and, as $m_{\theta_0}(y_0)<m_0$,
+\[
+\operatorname{logit}m_\theta(y_0)+\frac{\kappa\eta}{c\,\omega_*}<\operatorname{logit}m_0+\frac{2\epsilon}{3}<\operatorname{logit}m_1 .
+\]
+Lemma~\ref{lem:trap} gives $\operatorname{logit}\mu(\theta)<\operatorname{logit}m_0+2\epsilon/3$, so $\theta\in A$; and $\operatorname{logit}\mu(\theta)\ge\operatorname{logit}m_\theta(y_0)>\operatorname{logit}m_0-2\epsilon/3$, because $m_\theta$ is increasing. Hence $|\operatorname{logit}\mu(\theta)-\operatorname{logit}m_0|<\epsilon$.
+
+\emph{Step 4: $\sup_A\mu=1$.} By Steps 2 and 3, $A=[\theta_b,\theta^*)$ with $\theta^*:=\sup A\in(\theta_b,1]$. Let $\delta\in(0,1)$. If $\theta^*<1$, then $\theta^*\notin A$, so $\mu(\theta^*)=1$ (recall $T_{\theta^*}=\infty$ by Step 1), and there is $Y$ with $m_{\theta^*}(Y)>1-\delta$. If $\theta^*=1$, then by Lemma~\ref{lem:family}(a) $X_1$ is a global solution with $m_1(y)\to1$, and again there is $Y$ with $m_{\theta^*}(Y)>1-\delta$. In both cases continuous dependence on initial data on the interval between $0$ and $Y$ gives $m_\theta(Y)>1-\delta$ for all $\theta\in A$ close to $\theta^*$, and then $\mu(\theta)\ge m_\theta(Y)>1-\delta$, since $m_\theta$ is increasing.
+
+\emph{Step 5: conclusion.} $\mu$ is continuous on the interval $A=[\theta_b,\theta^*)$, with $\mu(\theta_b)=\mb_b$ and $\sup_A\mu=1$. By the intermediate value theorem there is $\theta\in A$ with $\mu(\theta)=\mb$. Since $\theta\in A$, Lemma~\ref{lem:inv} gives $n_\infty(\theta)=0$, and Lemma~\ref{lem:totw} gives $c\in\Sset(\kappa,\mb)$.
+\end{proof}
+
+\begin{theorem}[Uniqueness]\label{thm:unique}
+Let $\kappa,c>0$ and $\mb\in(0,1)$. Any two weak travelling waves of speed $c$ with far-field density $\mb$ are translates of each other: $(N_2,M_2)(\xi)=(N_1,M_1)(\xi+\xi_0)$ for some $\xi_0\in\R$. Every weak travelling wave satisfies $N'<0$ and $M'>0$.
+\end{theorem}
+
+\begin{proof}
+Let $(n_i,p_i,m_i)$ be the desingularised solutions of the two waves, and $\theta_i,\tau_i$ as in Lemma~\ref{lem:inF}; both trajectories have $\bar s_{\theta_i}=1$ and $L_{\theta_i}(s)\to\operatorname{logit}\mb$ as $s\uparrow1$. If $\theta_1<\theta_2$, Lemma~\ref{lem:compare} on $(0,1)$ shows that $L_{\theta_2}-L_{\theta_1}$ is positive and increasing, so its limit as $s\uparrow1$ is positive; but that limit is $\operatorname{logit}\mb-\operatorname{logit}\mb=0$. By symmetry $\theta_1=\theta_2$, and therefore $(n_2,p_2,m_2)(y)=(n_1,p_1,m_1)(y+\tau)$ with $\tau:=\tau_2-\tau_1$. The original variable is recovered by $\xi_i(y)=\int_0^y(1-m_i)$; hence $\xi_2(y)=\xi_1(y+\tau)-\xi_1(\tau)$ and $N_2(\xi_2(y))=n_1(y+\tau)=N_1(\xi_2(y)+\xi_1(\tau))$, and similarly for $M$. Finally $p<0$ by Lemma~\ref{lem:inF}, so $N'=p/(1-m)<0$ in the original variable, and $M'=\frac\kappa cNM>0$.
+\end{proof}
+
+\begin{proposition}[The critical wave is the lowest non-overshooting trajectory]\label{prop:boundary}
+Let $\mb\in(0,1)$ be such that $c_0\in\Sset(\kappa,\mb)$ (by Theorem~A and Theorem~\ref{thm:beyond} this holds whenever $\mb\le\mb^\#(\kappa)$), let $c=c_0$, and let $\theta_w$ be the parameter of the wave of speed $c_0$. Then $T_\theta<\infty$ for every $\theta\in(0,\theta_w)$, and $T_\theta=\infty$ for every $\theta\in[\theta_w,1)$.
+\end{proposition}
+
+\begin{proof}
+The second assertion is Step~1 of the proof of Theorem~\ref{thm:cont}. Let $\theta<\theta_w$ and suppose $T_\theta=\infty$. If $n_\infty(\theta)>0$, then $m_\theta\to1$ as $s\uparrow\bar s_\theta<1$, whereas $m_{\theta_w}>m_\theta$ on $(0,\bar s_\theta)$ by Lemma~\ref{lem:compare} and $m_{\theta_w}(\bar s_\theta)<\mb<1$, a contradiction. So $n_\infty(\theta)=0$, and as in Step~2 of that proof $\operatorname{logit}m_\infty(\theta)<\operatorname{logit}\mb$. Lemma~\ref{lem:totw} then gives a weak travelling wave of speed $c_0=2\sqrt{1-\mb}$ with far-field density $m_\infty(\theta)<\mb$, that is, of speed below $2\sqrt{1-m_\infty(\theta)}$, which contradicts Theorem~\ref{thm:nonexist}.
+\end{proof}
+
+\begin{remark}
+In \cite{CSBML} the trajectories of the unstable manifold are labelled by a parameter $\alpha$ defined through the asymptotics $m\sim\alpha e^{\kappa y/c}$ as $y\to-\infty$, with a fixed normalisation of $n$, and the critical wave is conjectured to correspond to the infimum $\alpha_0(c_0)$ of the parameters whose trajectories do not overshoot. By those asymptotics \cite[Lemma~3.1]{CSBML}, larger $\alpha$ means larger $m$ at a given small value of $1-n$, which is the order used here (Lemma~\ref{lem:family}(c)). Proposition~\ref{prop:boundary} is the corresponding statement in our parametrisation; we have not re-derived the asymptotics of \cite[Lemma~3.1]{CSBML}, and none of our results depends on them.
+\end{remark}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem A]
+By Proposition~\ref{prop:critical}, \eqref{eq:reduced} with $c=c_0$ has a solution with the properties of Proposition~\ref{prop:limits}; by Proposition~\ref{prop:forward} it yields a smooth weak travelling wave of speed $c_0$ with the stated monotonicity. Hence $c_0\in\Sset$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:interval}]
+The first assertion follows from Proposition~\ref{prop:super} together with Proposition~\ref{prop:forward}. By Lemma~\ref{lem:roots}, $c\lambda_-(c)>1-\mb$ for every $c>c_0$, which gives the second assertion, and the condition $\kappa\mb\le c\lambda_-(c)$ holds exactly for $c\in(c_0,c_1]$ when $1-\mb<\kappa\mb<2(1-\mb)$, which gives the third.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(i) is Theorem~\ref{thm:nonexist}, and (ii) is Theorem~\ref{thm:cont} (the case $\hat m=\mb$ being trivial).
+
+(iii) Let $c>\max\{c_0,c_\kappa\}$. We exhibit $\mb_b\in(0,\mb)$ with $c\in\Sset(\kappa,\mb_b)$; then (ii) gives $c\in\Sset(\kappa,\mb)$.
+
+If $c\ge2$, put $\mb_b:=\frac12\min\{\mb,1/(\kappa+1)\}$ and $r_b:=1-\mb_b$. Then $\kappa\mb_b\le r_b$, and $c\ge2>2\sqrt{r_b}$, so Lemma~\ref{lem:roots} (applied with $r_b$ in place of $r$) gives $\kappa\mb_b\le r_b<c\lambda_-(c)$; Proposition~\ref{prop:interval} yields $c\in\Sset(\kappa,\mb_b)$.
+
+If $c<2$, put $\mb_b:=1-c^2/4\in(0,1)$. By Lemma~\ref{lem:elem}, $c>c_0$ gives $\mb_b<\mb$, and $c>c_\kappa$ gives $\mb_b<2/(\kappa+2)$. Since $c=2\sqrt{1-\mb_b}$ is the linear speed for the far-field density $\mb_b$, Theorem~A (applied with $\mb_b$ in place of $\mb$) yields $c\in\Sset(\kappa,\mb_b)$.
+
+(iv) If $\mb\le2/(\kappa+2)$, then $c_0\ge c_\kappa$ by Lemma~\ref{lem:elem}, so (iii) gives $(c_0,\infty)\subset\Sset$. If $\mb<2/(\kappa+2)$, Theorem~A gives $c_0\in\Sset$. If $\mb=2/(\kappa+2)$, then $c_0=\lim_{j}(c_0+1/j)$ is a limit of speeds in $\Sset$, so $c_0\in\Sset$ by Theorem~\ref{thm:closed}, whose proof uses only part (iii) of the present theorem and the results of Sections~\ref{sec:iteration}--\ref{sec:shooting}. Part (i) gives $\Sset\subset[c_0,\infty)$.
+
+(vi) is Theorem~\ref{thm:closed}: $\Sset$ is closed in $(0,\infty)$ and contained in $[c_0,\infty)$ by (i), and nonempty by (iii), so it has a smallest element, which is at least $c_0$.
+
+(v) Uniqueness and monotonicity are Theorem~\ref{thm:unique}, and $M<\mb$ follows from $M'>0$. In the desingularised variable $(n,p,m)$ solves the polynomial system \eqref{eq:desing}, hence is $C^\infty$; the change of variables $\xi(y)=\int_0^y(1-m)$ is a $C^\infty$ diffeomorphism with $\xi'\ge1-\mb>0$, so $N$ and $M$ are $C^\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:large}]
+For $\mb\le2/(\kappa+2)$ this is Theorem~\ref{thm:main}(iv). For $\mb>2/(\kappa+2)$, Lemma~\ref{lem:elem} gives $c_\kappa>c_0$, so Theorem~\ref{thm:main}(iii) gives $(c_\kappa,\infty)\subset\Sset$, and (i) gives $\Sset\subset[c_0,\infty)$. By Theorem~\ref{thm:main}(vi) the minimum $c^*$ exists, and $c_0\le c^*\le c_\kappa$ because $c_\kappa\in\overline{(c_\kappa,\infty)}\subset\Sset$ by closedness; finally $c_\kappa<2$.
+\end{proof}
+
+\section{Closedness of the set of speeds}\label{sec:closed}
+
+\begin{theorem}\label{thm:closed}
+Let $\kappa>0$ and $\mb\in(0,1)$. If $c_j\in\Sset(\kappa,\mb)$ and $c_j\to c_\infty>0$, then $c_\infty\in\Sset(\kappa,\mb)$. Thus $\Sset(\kappa,\mb)$ is closed in $(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:main}(i), $c_j\ge c_0>0$. By Theorem~\ref{thm:main}(iii), $[2,\infty)\subset\Sset$, because $\max\{c_0,c_\kappa\}<2$; so we may assume $c_\infty<2$ and $c_j\in[c_0,\bar c]$ for some $\bar c<2$.
+
+\emph{Step 1: a limit orbit.} For each $j$ let $(n_j,p_j,m_j)$ be the desingularised solution of \eqref{eq:desing} with $c=c_j$ given by Proposition~\ref{prop:backward}(c) for the wave of speed $c_j$, translated so that $n_j(0)=\frac12$ (possible since $n_j$ is a continuous decreasing function from $1$ to $0$, Theorem~\ref{thm:unique}). By Lemma~\ref{lem:inF} and Lemma~\ref{lem:inv}, $0<n_j<1$, $-\frac1{4c_j}\le p_j<0$, $0<m_j<\mb$, and $n_j$ decreases while $m_j$ increases. Hence $X_j(0)$ lies in a fixed compact set, and after passing to a subsequence $X_j(0)\to(\frac12,p_*,m_*)$ with $p_*\le0$, $m_*\in[0,\mb]$. Let $X=(n,p,m)$ be the maximal solution of \eqref{eq:desing} with $c=c_\infty$ and this initial value. The vector field is polynomial and depends continuously on $c$, and $X_j(y)$ stays in the compact box $B:=[0,1]\times[-\frac1{4c_0},0]\times[0,\mb]$ for all $y$. By continuous dependence on data and parameters, $X_j\to X$ uniformly on compact subintervals of the existence interval of $X$; this forces $X(y)\in B$ there, so that $X$ cannot blow up and exists on $\R$, and $X_j\to X$ locally uniformly on $\R$. In the limit, $n$ is nonincreasing, $p\le0$, $0\le m\le\mb$, $m$ is nondecreasing, and $n(0)=\frac12$.
+
+\emph{Step 2: $n>0$ and $n<1$.} If $n(y_1)=0$, then $y_1$ is a minimum of $n\ge0$, so $p(y_1)=0$; then $(0,0,m(y_1))$ is an equilibrium of \eqref{eq:desing}, so $X$ is constant by uniqueness, contradicting $n(0)=\frac12$. If $n(y_1)=1$, then $p(y_1)=0$, and $(1,0,m(y))$ with $m'=\frac\kappa cm(1-m)$ is a solution through $X(y_1)$, so $n\equiv1$ by uniqueness, again a contradiction.
+
+\emph{Step 3: the limit at $-\infty$.} The monotone bounded functions $n$ and $m$ have limits $n_{-\infty}\in[\frac12,1]$ and $m_{-\infty}\in[0,\mb]$ as $y\to-\infty$. Since $p=n'$ is bounded with bounded derivative, Lemma~\ref{lem:barbalat} gives $p\to0$. Then $p'=-cp-n(1-n)(1-m)$ has a limit, which must vanish, so $n_{-\infty}(1-n_{-\infty})(1-m_{-\infty})=0$; as $n_{-\infty}\ge\frac12$ and $1-m_{-\infty}\ge1-\mb>0$, $n_{-\infty}=1$. Then $m'\to\frac{\kappa}{c}m_{-\infty}(1-m_{-\infty})$, which must also vanish; as $m_{-\infty}\le\mb<1$, $m_{-\infty}=0$. Thus $X(y)\to P_1$ as $y\to-\infty$.
+
+\emph{Step 4: the hostile case $m\equiv0$ is impossible.} Since $\{m=0\}$ is invariant, either $m\equiv0$ or $m>0$ on $\R$. Suppose $m\equiv0$. Then $n>0$ solves $n''+c_\infty n'+n(1-n)=0$ on $\R$, and as in Lemma~\ref{lem:inv} (monotone bounded $n$ and Lemma~\ref{lem:barbalat}) $n(y)\to n_\infty$ with $n_\infty(1-n_\infty)=0$, so $n_\infty=0$. Hence $a(y):=1-n(y)\to1>c_\infty^2/4$, because $c_\infty<2$. The function $e^{c_\infty y/2}n>0$ satisfies $\omega''+(a-c_\infty^2/4)\omega=0$, so with $\delta:=\frac12(1-c_\infty^2/4)>0$ there is $y_*$ with $a-c_\infty^2/4\ge\delta$ on $[y_*,\infty)$, and Lemma~\ref{lem:sturm} (with $T=\pi/\sqrt\delta$) contradicts $\omega>0$. So $m>0$ on $\R$.
+
+\emph{Step 5: the limit at $+\infty$ and conclusion.} Now $n<1$ and $m>0$ on $\R$ and $X(y)\to P_1$ as $y\to-\infty$, so Lemma~\ref{lem:family}(d) gives $\theta\in(0,1)$ and $\tau$ with $X(y)=X_\theta(y-\tau)$; here $c=c_\infty$ and $T_\theta=\infty$ since $n>0$. By Lemma~\ref{lem:inv}, $n_\infty(\theta)\in[0,1)$, $m_*^\infty:=m_\infty(\theta)\in(0,\mb]<1$ exist and $n_\infty(\theta)=0$ or $m_*^\infty=1$; hence $n_\infty(\theta)=0$. Lemma~\ref{lem:totw} gives $c_\infty\in\Sset(\kappa,m_*^\infty)$. If $m_*^\infty=\mb$ we are done. If $m_*^\infty<\mb$, Theorem~\ref{thm:cont} gives $c_\infty\in\Sset(\kappa,\mb)$.
+\end{proof}
+
+\begin{remark}
+In the borderline case $\mb=2/(\kappa+2)$ one has $c_0=c_\kappa$, and Theorem~\ref{thm:main}(iii) gives $(c_0,\infty)\subset\Sset$; taking $c_j=c_0+1/j$ in Theorem~\ref{thm:closed} gives $c_0\in\Sset$. The three degenerate scenarios a hostile reader might worry about for the limit orbit are excluded as follows: $m\equiv0$ (the Fisher--KPP orbit) by Step~4, which needs $c_\infty<2$; $m\equiv\mb$ or $n\equiv0$ by $n(0)=\frac12$ and Step~2; and a limit connecting $P_1$ to $(0,m_*^\infty)$ with $m_*^\infty<\mb$ by Step~5, since then $c_0=c_\infty\in\Sset(\kappa,m_*^\infty)$ would contradict Theorem~\ref{thm:nonexist}, which forces $m_*^\infty\ge\mb$.
+\end{remark}
+
+
+\subsection{Joint closedness and the minimal speed as a function of \texorpdfstring{$\mb$}{m}}
+
+\begin{theorem}\label{thm:jointclosed}
+Let $\kappa>0$, let $\mb_j,\mb\in(0,1)$ with $\mb_j\to\mb$, and let $c_j\in\Sset(\kappa,\mb_j)$ with $c_j\to c\in(0,\infty)$. Then $c\in\Sset(\kappa,\mb)$.
+\end{theorem}
+
+\begin{proof}
+If $c\ge2$, then $c>\max\{c_0,c_\kappa\}$ and $c\in\Sset(\kappa,\mb)$ by Theorem~\ref{thm:main}(iii). Let $c<2$. Discarding finitely many $j$, we may assume $c/2\le c_j\le\bar c:=(c+2)/2<2$ and $\mb_j\le\mb':=(1+\mb)/2<1$. We follow the proof of Theorem~\ref{thm:closed} and indicate every change.
+
+\emph{Step 1.} Let $(n_j,p_j,m_j)$ be the desingularised orbit of the wave of speed $c_j$ and far-field density $\mb_j$, normalised by $n_j(0)=\frac12$. By Lemmas~\ref{lem:inF} and~\ref{lem:inv}, $0<n_j<1$, $-\frac1{4c_j}\le p_j<0$ and $0<m_j<\mb_j$, so $X_j(y)$ lies in the compact box $B':=[0,1]\times[-\frac1{2c},0]\times[0,\mb']$ for all $y$. Passing to a subsequence, $X_j(0)\to(\frac12,p_*,m_*)$; let $X=(n,p,m)$ be the maximal solution of \eqref{eq:desing} with speed $c$ and this initial value. Continuous dependence on data and parameters gives $X_j\to X$ locally uniformly on $\R$ and $X(y)\in B'$ for all $y$, exactly as before. In the limit $n$ is nonincreasing, $p\le0$, $m$ is nondecreasing, $n(0)=\frac12$, and $m(y)=\lim_jm_j(y)\le\lim_j\mb_j=\mb$ for every $y$.
+
+\emph{Steps 2--4} are unchanged, with $\mb'$ in place of $\mb$ in Step~3 (so that $1-m_{-\infty}\ge1-\mb'>0$) and with $c_\infty:=c<2$ in Step~4.
+
+\emph{Step 5.} As before $X(y)=X_\theta(y-\tau)$ for some $\theta\in(0,1)$, $\tau\in\R$, with $T_\theta=\infty$, and $m_\infty(\theta)\le\mb<1$ because $m\le\mb$. By Lemma~\ref{lem:inv}, $n_\infty(\theta)=0$, and Lemma~\ref{lem:totw} gives $c\in\Sset(\kappa,m_\infty(\theta))$. If $m_\infty(\theta)<\mb$, Theorem~\ref{thm:cont} gives $c\in\Sset(\kappa,\mb)$.
+\end{proof}
+
+Theorem~\ref{thm:closed} is the special case $\mb_j=\mb$. Theorem~\ref{thm:jointclosed} is Theorem~\ref{thm:struct}(a).
+
+\begin{corollary}\label{cor:cstar}
+Let $\kappa>0$.
+\begin{enumerate}
+\item[(a)] $\mb\mapsto c^*(\kappa,\mb)$ is non-increasing and lower semicontinuous on $(0,1)$, hence right-continuous.
+\item[(b)] $\Lambda(\kappa)=\{\mb\in(0,1):c^*(\kappa,\mb)=c_0\}$ is relatively closed in $(0,1)$ and contains $(0,2/(\kappa+2)]$ (by Corollary~\ref{cor:beyond}(a) it even contains $(0,\mb^\#(\kappa)]$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) If $\mb_1\le\mb_2$, then $\Sset(\kappa,\mb_1)\subset\Sset(\kappa,\mb_2)$ by Theorem~\ref{thm:main}(ii), so $c^*(\kappa,\mb_2)\le c^*(\kappa,\mb_1)$. Let $\mb_j\to\mb\in(0,1)$. By Corollary~\ref{cor:large}, $2\sqrt{1-\mb_j}\le c^*(\kappa,\mb_j)\le\max\{2\sqrt{1-\mb_j},c_\kappa\}\le2$. Choose a subsequence along which $c^*(\kappa,\mb_j)$ converges to $\liminf_jc^*(\kappa,\mb_j)=:c$; then $c\ge2\sqrt{1-\mb}>0$, and Theorem~\ref{thm:jointclosed} gives $c\in\Sset(\kappa,\mb)$, so $c\ge c^*(\kappa,\mb)$. This is lower semicontinuity. If $\mb_j\downarrow\mb$, monotonicity gives $c^*(\kappa,\mb_j)\le c^*(\kappa,\mb)$, and lower semicontinuity gives the reverse inequality in the limit; thus $c^*(\kappa,\cdot)$ is right-continuous.
+
+(b) If $\mb_j\in\Lambda(\kappa)$ and $\mb_j\to\mb\in(0,1)$, then $2\sqrt{1-\mb_j}\in\Sset(\kappa,\mb_j)$ converges to $2\sqrt{1-\mb}>0$, so $2\sqrt{1-\mb}\in\Sset(\kappa,\mb)$ by Theorem~\ref{thm:jointclosed}, and $\mb\in\Lambda(\kappa)$ by Theorem~\ref{thm:main}(i). The inclusion $(0,2/(\kappa+2)]\subset\Lambda(\kappa)$ is Theorem~\ref{thm:main}(iv).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}(a),(b)]
+Part (a) is Theorem~\ref{thm:jointclosed}. In part (b), the monotonicity and right-continuity of $c^*$, the closedness of $\Lambda(\kappa)$ and $(0,2/(\kappa+2)]\subset\Lambda(\kappa)$ are Corollary~\ref{cor:cstar}, the inclusion $(0,\mb^\#(\kappa)]\subset\Lambda(\kappa)$ (with $\mb^\#(\kappa)>2/(\kappa+2)$) is Corollary~\ref{cor:beyond}(a), and the identity $\Lambda(\kappa)\cap[\mb_1(\kappa),1)=\emptyset$ is Theorem~\ref{thm:pushed}(a). Hence the set of pushed densities, $P:=(0,1)\setminus\Lambda(\kappa)$, is relatively open and contains $[\mb_1(\kappa),1)$; its infimum $\mb_{pp}(\kappa)$ is at least $\mb^\#(\kappa)>2/(\kappa+2)$, is positive, and does not belong to the open set $P$, so $\mb_{pp}(\kappa)\in\Lambda(\kappa)$; as $\mb_1(\kappa)\notin\Lambda(\kappa)$, $\mb_{pp}(\kappa)<\mb_1(\kappa)$.
+\end{proof}
+
+
+\begin{proposition}[The threshold function $\Phi$]\label{prop:Phi}
+Let $\kappa>0$ and, for $c\in(0,2)$, let $A_c:=\{\mb\in(0,1):c\in\Sset(\kappa,\mb)\}$.
+\begin{enumerate}
+\item[(a)] $A_c$ is non-empty and closed in $(0,1)$ and $A_c\subset[1-c^2/4,1)$. Hence $\Phi(c):=\min A_c$ exists, $1-c^2/4\le\Phi(c)<1$, and, for $\mb\in(0,1)$, $c\in\Sset(\kappa,\mb)\iff\mb\ge\Phi(c)$. Equivalently, $\Sset(\kappa,\mb)\cap(0,2)=\{c\in(0,2):\Phi(c)\le\mb\}$.
+\item[(b)] $\Phi$ is lower semicontinuous on $(0,2)$.
+\item[(c)] $\Phi(c)=1-c^2/4$ for $c\in[c_\kappa,2)$, and in fact for $c\in[c^\#(\kappa),2)$, where $c^\#(\kappa)<c_\kappa$ (Corollary~\ref{cor:beyond}(b)); moreover $\Phi(c)>2/(\kappa+2)\ge\Phi(c')$ whenever $0<c<c_\kappa\le c'<2$. Moreover $\mb\in\Lambda(\kappa)$ if and only if $\Phi(2\sqrt{1-\mb})=\mb$, and $\mb\notin\Lambda(\kappa)$ if and only if $\Phi(2\sqrt{1-\mb})>\mb$.
+\item[(d)] The following are equivalent: (i) $\Sset(\kappa,\mb)=[c^*(\kappa,\mb),\infty)$ for every $\mb\in(0,1)$; (ii) $\Phi$ is non-increasing on $(0,2)$; (iii) $\Phi$ is non-increasing on $(0,c_\kappa]$; (iv) $\Phi$ is non-increasing on $(0,c^\#(\kappa)]$.
+\item[(e)] $\mb_{pp}(\kappa)>2/(\kappa+2)$ if and only if $\Phi(c)=1-c^2/4$ for all $c$ in some interval $(c_\kappa-\varepsilon,c_\kappa)$. Both conditions hold for every $\kappa>0$: $\mb_{pp}(\kappa)\ge\mb^\#(\kappa)>2/(\kappa+2)$ by Corollary~\ref{cor:beyond}(a), and $\varepsilon=c_\kappa-c^\#(\kappa)$ is admissible by Corollary~\ref{cor:beyond}(b).
+\item[(f)] If $0<c\le\min\{1/(2\pi),\kappa/(16\sqrt2)\}$, then $1-\Phi(c)<128\,c^4/\kappa^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $\mb\in A_c$ then $c\ge c_0=2\sqrt{1-\mb}$ by Theorem~\ref{thm:main}(i), that is, $\mb\ge1-c^2/4>0$. $A_c\ne\emptyset$ by Theorem~\ref{thm:struct}(c). If $\mb_j\in A_c$ and $\mb_j\to\mb\in(0,1)$, then $\mb\in A_c$ by Theorem~\ref{thm:jointclosed} (with $c_j=c$); so $A_c$ is closed in $(0,1)$. Since $A_c\subset[1-c^2/4,1)$ with $1-c^2/4>0$, the infimum of $A_c$ is a limit of points of $A_c$ lying in $[1-c^2/4,1)$, and belongs to $A_c$ by closedness. The equivalence follows from this and the monotonicity of $\Sset$ in $\mb$ (Theorem~\ref{thm:main}(ii)): if $\mb\ge\Phi(c)$ then $c\in\Sset(\kappa,\Phi(c))\subset\Sset(\kappa,\mb)$, and if $\mb<\Phi(c)$ then $\mb\notin A_c$.
+
+(b) Let $c_j\to c$ in $(0,2)$ and let $L:=\liminf_j\Phi(c_j)\in[1-c^2/4,1]$ (by (a), $\Phi(c_j)\ge1-c_j^2/4$). If $L=1$ there is nothing to prove, since $\Phi(c)<1$. Otherwise, along a subsequence $\Phi(c_j)\to L\in(0,1)$, and $c_j\in\Sset(\kappa,\Phi(c_j))$; Theorem~\ref{thm:jointclosed} gives $c\in\Sset(\kappa,L)$, so $\Phi(c)\le L$.
+
+(c) For $c\in[c_\kappa,2)$ put $\mb:=1-c^2/4\in(0,1)$. Then $\mb\le2/(\kappa+2)$, because $c^2\ge c_\kappa^2=4\kappa/(\kappa+2)$, and $\Sset(\kappa,\mb)=[c_0,\infty)=[c,\infty)\ni c$; so $\Phi(c)\le1-c^2/4$, and (a) gives equality. If $c<c_\kappa$, then $\Phi(c)\ge1-c^2/4>1-c_\kappa^2/4=2/(\kappa+2)$; if $c'\ge c_\kappa$, $\Phi(c')=1-c'^2/4\le2/(\kappa+2)$. The extension of the formula $\Phi(c)=1-c^2/4$ to $[c^\#(\kappa),2)$ is Corollary~\ref{cor:beyond}(b), whose proof uses only (a) and the case $c\ge c_\kappa$ of the present part. Finally, with $c_0=2\sqrt{1-\mb}\in(0,2)$: $\mb\in\Lambda(\kappa)\iff c_0\in\Sset(\kappa,\mb)\iff\Phi(c_0)\le\mb$ (by (a)), and $\Phi(c_0)\ge1-c_0^2/4=\mb$ always; the second statement is the complement.
+
+(d) (i)$\Rightarrow$(ii): let $0<c<c'<2$ and $\mb:=\Phi(c)$. Then $c\in\Sset(\kappa,\mb)=[c^*,\infty)$, so $c'\in\Sset(\kappa,\mb)$ and $\Phi(c')\le\mb=\Phi(c)$. (ii)$\Rightarrow$(i): $\Sset(\kappa,\mb)$ is closed with minimum $c^*$ (Theorem~\ref{thm:main}(vi)); let $c\in\Sset(\kappa,\mb)$ and $c'>c$. If $c'\ge2$ then $c'\in\Sset(\kappa,\mb)$ by Theorem~\ref{thm:main}(iii); if $c'<2$ then $c<2$ and $\Phi(c')\le\Phi(c)\le\mb$, so $c'\in\Sset(\kappa,\mb)$ by (a). Hence $\Sset(\kappa,\mb)=[c^*,\infty)$. (ii)$\Rightarrow$(iii) is trivial. (iii)$\Rightarrow$(ii): let $0<c<c'<2$. If $c'\le c_\kappa$ this is (iii); if $c\ge c_\kappa$, $\Phi(c)=1-c^2/4\ge1-c'^2/4=\Phi(c')$ by (c); if $c<c_\kappa<c'$, $\Phi(c)>2/(\kappa+2)\ge\Phi(c')$ by (c). Finally (iii)$\Rightarrow$(iv) is trivial, since $c^\#(\kappa)<c_\kappa$, and (iv)$\Rightarrow$(ii): let $0<c<c'<2$. If $c'\le c^\#$ this is (iv); if $c\ge c^\#$, then $\Phi(c)=1-c^2/4\ge1-c'^2/4=\Phi(c')$ by (c); if $c<c^\#<c'$, then $\Phi(c)\ge1-c^2/4>1-(c^\#)^2/4=\mb^\#(\kappa)\ge1-c'^2/4=\Phi(c')$.
+
+(e) Put $\mb_0:=2/(\kappa+2)$. By definition of the infimum, $(0,\mb_{pp})\subset\Lambda(\kappa)$, and $\mb_{pp}\ge\mb_0$ (Theorem~\ref{thm:struct}(b)). If $\mb_{pp}>\mb_0$, then $(\mb_0,\mb_{pp})\subset\Lambda(\kappa)$, and by (c) $\Phi(2\sqrt{1-\mb})=\mb=1-c^2/4$ with $c=2\sqrt{1-\mb}$ ranging over $(2\sqrt{1-\mb_{pp}},c_\kappa)$. Conversely, if $\Phi(c)=1-c^2/4$ on $(c_\kappa-\varepsilon,c_\kappa)$, then $(\mb_0,\mb_0+\varepsilon')\subset\Lambda(\kappa)$ for some $\varepsilon'>0$ by (c); together with $(0,\mb_0]\subset\Lambda(\kappa)$ this gives $\mb_{pp}\ge\mb_0+\varepsilon'$.
+
+(f) Put $\mb:=\Phi(c)$, so $c\in\Sset(\kappa,\mb)$ and $c\ge c^*(\kappa,\mb)$. Suppose first $\mb<\mb_1(\kappa)$. Then $1-\mb>\min\{1/(16\pi^2),\kappa^2/2048\}$, while $1-\mb\le c^2/4$ by (a); so $c>\min\{1/(2\pi),\kappa/(16\sqrt2)\}$, contrary to the hypothesis. Hence $\mb\ge\mb_1(\kappa)$, and Theorem~\ref{thm:pushed}(a) gives
+\[
+c\ge c^*>\min\Big\{\frac1{2\pi},\Big(\frac{\kappa}{8\sqrt2}\Big)^{1/2}(1-\mb)^{1/4}\Big\}.
+\]
+Since $c\le1/(2\pi)$, the minimum is the second entry, and $c^4>\kappa^2(1-\mb)/128$.
+\end{proof}
+
+Proposition~\ref{prop:Phi} says that the whole set-valued structure of $\Sset$ is encoded in the single lower semicontinuous function $\Phi$ on $(0,c^\#(\kappa))$, since by (c) the function is explicit on $[c^\#(\kappa),2)$; $\Sset(\kappa,\mb)$ is the sublevel set $\{\Phi\le\mb\}$ together with $[2,\infty)$. Whether these sublevel sets are always half-lines is Open problem~1(a) below; by (d) it is equivalent to the monotonicity of $\Phi$ on $(0,c^\#(\kappa)]$.
+
+\section{A window criterion for non-existence, and pushed fronts}\label{sec:pushed}
+
+For a weak travelling wave of speed $c$ write $(n,p,m)$ for its desingularised orbit. By Theorem~\ref{thm:unique}, $n$ decreases from $1$ to $0$, and by \eqref{eq:logit}, $\frac{m}{1-m}=\frac{\mb}{r}\exp\big(-\frac\kappa c\int_y^\infty n\big)$.
+
+\begin{proposition}[Window criterion]\label{prop:window}
+Let $\kappa>0$, $\mb\in(0,1)$, $r=1-\mb$, $c>0$, $\eta\in(0,1)$ and $T>0$. If $c^2<4(1-\eta)r$, then $c\notin\Sset(\kappa,\mb)$. If $c^2\ge4(1-\eta)r$, put
+\[
+w_+:=\tfrac12\Big(c+\sqrt{c^2-4(1-\eta)r}\Big),\quad K:=\frac{\kappa\,\eta\,e^{-w_+T}}{c\,w_+},\quad E:=\frac{\mb}{r}e^{-K},\quad \delta:=\frac{1-\eta}{1+E}-\frac{c^2}4 .
+\]
+If $\delta\ge\pi^2/T^2$, then $c\notin\Sset(\kappa,\mb)$.
+\end{proposition}
+
+\begin{proof}
+Suppose $c\in\Sset(\kappa,\mb)$ and let $(n,p,m)$ be the orbit of its wave. Choose $y_1$ with $n(y_1)=\eta$; then $n\le\eta$ and $m\le\mb$ on $[y_1,\infty)$, so $g:=(1-n)(1-m)\ge g_0:=(1-\eta)r$ there. The function $w:=-p/n>0$ satisfies $\dot w=w^2-cw+g$ on $\R$ (as in the proof of Lemma~\ref{lem:decay}), hence $\dot w\ge w^2-cw+g_0$ on $[y_1,\infty)$.
+
+If $c^2<4g_0$, then $\dot w\ge g_0-c^2/4>0$, which is impossible by Lemma~\ref{lem:riccati}(ii) (a global solution with $g\ge g_0$ on a half-line requires $c^2\ge4g_0$). So $c^2\ge4g_0$.
+
+\emph{Upper bound for $w$.} We claim $w\le w_+$ on $[y_1,\infty)$. If $w(y_2)>w_+$ for some $y_2\ge y_1$, then, with $\phi(w)=w^2-cw+g_0$ increasing on $[c/2,\infty)\ni w_+$, $\phi(w(y_2))>0$, $w$ is increasing as long as it exceeds $w_+$, and $\dot w\ge\phi(w(y_2))>0$; so $w$ reaches $2c$, after which $\dot w\ge w^2-cw\ge w^2/2$ forces $1/w$ to vanish in finite time, contradicting that $w$ is finite on $\R$. Therefore $n(y)=\eta\exp\big(-\int_{y_1}^yw\big)\ge\eta e^{-w_+(y-y_1)}$ for $y\ge y_1$.
+
+\emph{Lower bound for $1-m$ on the window.} For $y\in[y_1,y_1+T]$,
+\[
+\int_y^\infty n\ge\int_{y_1+T}^\infty\eta e^{-w_+(t-y_1)}\dd t=\frac{\eta e^{-w_+T}}{w_+},
+\]
+so $\frac{m}{1-m}\le\frac{\mb}{r}e^{-K}=E$ and $1-m\ge\frac1{1+E}$. Hence $a:=(1-n)(1-m)\ge\frac{1-\eta}{1+E}$ and $a-\frac{c^2}4\ge\delta\ge\frac{\pi^2}{T^2}$ on $[y_1,y_1+T]$.
+
+\emph{Sturm argument.} The function $\omega:=e^{cy/2}n>0$ satisfies $\omega''+(a-c^2/4)\omega=0$, and $a-\frac{c^2}4\ge\delta\ge\pi^2/T^2$ on $[y_1,y_1+T]$. This contradicts Lemma~\ref{lem:sturm} (whose proof is the integration by parts against $\sin(\pi(y-y_1)/T)$), and proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:window}
+Fix $\eta,T$ and suppose $c_1\ge c_0$ satisfies $c_1^2\ge4(1-\eta)r$ and $\delta(c_1)\ge\pi^2/T^2$. Then $\Sset(\kappa,\mb)\cap[c_0,c_1]=\emptyset$.
+\end{corollary}
+
+\begin{proof}
+For $c\ge c_0$ one has $c^2\ge4r>4(1-\eta)r$. As $c$ increases, $w_+$ increases, so $K$ decreases and $E$ increases, so $\frac{1-\eta}{1+E}$ decreases, while $c^2/4$ increases. Hence $\delta$ is strictly decreasing in $c$ on $[c_0,\infty)$, and $\delta(c)\ge\delta(c_1)\ge\pi^2/T^2$ for $c\in[c_0,c_1]$; apply Proposition~\ref{prop:window}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pushed}]
+(a) By Proposition~\ref{prop:uniform}, $\Sset(\kappa,\mb)\cap[c_0,\beta c_0]=\emptyset$. By Theorem~\ref{thm:main}(i),(vi) the minimum $c^*(\kappa,\mb)$ exists and is at least $c_0$, so $c^*(\kappa,\mb)>\beta c_0$. If $\mb\ge\mb_1(\kappa)$, the case $\beta=1$ applies and gives $c^*>c_0$. For such $\mb$, put $r=1-\mb$ and $\beta(r):=\min\{1/(4\pi\sqrt r),\,(\kappa^2/(2048r))^{1/4}\}$; then $\beta(r)\ge1$, both conditions of Proposition~\ref{prop:uniform} hold with $\beta=\beta(r)$, and
+\[
+\beta(r)\,c_0=2\sqrt r\,\beta(r)=\min\Big\{\frac{1}{2\pi},\,\Big(\frac{\kappa}{8\sqrt2}\Big)^{1/2}r^{1/4}\Big\},
+\]
+which is the stated lower bound. Since $\beta(r)\to\infty$ as $r\downarrow0$ and $c^*/c_0>\beta(r)$, $c^*/c_0\to\infty$.
+
+(b) We apply Corollary~\ref{cor:window}. The verification uses only rational arithmetic with finite decimals and the following elementary facts.
+\begin{itemize}
+\item[(E1)] For $0\le x<N+2$, $e^x\le U_N(x):=\sum_{k=0}^N\frac{x^k}{k!}+\frac{x^{N+1}}{(N+1)!\,(1-x/(N+2))}$, since $k!\ge(N+1)!\,(N+2)^{k-N-1}$ for $k>N$, so the tail of the exponential series is dominated by a geometric series.
+\item[(E2)] For $x\ge0$ and every $N$, $e^x\ge\sum_{k=0}^N x^k/k!$.
+\item[(E3)] $\pi<3.141593$.
+\end{itemize}
+Fix a row of Table~\ref{tab:certificates} and write $r=1-\mb$. Since $c_1\ge c_0$, $A:=c_1^2-4(1-\eta)r\ge4r-4(1-\eta)r>0$, so $c_1^2\ge4(1-\eta)r$, and $w_+=\frac12(c_1+\sqrt A)$. The numbers in Table~\ref{tab:certificates} are finite decimals, obtained and used as follows (all rounding directions are conservative).
+\begin{enumerate}
+\item $\bar s$ satisfies $\bar s^2\ge A$ (checked by squaring), so $w_+\le\bar w:=\frac12(c_1+\bar s)$.
+\item $X$ is $1/U_{16}(\bar wT)$ rounded down to $7$ places. By (E1), $X\le e^{-\bar wT}\le e^{-w_+T}$.
+\item $K=\kappa\eta e^{-w_+T}/(c_1w_+)\ge\kappa\eta X/(c_1\bar w)\ge\underline K$, where $\underline K$ is the last quantity rounded down to $6$ places.
+\item $V$ is $\sum_{k=0}^{25}\underline K^k/k!$ rounded down to $6$ places. By (E2), $e^K\ge e^{\underline K}\ge V$, so $E=\frac{\mb}re^{-K}\le\frac{\mb}{rV}\le\bar E$, where $\bar E$ is $\mb/(rV)$ rounded up to $6$ places.
+\item $\delta=\frac{1-\eta}{1+E}-\frac{c_1^2}4\ge\frac{1-\eta}{1+\bar E}-\frac{c_1^2}4\ge\underline\delta$, with $\underline\delta$ the last quantity rounded down to $6$ places.
+\item By (E3), $\pi^2/T^2<\bar\pi_T:=3.141593^2/T^2$, rounded up to $7$ places.
+\end{enumerate}
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Rational certificates for Theorem~\ref{thm:pushed}(b). Inputs $(\kappa,\mb,c_1,\eta,T)$ and the conservatively rounded intermediate quantities of steps~1--6 in the proof; the last column is the verified margin $\underline\delta-\bar\pi_T>0$. Here $c_0=2\sqrt{1-\mb}=0.2,\ 0.4,\ 0.774596\ldots$ respectively.}\label{tab:certificates}
+\begin{tabular}{@{}rcccccrr@{}}
+\toprule
+$\kappa$ & $\mb$ & $c_1$ & $\eta$ & $T$ & $A$ & $\bar s$ & $\bar w$\\
+\midrule
+$1$ & $0.99$ & $0.2039$ & $0.5$ & $6$ & $0.02157521$ & $0.146886$ & $0.175393$ \\
+$10$ & $0.96$ & $0.4278$ & $0.35$ & $5$ & $0.07901284$ & $0.281093$ & $0.3544465$ \\
+$100$ & $0.85$ & $0.7891$ & $0.2$ & $4.5$ & $0.14267881$ & $0.377729$ & $0.5834145$ \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$\kappa$ & $\bar wT$ & $X$ & $\underline K$ & $V$ & $\bar E$ & $\underline\delta$ & $\bar\pi_T$ & margin\\
+\midrule
+$1$ & $1.052358$ & $0.3491135$ & $4.880981$ & $131.759856$ & $0.751367$ & $0.275097$ & $0.2741558$ & $9.412\times10^{-4}$\\
+$10$ & $1.7722325$ & $0.1699531$ & $3.922885$ & $50.54606$ & $0.474815$ & $0.39498$ & $0.3947843$ & $1.957\times10^{-4}$\\
+$100$ & $2.62536525$ & $0.0724133$ & $3.145857$ & $23.239583$ & $0.243837$ & $0.487501$ & $0.487388$ & $1.130\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+In each row $\underline\delta>\bar\pi_T$ (the margins are $9.4\times10^{-4}$, $1.9\times10^{-4}$ and $1.1\times10^{-4}$, all larger than $10^{-4}$), hence $\delta(c_1)>\pi^2/T^2$; and $c_1\ge c_0$ because $c_0=0.2,\ 0.4,\ 2\sqrt{0.15}=0.774596\ldots$ is smaller than $c_1$. Corollary~\ref{cor:window} gives $\Sset\cap[c_0,c_1]=\emptyset$, and as $\Sset\subset[c_0,\infty)$, $\inf\Sset\ge c_1>c_0$; by Theorem~\ref{thm:closed} the infimum is attained and $c^*>c_1$.
+\end{proof}
+
+
+\subsection{A uniform window near \texorpdfstring{$\mb=1$}{m = 1}}
+
+\begin{proposition}\label{prop:uniform}
+Let $\kappa>0$, $\beta\ge1$ and $\mb\in(0,1)$ with
+\[
+r=1-\mb\le\min\Big\{\frac{1}{16\pi^2\beta^2},\,\frac{\kappa^2}{2048\beta^4}\Big\}.
+\]
+Then every $c\in[c_0,\beta c_0]$ satisfies the hypotheses of Proposition~\ref{prop:window} with $\eta=\frac14$ and $T=2\pi$. Consequently $\Sset(\kappa,\mb)\cap[c_0,\beta c_0]=\emptyset$.
+\end{proposition}
+
+\begin{proof}
+Let $c\in[c_0,\beta c_0]$, so that $4r\le c^2\le4\beta^2r$; in particular $c^2\ge4(1-\eta)r$. Since $\sqrt{c^2-4(1-\eta)r}\le c$, we have $w_+\le c$, and therefore
+\[
+K=\frac{\kappa\eta e^{-w_+T}}{c\,w_+}\ge\frac{\kappa e^{-2\pi c}}{4c^2}\ge\frac{\kappa\,e^{-4\pi\beta\sqrt r}}{16\beta^2r}\ge\frac{\kappa}{16e\beta^2r},
+\]
+where the last step uses $4\pi\beta\sqrt r\le1$, which is the assumption $r\le1/(16\pi^2\beta^2)$. The function $x\mapsto x^{-1/2}\log x$ attains its maximum $2/e$ on $(0,\infty)$ at $x=e^2$, so $\log(2/r)\le\frac{2}{e}\sqrt{2/r}$. The assumption $r\le\kappa^2/(2048\beta^4)$ is equivalent to $\kappa\ge32\sqrt2\,\beta^2\sqrt r$, and hence
+\[
+K\ge\frac{\kappa}{16e\beta^2r}\ge\frac{2\sqrt2}{e\sqrt r}\ge\log\frac2r .
+\]
+Thus $e^{-K}\le r/2$ and $E=\frac{\mb}{r}e^{-K}\le\frac{\mb}{2}<\frac12$, so that
+\[
+\delta=\frac{1-\eta}{1+E}-\frac{c^2}{4}>\frac{3/4}{3/2}-\beta^2r\ge\frac12-\frac{1}{16\pi^2}>\frac14=\frac{\pi^2}{T^2}.
+\]
+Proposition~\ref{prop:window} gives $c\notin\Sset(\kappa,\mb)$.
+\end{proof}
+
+\subsection*{Numerical shooting (not a proof)}
+For fixed $c<2$ let $\Phi(c)=\Phi(\kappa;c)$ be the function of Proposition~\ref{prop:Phi}. By that proposition, $c\in\Sset(\kappa,\mb)$ if and only if $\mb\ge\Phi(c)$; in particular the boundary case $\mb=\Phi(c)$ is admissible, because the infimum defining $\Phi$ is attained by the joint closedness Theorem~\ref{thm:jointclosed}. This is how the numerics treat it. Linear determinacy at $c$ means $\Phi(c)=1-c^2/4$. We computed $\Phi$ by double-precision shooting on the unstable manifold in the variables $(\log n,-p/n,\operatorname{logit}m)$, bisecting on the shooting parameter between orbits that overshoot ($n$ reaches $0$) and orbits that do not. The integrator is the explicit Runge--Kutta method of order~8 \texttt{DOP853} of SciPy, with relative tolerance $10^{-12}$ and absolute tolerance $10^{-14}$; orbits start at distance $10^{-7}$ from $P_1$ along the linearised unstable manifold, and the integration is truncated once $\log n<-80$, after which the matrix density is frozen and overshooting is decided from the roots of the linear Riccati equation for $-p/n$; the bisection on the initial value of $\operatorname{logit}m$ stops at relative width $10^{-10}$. The classification stabilises under changes of the matching point, termination level and tolerances (differences $\lesssim10^{-9}$ in $\Phi$). The minimal speed is $c^*=\min\{c:\Phi(c)\le\mb\}$. Representative values are listed in Table~\ref{tab:numerics}.
+\begin{table}[!htbp]
+\centering\small
+\caption{Numerical shooting values of the minimal speed (rounded; not a proof).}\label{tab:numerics}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$\kappa$ & $\mb$ & $c_0$ & numerical $c^*$ & $c_\kappa$\\
+\midrule
+$1$ & $0.7$ & $1.095445$ & $1.095447$ (pulled up to tolerance) & $1.154701$\\
+$1$ & $0.8$ & $0.894427$ & $0.89808$ & $1.154701$\\
+$1$ & $0.9$ & $0.632456$ & $0.69250$ & $1.154701$\\
+$1$ & $0.95$ & $0.447214$ & $0.57475$ & $1.154701$\\
+$10$ & $0.5$ & $1.414214$ & $1.45387$ & $1.825742$\\
+$3$ & $0.75$ & $1.000000$ & $1.06116$ & $1.549193$\\
+$30$ & $0.75$ & $1.000000$ & $1.38419$ & $1.936492$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The numerical pulled--pushed transition, defined by $\Phi(c)-(1-c^2/4)>10^{-6}$, occurs at $\mb\approx0.7655$ for $\kappa=1$, $\approx0.4981$ for $\kappa=4$ and $\approx0.3345$ for $\kappa=10$, compared with $2/(\kappa+2)\approx0.667,\ 0.333,\ 0.167$ and with the proved lower bounds $\mb^\#(\kappa)=52/(25\kappa+52)\approx0.675,\ 0.342,\ 0.172$ of Theorem~\ref{thm:beyond}. By Corollary~\ref{cor:beyond}(a) the transition lies strictly above $2/(\kappa+2)$ for every $\kappa>0$; this is proved, whereas the numerical values above are not. The speeds found by the shooting scan agree with direct finite-volume simulations of the partial differential equations \eqref{eq:model} (explicit finite-volume scheme on the domain $[0,300]$ with mesh width $0.1$ and time step $0.002$, final time $t=160$, speed of the level set $N=\frac12$): $0.6936$ against $c^*=0.6925$ for $(\kappa,\mb)=(1,0.9)$, $1.4521$ against $1.4539$ for $(10,0.5)$ and $0.5780$ against $0.5748$ for $(1,0.95)$, while for $(1,0.7)$ the simulated speed $1.0896$ approaches $c_0=1.0954$ from below, as expected for a pulled front. These simulations are a sanity check, not a result.
+
+At small speeds the numerical overshoot boundary approaches $\mb=1$ very quickly but stays below it, as Theorem~\ref{thm:struct}(c) requires: for $\kappa=1$ we find $1-\Phi(c)\approx4.98\times10^{-3}$, $1.79\times10^{-3}$, $5.92\times10^{-4}$, $1.30\times10^{-4}$, $1.56\times10^{-5}$ for $c=0.398$, $0.36$, $0.33$, $0.30$, $0.27$, roughly like $\exp(-0.8/c^2)$. This is consistent with $c^*(1,\mb)\to0$ at a logarithmic rate in $1-\mb$, and again it is numerics only.
+
+
+\section{The fully degenerate matrix and the limit \texorpdfstring{$\mb\uparrow1$}{m -> 1}}\label{sec:degenerate}
+
+Throughout this section $\kappa>0$ and $c>0$ are fixed, and we use the family $X_\theta=(n_\theta,p_\theta,m_\theta)$, $\theta\in[0,1]$, of Section~\ref{sec:shooting}, together with $T_\theta$, $n_\infty(\theta)$, $m_\infty(\theta)$, $Q_\theta$, $L_\theta$ and $\bar s_\theta$. None of these objects depends on a far-field density. For $\theta\in(0,1)$ and $y<T_\theta$ put
+\[
+a_\theta:=1-m_\theta,\qquad g_\theta:=(1-n_\theta)(1-m_\theta),\qquad w_\theta:=-p_\theta/n_\theta>0
+\]
+(Lemma~\ref{lem:inv}). As in the proof of Lemma~\ref{lem:decay}, $\dot w_\theta=w_\theta^2-cw_\theta+g_\theta$; moreover $\dot a_\theta=-\frac\kappa c\,m_\theta a_\theta n_\theta<0$, so $a_\theta$ is decreasing and $0<g_\theta\le a_\theta$. For $0<g\le c^2/4$ put $\lambda_+(g):=\frac12\big(c+\sqrt{c^2-4g}\big)\in[c/2,c)$. By Lemma~\ref{lem:inv}, $(0,1)$ is the disjoint union of the four sets
+\begin{align*}
+O&:=\{\theta:T_\theta<\infty\}, & B&:=\{\theta:T_\theta=\infty,\ n_\infty(\theta)>0\},\\
+A_0&:=\{\theta:T_\theta=\infty,\ n_\infty(\theta)=0,\ m_\infty(\theta)<1\}, & D&:=\{\theta:T_\theta=\infty,\ n_\infty(\theta)=0,\ m_\infty(\theta)=1\}.
+\end{align*}
+By Lemma~\ref{lem:totw}, $\theta\in A_0$ implies $c\in\Sset(\kappa,m_\infty(\theta))$; by Lemma~\ref{lem:inF}, every weak travelling wave of speed $c$ with far-field density in $(0,1)$ arises in this way. Elements of $D$ will turn out to be the waves for $\mb=1$, and elements of $B$ are orbits along which the matrix saturates before the cells have gone.
+
+\subsection{Overshooting, stalling, and a criterion for no overshoot}
+
+\begin{lemma}[No overshoot once the matrix is nearly saturated]\label{lem:noover}
+Let $\theta\in(0,1)$ and $y_0<T_\theta$, and put $\gamma:=a_\theta(y_0)$. If $\gamma\le c^2/4$ and $w_\theta(y_0)\le\lambda_+(\gamma)$, then $T_\theta=\infty$.
+\end{lemma}
+
+\begin{proof}
+For $y\in[y_0,T_\theta)$, $g_\theta(y)\le a_\theta(y)\le\gamma$. The constant $v:=\lambda_+(\gamma)$ satisfies $\dot v=0=v^2-cv+\gamma\ge v^2-cv+g_\theta$, and $w\mapsto w^2-cw+g_\theta(y)$ is locally Lipschitz; by the comparison principle, $w_\theta\le\lambda_+(\gamma)<c$ on $[y_0,T_\theta)$. Hence $n_\theta(y)=n_\theta(y_0)\exp\big(-\int_{y_0}^yw_\theta\big)\ge n_\theta(y_0)e^{-c(y-y_0)}$ there. If $T_\theta<\infty$, continuity would give $n_\theta(T_\theta)>0$, contradicting Lemma~\ref{lem:inv}.
+\end{proof}
+
+\begin{lemma}\label{lem:OB}
+\begin{enumerate}
+\item[(a)] $B$ is open, and if $\theta_1\in B$ and $\theta_1<\theta_2<1$, then $\theta_2\in B$. There is $\theta_1<1$ with $(\theta_1,1)\subset B$.
+\item[(b)] $O$ is open, and if $\theta_2\in O$ and $0<\theta_1<\theta_2$, then $\theta_1\in O$.
+\item[(c)] If $c<2$, then $O\ne\emptyset$; if $c\ge2$, then $A_0\ne\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Upward closedness.} Let $\theta_1\in B$ and $\theta_2>\theta_1$. Then $\bar s_{\theta_1}<1$ and $m_{\theta_1}(s)\to1$ as $s\uparrow\bar s_{\theta_1}$. Suppose $\theta_2\notin B$. Then $\bar s_{\theta_2}=1$ (Section~\ref{sec:shooting}, after Lemma~\ref{lem:inv}), so $m_{\theta_2}$ is defined and continuous on $(0,1)$ with values in $(0,1)$, and Lemma~\ref{lem:compare} on $(0,\bar s_{\theta_1})$ gives $m_{\theta_2}>m_{\theta_1}$ there. Letting $s\uparrow\bar s_{\theta_1}$ gives $m_{\theta_2}(\bar s_{\theta_1})\ge1$, a contradiction.
+
+\emph{Openness.} Let $\theta_0\in[0,1]$ be such that $X_{\theta_0}$ is defined on $[0,\infty)$, $n_{\theta_0}\ge\nu_0>0$ on $[0,\infty)$ and $m_{\theta_0}(y)\to1$ as $y\to\infty$; this holds for $\theta_0\in B$ with $\nu_0=n_\infty(\theta_0)$, and for $\theta_0=1$ with $\nu_0=1$ (Lemma~\ref{lem:family}(a)). We show that $\theta\in B$ for all $\theta\in(0,1)$ close to $\theta_0$, which proves openness and the existence of $\theta_1$. Put $k:=\kappa\nu_0/(4c)$ and choose $\delta_1,\delta_2>0$ with $2\delta_2/c+\delta_1/(2ck)<\nu_0/8$. Since $p_{\theta_0}(y)\to0$ (Lemma~\ref{lem:inv}; trivially if $\theta_0=1$), there is $Y\ge0$ with $a_{\theta_0}(Y)<\delta_1$, $|p_{\theta_0}(Y)|<\delta_2$ and $m_{\theta_0}(Y)>\frac12$. By Lemma~\ref{lem:family}(a) and continuous dependence on $[0,Y]$, for $\theta$ close to $\theta_0$ we have $T_\theta>Y$, $n_\theta(Y)>\frac34\nu_0$, $a_\theta(Y)<2\delta_1$, $|p_\theta(Y)|<2\delta_2$ and $m_\theta(Y)>\frac12$. Let $Y':=\sup\{y\in[Y,T_\theta):n_\theta>\nu_0/2\text{ on }[Y,y]\}$. On $[Y,Y')$, $m_\theta\ge\frac12$ and $n_\theta>\nu_0/2$, so $\dot a_\theta\le-ka_\theta$ and $a_\theta(y)\le2\delta_1e^{-k(y-Y)}$; with $f:=n_\theta(1-n_\theta)a_\theta\le a_\theta/4$, variation of constants in $\dot p_\theta=-cp_\theta-f$ gives
+\[
+n_\theta(y)-n_\theta(Y)=\int_Y^yp_\theta\ge-\frac{|p_\theta(Y)|}{c}-\frac1c\int_Y^yf\ge-\frac{2\delta_2}{c}-\frac{2\delta_1}{4ck}>-\frac{\nu_0}8 .
+\]
+Hence $n_\theta>\frac58\nu_0$ on $[Y,Y')$. If $Y'<T_\theta$, continuity would give $n_\theta(Y')\ge\frac58\nu_0>\nu_0/2$, contradicting the definition of $Y'$; so $Y'=T_\theta$, $n_\theta\ge\frac58\nu_0$ on $[Y,T_\theta)$, $T_\theta=\infty$ by Lemma~\ref{lem:inv}, and $n_\infty(\theta)\ge\frac58\nu_0>0$.
+
+(b) If $\theta_0\in O$, then $p_{\theta_0}(T_{\theta_0})<0$, so $n_{\theta_0}<0$ on $(T_{\theta_0},T_{\theta_0}+h]$ for some $h>0$; by continuous dependence on $[0,T_{\theta_0}+h]$, $n_\theta(T_{\theta_0}+h)<0$ for $\theta$ near $\theta_0$, so $\theta\in O$. Let $\theta_2\in O$ and $\theta_1<\theta_2$, and suppose $\theta_1\notin O$. If $\theta_1\in B$, then $\theta_2\in B$ by (a), which is false. Otherwise $n_\infty(\theta_1)=0$, so $\bar s_{\theta_1}=\bar s_{\theta_2}=1$, $Q_{\theta_1}(s)\to0$ and $Q_{\theta_2}(s)\to-p_{\theta_2}(T_{\theta_2})>0$ as $s\uparrow1$, whereas Lemma~\ref{lem:compare} gives $Q_{\theta_2}<Q_{\theta_1}$ on $(0,1)$; a contradiction.
+
+(c) Let $c<2$. The solution $X_0$ starts at $(1-\varepsilon,-Q(\varepsilon,0),0)\in W$ and stays in the invariant plane $m=0$; by Lemma~\ref{lem:Wu}, $X_0(y)\to P_1$ as $y\to-\infty$ and $n_0$ is decreasing on $(-\infty,0]$. The proof of Lemma~\ref{lem:inv} applies verbatim to $X_0$, so either $n_0$ vanishes at some finite $T_0$ with $p_0(T_0)<0$, or $n_0>0$ on $\R$ and $n_0\to0$ (because $m\equiv0\ne1$). In the second case $e^{cy/2}n_0$ solves $\omega''+(1-n_0-c^2/4)\omega=0$ with $1-n_0\to1>c^2/4$, so Lemma~\ref{lem:sturm} (applied on $[y_*,y_*+\pi/\sqrt\delta]$ with $\delta:=\frac12(1-c^2/4)$ and $y_*$ such that $1-n_0-c^2/4\ge\delta$ on $[y_*,\infty)$) contradicts $e^{cy/2}n_0>0$, which is impossible. Hence $T_0<\infty$ and $p_0(T_0)<0$, and the argument of (b), applied at $\theta_0=0$ using Lemma~\ref{lem:family}(a), gives $\theta\in O$ for all small $\theta>0$. If $c\ge2$, then $c>\max\{\sqrt2,c_\kappa\}$, so $c\in\Sset(\kappa,\frac12)$ by Theorem~\ref{thm:main}(iii), and the parameter of this wave (Lemma~\ref{lem:inF}) lies in $A_0$.
+\end{proof}
+
+\subsection{Asymptotics of orbits in \texorpdfstring{$D$}{D}}
+
+\begin{lemma}\label{lem:Dasym}
+Let $\theta\in D$ and write $n,p,m,a,g,w$ for $n_\theta,\dots,w_\theta$. Then, as $y\to\infty$,
+\begin{enumerate}
+\item[(a)] $\int_0^\infty a\dd y=\infty$;
+\item[(b)] $w\to0$ and $c\,w/a\to1$;
+\item[(c)] $\kappa n/a\to1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:inv}, $p\to0$ and $n\to0$. Integrating $\dot p=-cp-n(1-n)a$ over $[y,Y]$ and letting $Y\to\infty$ gives
+\[
+c\,n(y)+p(y)=\int_y^\infty n(1-n)a\dd t\le n(y)\int_y^\infty a\dd t,
+\]
+where the improper integral of the nonnegative integrand converges because the other terms have limits, and we used that $n$ is decreasing. If $\int_0^\infty a<\infty$, choose $Y_0$ with $\int_{Y_0}^\infty a\le c/2$; then $p\le-\frac c2n$ on $[Y_0,\infty)$, so $n(y)\le n(Y_0)e^{-c(y-Y_0)/2}$ and $\int_0^\infty n<\infty$. But $\operatorname{logit}m(y)=\operatorname{logit}m(Y_0)+\frac\kappa c\int_{Y_0}^yn$, so $m_\infty<1$, contradicting $\theta\in D$.
+
+(b) \emph{$w\le c$.} If $w(y_1)>c$, then $\dot w\ge w(w-c)>0$ from $y_1$ on, so $w$ increases and $\dot w\ge(1-c/w(y_1))w^2$, which forces $w$ to blow up in finite time; but $w=-p/n$ is finite on $\R$.
+
+\emph{$w\to0$.} Let $\varepsilon\in(0,c/2)$ and choose $Y_\varepsilon$ with $g\le a\le\varepsilon(c-\varepsilon)/2$ on $[Y_\varepsilon,\infty)$. At any $y\ge Y_\varepsilon$ with $w(y)=\varepsilon$ we have $\dot w=\varepsilon(\varepsilon-c)+g<0$. If $w\ge\varepsilon$ on some half-line, then $\int_0^\infty n<\infty$ and, as in (a), $m_\infty<1$; so there is $y_2\ge Y_\varepsilon$ with $w(y_2)<\varepsilon$, and then $w<\varepsilon$ on $[y_2,\infty)$, since at a first point $y>y_2$ with $w(y)=\varepsilon$ we would need $\dot w(y)\ge0$.
+
+\emph{$cw/g\to1$.} We have $\dot g=-\dot n\,a+(1-n)\dot a=wna-\frac\kappa c(1-n)(1-a)na$, so $|\dot g|\le(c+\frac\kappa c)na\le2(c+\frac\kappa c)ng$ once $n\le\frac12$. Fix $\varepsilon\in(0,\frac12)$ and put $W_\pm:=(1\pm\varepsilon)g/c$ and $\Gamma(v):=v^2-cv+g$. Choose $Y_1$ such that on $[Y_1,\infty)$: $n\le\min\{\frac12,\varepsilon c/(8(c+\kappa/c))\}$ and $g\le\varepsilon c^2/(2(1+\varepsilon)^2)$. Then on $[Y_1,\infty)$
+\[
+|\dot W_\pm|\le\tfrac{3}{2c}|\dot g|\le\tfrac38\varepsilon g,\qquad
+\Gamma(W_+)=g\Big(\frac{(1+\varepsilon)^2g}{c^2}-\varepsilon\Big)\le-\frac{\varepsilon g}2,
+\]
+\[
+\Gamma(W_-)=g\Big(\frac{(1-\varepsilon)^2g}{c^2}+\varepsilon\Big)\ge\varepsilon g .
+\]
+Hence at every zero $y\ge Y_1$ of $h_+:=w-W_+$ we have $\dot h_+=\Gamma(W_+)-\dot W_+<0$, and at every zero of $h_-:=w-W_-$ we have $\dot h_->0$. Consequently, if $h_+(y_3)\le0$ for some $y_3\ge Y_1$, then $h_+\le0$ on $[y_3,\infty)$ (at the last zero before a hypothetical positive value, $\dot h_+$ would be $\ge0$), and likewise $h_-(y_3)\ge0$ implies $h_-\ge0$ on $[y_3,\infty)$. Suppose $h_+>0$ on $[Y_1,\infty)$. Then $g<cw/(1+\varepsilon)$, so $\dot w<w(w-c\varepsilon/(1+\varepsilon))$, and since $w\to0$ there are $Y_2$ and $C_1$ with $w\le C_1e^{-by}$ on $[Y_2,\infty)$, $b:=c\varepsilon/(2(1+\varepsilon))$. On the other hand $\dot a\ge-\frac\kappa cna$, so for $Y_3$ with $n\le bc/(2\kappa)$ on $[Y_3,\infty)$ we get $a(y)\ge a(Y_3)e^{-b(y-Y_3)/2}$, and $W_+\ge a/(2c)\ge C_2e^{-by/2}$ there, with $C_2>0$; this contradicts $w>W_+$ for large $y$. Suppose $h_-<0$ on $[Y_1,\infty)$. Then $\dot w>-cW_-+g=\varepsilon g>0$, so $w\ge w(Y_1)>0$ on $[Y_1,\infty)$, whereas $W_-\le g/c\to0$; a contradiction. Therefore $W_-\le w\le W_+$ eventually, i.e.\ $|cw/g-1|\le\varepsilon$ eventually. As $\varepsilon$ was arbitrary and $g/a=1-n\to1$, $cw/a\to1$.
+
+(c) Put $R:=\kappa n/a>0$ and $e:=a+|cw/a-1|$, so $e(y)\to0$ by (b). Then
+\[
+\frac{\dot R}{R}=\frac{\dot n}{n}-\frac{\dot a}{a}=-w+\frac\kappa c(1-a)n=\frac ac\Big((1-a)R-\frac{cw}{a}\Big),
+\]
+and $(1-a)R-cw/a=R-1-aR-(cw/a-1)$ lies between $R-1-e(1+R)$ and $R-1+e(1+R)$. Fix $\delta\in(0,1)$ and choose $Y_\delta$ with $e\le\delta/(2(2+\delta))$ on $[Y_\delta,\infty)$.
+
+Suppose $R(y_1)\ge1+\delta$ for some $y_1\ge Y_\delta$. For $R\ge1+\delta$ we have $e(1+R)\le(R-1)/2$, because $(R-1)/(2(R+1))$ is increasing in $R$; hence $\dot R\ge\frac a{2c}R(R-1)>0$ wherever $R\ge1+\delta$. So $R\ge1+\delta$ on $[y_1,\infty)$, and there $R-1\ge\delta R/(1+\delta)$ and $\frac{\dd}{\dd y}(1/R)\le-\frac{\delta}{2c(1+\delta)}a$. By (a), $1/R$ would become negative, which is absurd.
+
+Suppose $R(y_1)\le1-\delta$ for some $y_1\ge Y_\delta$. For $R\le1-\delta$, $R-1+e(1+R)\le-\delta+2e\le-\delta/2$, so $\dot R\le-\frac{\delta}{2c}aR<0$ wherever $R\le1-\delta$. Hence $R\le1-\delta$ on $[y_1,\infty)$ and $R(y)\le R(y_1)\exp\big(-\frac\delta{2c}\int_{y_1}^ya\big)$. Now $\frac{\dd}{\dd y}\log a=-\frac\kappa c(1-a)n\ge-\frac acR$, so for $y\ge y_1$
+\[
+\log a(y)\ge\log a(y_1)-R(y_1)\int_{y_1}^\infty\frac{a(t)}c\exp\Big(-\frac\delta{2c}\int_{y_1}^ta\Big)\dd t\ge\log a(y_1)-\frac{2R(y_1)}{\delta},
+\]
+contradicting $a\to0$. Hence $1-\delta<R<1+\delta$ on $[Y_\delta,\infty)$.
+\end{proof}
+
+\subsection{Existence and uniqueness of the orbit for \texorpdfstring{$\mb=1$}{m = 1}}
+
+\begin{proposition}\label{prop:Dunique}
+$D$ consists of exactly one point $\theta_D\in(0,1)$, and $B=(\theta_D,1)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} Let $\theta_B:=\inf B$. By Lemma~\ref{lem:OB}(a), $B$ is a nonempty open set closed upwards in $(0,1)$, so $B=(\theta_B,1)$ with $\theta_B<1$. By Lemma~\ref{lem:OB}(c) there is $\theta'\in O\cup A_0$; then $\theta'\notin B$, so every $\theta\le\theta'$ lies outside $B$ by upward closedness, and $\theta_B\ge\theta'>0$. Now $\theta_B\notin B$, as $B$ is open, and $\theta_B\notin O$, since otherwise the open set $O$ would contain points of $(\theta_B,1)=B$. So $T_{\theta_B}=\infty$ and $n_\infty(\theta_B)=0$. Suppose $m_\infty(\theta_B)<1$, i.e.\ $\theta_B\in A_0$. Then $\theta_B$ is the parameter of a wave of speed $c$ with far-field density $\mb_b:=m_\infty(\theta_B)$ (Lemma~\ref{lem:totw}), and Steps~1 and~3 of the proof of Theorem~\ref{thm:cont}, with $\theta_b:=\theta_B$, show that every $\theta>\theta_B$ close to $\theta_B$ has $T_\theta=\infty$ and $m_\infty(\theta)<1$, hence $n_\infty(\theta)=0$ by Lemma~\ref{lem:inv}, i.e.\ $\theta\notin B$. This contradicts $B=(\theta_B,1)$. Hence $\theta_B\in D$.
+
+\emph{Uniqueness.} Let $\theta_1<\theta_2$ be in $D$. Both have $\bar s_{\theta_i}=1$, and by Lemma~\ref{lem:compare}, $L_{\theta_2}-L_{\theta_1}$ is positive and increasing on $(0,1)$; put $\delta_0:=(L_{\theta_2}-L_{\theta_1})(\frac12)>0$. Let $a_i(s):=1-\sigma(L_{\theta_i}(s))=1/(1+e^{L_{\theta_i}(s)})$. Along each orbit $s=1-n_{\theta_i}(y)\uparrow1$ exactly when $y\to\infty$, so Lemma~\ref{lem:Dasym}(c) gives $\kappa(1-s)/a_i(s)\to1$ as $s\uparrow1$ for $i=1,2$, whence $a_2(s)/a_1(s)\to1$. But for $s\ge\frac12$,
+\[
+\frac{a_2(s)}{a_1(s)}=\frac{1+e^{L_{\theta_1}(s)}}{1+e^{L_{\theta_2}(s)}}\le\frac{1+e^{L_{\theta_1}(s)}}{1+e^{\delta_0}e^{L_{\theta_1}(s)}}\longrightarrow e^{-\delta_0}<1\qquad(s\uparrow1),
+\]
+because $L_{\theta_1}(s)\to\infty$. This contradiction shows $D=\{\theta_B\}$, and we write $\theta_D:=\theta_B$.
+\end{proof}
+
+\begin{proposition}\label{prop:degwave}
+\begin{enumerate}
+\item[(a)] Let $(n,p,m):=X_{\theta_D}$ and $\xi(y):=\int_0^y(1-m(t))\dd t$. Then $\xi$ is a $C^\infty$ diffeomorphism of $\R$ onto $\R$, and with $N:=n\circ\xi^{-1}$, $M:=m\circ\xi^{-1}$ the triple $(N,M,c)$ is a weak travelling wave between $(1,0)$ and $(0,1)$ with all the properties listed in Theorem~\ref{thm:deg}(ii).
+\item[(b)] Every weak travelling wave $(\tilde N,\tilde M,c)$ between $(1,0)$ and $(0,1)$ is a translate of $(N,M)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $0<m<1$, $\xi'=1-m\in(0,1)$; as $y\to-\infty$, $1-m\to1$, and $\int_0^\infty(1-m)=\infty$ by Lemma~\ref{lem:Dasym}(a), so $\xi$ maps $\R$ onto $\R$. The system \eqref{eq:desing} is polynomial, so $(n,p,m)$ and $\xi$ are $C^\infty$. As in the proof of Proposition~\ref{prop:forward}, $(1-M)N_\xi=n'\circ\xi^{-1}$, \eqref{eq:tw} holds classically, and hence \eqref{eq:weakN}--\eqref{eq:weakM} hold; the same energy computation, using $p\to0$ at $\pm\infty$ (Lemmas~\ref{lem:family}(b) and~\ref{lem:inv}) and $0\le n(1-n)(1-m)\le\frac14$, gives $\int_\R((1-M)N_\xi)^2\dd\xi\le\int_\R n'^2\dd y\le1/(4c)$. The far-field limits follow from $(n,m)\to(1,0)$ as $y\to-\infty$ and $(n,m)\to(0,1)$ as $y\to\infty$. By Lemmas~\ref{lem:family}(b) and~\ref{lem:inv}, $0<n<1$, $p<0$ and $0<m<1$, so $0<N<1$, $N'=p/(1-m)<0$, $0<M<1$ and $M'=\frac\kappa cMN>0$. Finally, $N'/N=(p/n)/(1-m)=-w/a\to-1/c$ and $(1-M)/N=a/n\to\kappa$ as $\xi\to\infty$, by Lemma~\ref{lem:Dasym}(b),(c).
+
+(b) Write $(N,M)$ for $(\tilde N,\tilde M)$. By Proposition~\ref{prop:forward-moving}, $c>0$. As in Proposition~\ref{prop:backward}(a), $M\in C^1$ with $cM'=\kappa NM$, so $M$ is nondecreasing; $M>0$, since $M\equiv0$ is the only solution of this linear equation vanishing somewhere, and $M\le1$. Let $\bar\xi:=\inf\{\xi:M(\xi)=1\}\in(-\infty,\infty]$. If $\bar\xi<\infty$, then $M\equiv1$ on $[\bar\xi,\infty)$, so $\kappa N=cM'=0$ there.
+
+On $(-\infty,\bar\xi)$: for every $b<\bar\xi$ we have $1-M\ge1-M(b)>0$ on $(-\infty,b]$, so the proof of Proposition~\ref{prop:backward}(b) applies on $(-\infty,b)$: the function $v:=cN+(1-M)N'$ coincides a.e.\ with a $C^1$ function on $\R$ with $v'=-(1-N)N$ (the distributional identity \eqref{eq:weakN} holds on $\R$ and its right-hand side is continuous), and $N\in C^2((-\infty,\bar\xi))$ solves \eqref{eq:tw} there. Define $\chi(\xi):=\int_0^\xi\frac{\dd t}{1-M(t)}$ on $(-\infty,\bar\xi)$; it is a $C^2$ increasing bijection onto $(-\infty,Y)$ with $Y:=\lim_{\xi\uparrow\bar\xi}\chi(\xi)\in(-\infty,\infty]$, and $n:=N\circ\chi^{-1}$, $m:=M\circ\chi^{-1}$, $p:=n'$ solve \eqref{eq:desing} on $(-\infty,Y)$, with $p=(v-cN)\circ\chi^{-1}$ bounded on bounded intervals. If $Y<\infty$, the solution $(n,p,m)$ is bounded near $Y$ and extends beyond $Y$ with $m(Y)=M(\bar\xi)=1$; but $\{m=1\}$ is invariant for \eqref{eq:desing}, so $m\equiv1$, contradicting $m<1$ before $Y$. Hence $Y=\infty$. As in Proposition~\ref{prop:backward}(d), $n>0$ on $\R$; as in the proof of Lemma~\ref{lem:inF} (whose argument does not use $\mb<1$ except to bound $m$ away from $1$, which is not needed for the limit at $-\infty$), $0<n<1$ and $(n,p,m)\to P_1$ as $y\to-\infty$, with $m>0$. By Lemma~\ref{lem:family}(d), $(n,p,m)=X_\theta(\cdot-\tau)$ for some $\theta\in(0,1)$, $\tau\in\R$. Since $n>0$ on $\R$, $T_\theta=\infty$; since $\chi^{-1}(y)\to\bar\xi$ as $y\to\infty$ and $(N,M)(\xi)\to(0,1)$ as $\xi\uparrow\bar\xi$ (by continuity if $\bar\xi<\infty$, by \eqref{eq:far} otherwise), $n_\infty(\theta)=0$ and $m_\infty(\theta)=1$. Thus $\theta\in D$, so $\theta=\theta_D$ by Proposition~\ref{prop:Dunique}. Finally, $\bar\xi-\chi^{-1}(\tau)=\int_\tau^\infty(1-m)\dd y=\infty$ by Lemma~\ref{lem:Dasym}(a), so $\bar\xi=\infty$, and, as in the proof of Theorem~\ref{thm:unique}, $(N,M)$ is a translate of the wave of part~(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deg}]
+Part (i) is Proposition~\ref{prop:forward-moving}. Part (ii) is Proposition~\ref{prop:degwave}, applied for each $c>0$; by part (i) no wave has $c\le0$, so $\Sset(\kappa,1)=(0,\infty)$.
+\end{proof}
+
+\begin{remark}
+Colson et al.\ \cite[Theorem~3.10]{CSBML} also obtain waves for every $c>0$ when $\mb=1$; the proof above is independent of theirs. Proposition~\ref{prop:degwave}(b) shows in addition that a weak travelling wave with $\mb=1$ can never be a sharp front, although Definition~\ref{def:weak} would allow $N$ to vanish identically on a half-line: a sharp front would force $\int^\infty(1-m)\dd y<\infty$ along an orbit with $m\to1$, which Lemma~\ref{lem:Dasym}(a) excludes.
+\end{remark}
+
+\subsection{The limit \texorpdfstring{$\mb\uparrow1$}{m -> 1}}
+
+\begin{theorem}\label{thm:limit}
+For every $c>0$ there is $\mb_c\in(0,1)$ such that $c\in\Sset(\kappa,\mb)$ for every $\mb\in[\mb_c,1)$. If $\theta(\mb)$ denotes the parameter of the wave of speed $c$ and far-field density $\mb\in[\mb_c,1)$, then $\theta(\mb)$ increases to $\theta_D$ as $\mb\uparrow1$, and $X_{\theta(\mb)}\to X_{\theta_D}$ uniformly on compact subsets of $\R$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:Dasym}(b) there is $y_0$ with $a_{\theta_D}(y_0)<c^2/4$ and $w_{\theta_D}(y_0)<c/2$. These are strict inequalities at a point where $n_{\theta_D}>0$, so by Lemma~\ref{lem:family}(a) and continuous dependence there is $\epsilon>0$ such that every $\theta\in(0,1)$ with $|\theta-\theta_D|<\epsilon$ has $T_\theta>y_0$, $a_\theta(y_0)<c^2/4$ and $w_\theta(y_0)<c/2\le\lambda_+(a_\theta(y_0))$; Lemma~\ref{lem:noover} gives $T_\theta=\infty$. Take $\theta'\in(\theta_D-\epsilon,\theta_D)$. Then $\theta'\notin O$, $\theta'\notin B=(\theta_D,1)$ and $\theta'\notin D=\{\theta_D\}$ (Proposition~\ref{prop:Dunique}), so $\theta'\in A_0$, and $c\in\Sset(\kappa,\mb_c)$ with $\mb_c:=m_\infty(\theta')<1$. Theorem~\ref{thm:cont} gives $c\in\Sset(\kappa,\mb)$ for all $\mb\in[\mb_c,1)$.
+
+In the proof of Theorem~\ref{thm:cont} with $\theta_b:=\theta'$, $\mu=m_\infty$ is a continuous, strictly increasing map of $A=[\theta',\theta^*)$ onto $[\mb_c,1)$, and by Theorem~\ref{thm:unique} $\theta(\mb)=\mu^{-1}(\mb)$. We claim $\theta^*=\theta_D$. Every $\theta\in A$ has $n_\infty(\theta)=0$, so $A\subset(0,1)\setminus B=(0,\theta_D]$ and $\theta^*=\sup A\le\theta_D<1$. Every $\theta\in(\theta^*,1)$ has $T_\theta=\infty$ (Step~1) and $m_\infty(\theta)=1$ (since $\theta\notin A$), so $\theta\in B\cup D=[\theta_D,1)$; hence $\theta^*\ge\theta_D$. Therefore $\theta(\mb)\uparrow\theta_D$ as $\mb\uparrow1$, and the last assertion follows from Lemma~\ref{lem:family}(a) and continuous dependence on compact intervals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:struct}(c)]
+The first and last assertions are Theorem~\ref{thm:limit}. Given $c>0$, Theorem~\ref{thm:limit} gives $c^*(\kappa,\mb)\le c$ for $\mb\in[\mb_c,1)$; since $c^*>0$, $c^*(\kappa,\mb)\to0$ as $\mb\uparrow1$.
+\end{proof}
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+\paragraph{What has been proved.} For all $\kappa>0$ and $\mb\in(0,1)$, travelling waves cannot be slower than the linear spreading speed $c_0=2\sqrt{1-\mb}$, cannot move backwards, and the wave of a given admissible speed is unique up to translation, smooth and monotone. The set of admissible speeds $\Sset$ is closed in $(0,\infty)$, increases with $\mb$, and contains $(\max\{c_0,c_\kappa\},\infty)$, $c_\kappa=2\sqrt{\kappa/(\kappa+2)}<2$. When $\mb\le2/(\kappa+2)$, and in fact whenever $\mb\le\mb^\#(\kappa)=52/(25\kappa+52)>2/(\kappa+2)$ (Theorem~\ref{thm:beyond}), $\Sset=[c_0,\infty)$; the critical wave decays like $ze^{-c_0z/2}$ in the desingularised variable when $\mb<2/(\kappa+2)$, the hallmark of a pulled front \cite{vS}. This covers the regime $\mb\le1/(\kappa+1)$ of \cite[Conjecture~1]{CSBML}, and in particular the band $1/(\kappa+1)<\mb<2/(\kappa+2)$, on which a pushed front had been suggested. For $\mb>2/(\kappa+2)$ the minimal speed exists and lies in $[c_0,c_\kappa]$, and in $[c_0,c^\#(\kappa)]$ when $\mb\ge\mb^\#(\kappa)$. As a function of $\mb$ it is non-increasing and right-continuous, the set $\Lambda(\kappa)$ on which it equals $c_0$ is relatively closed in $(0,1)$ and contains $(0,\mb^\#(\kappa)]$, so that the pulled-to-pushed transition lies strictly above $2/(\kappa+2)$, and for every $\kappa$ it exceeds $c_0$ on the explicit interval $[\mb_1(\kappa),1)$, with $c^*/c_0\to\infty$ but $c^*\to0$ as $\mb\uparrow1$. The threshold function $\Phi(c)=\min\{\mb\in(0,1):c\in\Sset(\kappa,\mb)\}$, $0<c<2$, exists, is lower semicontinuous and is explicit, $\Phi(c)=1-c^2/4$, for $c\in[c^\#(\kappa),2)$ (Proposition~\ref{prop:Phi} and Corollary~\ref{cor:beyond}), where $c^\#(\kappa)<c_\kappa$; in particular the whole question of whether $\Sset(\kappa,\mb)$ is always a half-line is a question about the monotonicity of $\Phi$ on $(0,c^\#(\kappa)]$. For $\mb=1$ there is exactly one wave of every speed $c>0$, it is smooth and positive, and it is the limit of the waves of speed $c$ as $\mb\uparrow1$.
+
+\paragraph{Parameter ranges, boundary values and limits.} All results above are stated for $\kappa>0$, and those concerning $c^*$, $\Lambda$, $\mb_{pp}$ and $\Phi$ for $\mb\in(0,1)$; Table~\ref{tab:regimes} lists the range of each. Boundary values and limits behave as follows.
+\begin{itemize}
+\item[(i)] \emph{$\kappa\downarrow0$.} For fixed $\mb\in(0,1)$, Theorem~\ref{thm:beyond} gives $\Sset(\kappa,\mb)=[c_0,\infty)$ for all $\kappa\in\big(0,52(1-\mb)/(25\mb)\big]$. Moreover $\mb^\#(\kappa)\to1$, $c^\#(\kappa)\to0$ and $c_\kappa\to0$, and $\mb_1(\kappa)=1-\kappa^2/2048\to1$ (this formula holds for $\kappa\le8\sqrt2/\pi$), so the open band and the proved pushed region both shrink to the line $\mb=1$. The value $\kappa=0$ is excluded: then $M\equiv\mb$ is constant, the state behind the front is $(1,\mb)$ rather than $(1,0)$, and $N$ solves the Fisher--KPP equation $N_t=(1-\mb)N_{xx}+N(1-N)$, whose minimal speed is $2\sqrt{1-\mb}=c_0$ \cite{KPP,AW}; this is consistent with $\mb^\#(\kappa)\to1$.
+\item[(ii)] \emph{$\kappa\to\infty$.} $\mb^\#(\kappa)\sim52/(25\kappa)\to0$, $c^\#(\kappa)\to2$ and $c_\kappa\to2$, while $\mb_1(\kappa)=1-1/(16\pi^2)$ for $\kappa\ge8\sqrt2/\pi$. Thus the proved pulled region shrinks to $\mb=0$, the open band tends to $\big(0,1-1/(16\pi^2)\big)$, and the upper bound $c^*\le c^\#(\kappa)<2$ becomes uninformative.
+\item[(iii)] \emph{$\mb=0$ and $\mb\downarrow0$.} The value $\mb=0$ is excluded from the analysis ($\lb$ is not defined). If $\mb=0$ and $c>0$, every weak travelling wave has $M\equiv0$, because $cM'=\kappa NM\ge0$ forces $M$ to be nondecreasing with $M(\pm\infty)=0$; so $N$ is a Fisher--KPP wave, and the classical theory \cite{KPP,AW} gives exactly the speeds $c\ge2=c_0$. As $\mb\downarrow0$ we have $\mb<\mb^\#(\kappa)$, hence $c^*(\kappa,\mb)=c_0\to2$.
+\item[(iv)] \emph{Borderline values.} At $\mb=2/(\kappa+2)$ one has $c_0=c_\kappa$ and $c^*=c_0$ (Theorem~\ref{thm:main}(iv), via closedness); at $\mb=\mb^\#(\kappa)$ one has $c^*=c_0=c^\#(\kappa)$ (the hypothesis of Theorem~\ref{thm:beyond} is a non-strict inequality).
+\item[(v)] \emph{$\mb\uparrow1$ and $\mb=1$.} As $\mb\uparrow1$, $c^*\to0$ (Theorem~\ref{thm:struct}(c)) but $c^*/c_0\to\infty$, with the explicit lower bound of Theorem~\ref{thm:pushed}(a). At $\mb=1$ the linear speed is $0$, $\Sset(\kappa,1)=(0,\infty)$ has no minimum, and $c^*$, $\Lambda$ and $\mb_{pp}$ are not defined there; the waves of speed $c$ converge to the unique wave for $\mb=1$ as $\mb\uparrow1$ (Theorem~\ref{thm:struct}(c)).
+\item[(vi)] \emph{Speeds.} No weak travelling wave has $c\le0$, for any $\mb\in(0,1]$ (Theorem~\ref{thm:deg}(i)). Every $c\ge2$ is admissible for every $\mb\in(0,1)$ (Theorem~\ref{thm:main}(iii)), which is why $\Phi$ is considered only on $(0,2)$. As $c\downarrow0$, $\Phi(c)\to1$, with $1-\Phi(c)<128c^4/\kappa^2$ for $0<c\le\min\{1/(2\pi),\kappa/(16\sqrt2)\}$ (Theorem~\ref{thm:struct}(d)); only this upper bound is proved, and the numerics of Section~\ref{sec:pushed} suggest a much faster decay of $1-\Phi(c)$.
+\item[(vii)] \emph{The nonlinearity.} The diffusion coefficient $1-M$ vanishes only at $M=1$. For $\mb<1$ every weak travelling wave satisfies $M\le\mb$, so $1-M\ge1-\mb$ along waves (Proposition~\ref{prop:backward}), and the same bound holds for classical solutions of \eqref{eq:model} (Proposition~\ref{prop:apriori}). For $\mb=1$ the diffusion degenerates as $\xi\to\infty$, yet every wave is positive with $(1-M)/N\to\kappa$, so there are no sharp fronts (Theorem~\ref{thm:deg}(ii)). The proofs use the specific logistic reaction $N(1-N)$ and degradation term $-\kappa MN$, in particular the explicit integration \eqref{eq:logit}; no claim is made for other nonlinearities.
+\end{itemize}
+
+The following questions are not answered by the present work.
+
+\paragraph{Open problem 1 (structure of $\Sset$ for large $\mb$).} What is proved: $\Sset(\kappa,\mb)=[c_0,\infty)$ for $\mb\le\mb^\#(\kappa)=52/(25\kappa+52)$ (Theorem~\ref{thm:beyond}); $\Phi(c)=1-c^2/4$ on $[c^\#(\kappa),2)$ and $1-\Phi(c)<128c^4/\kappa^2$ for small $c$ (Corollary~\ref{cor:beyond}, Proposition~\ref{prop:Phi}); $\Lambda(\kappa)\supset(0,\mb^\#(\kappa)]$ and $(0,1)\setminus\Lambda(\kappa)\supset[\mb_1(\kappa),1)$. What is \emph{not} proved, and remains open: (a) whether $\Phi$ is non-increasing on $(0,c^\#(\kappa)]$, equivalently (Corollary~\ref{cor:beyond}(d)) whether every $\Sset(\kappa,\mb)$ is a half-line; (b) whether $\Lambda(\kappa)=(0,\mb_{pp}(\kappa)]$, i.e.\ whether the set of pushed densities is the single interval $(\mb_{pp}(\kappa),1)$; this is not implied by (a), since $\mb\in\Lambda(\kappa)$ is the condition $\Phi(2\sqrt{1-\mb})\le\mb$, whose two sides both increase with $\mb$ when $\Phi$ is non-increasing; (c) the exact value of $\mb_{pp}(\kappa)$, for which only $\mb^\#(\kappa)\le\mb_{pp}(\kappa)<\mb_1(\kappa)$ is proved; (d) continuity of $c^*(\kappa,\cdot)$ and the rate at which $c^*\to0$ as $\mb\uparrow1$.
+
+\paragraph{What is elementary for the partial differential equations.} By a \emph{classical solution} of \eqref{eq:model} on $\R\times[0,T)$ we mean a pair $(N,M)$ with $N,N_x,N_{xx},N_t,M,M_x$ continuous, and bounded on $\R\times[0,T']$ for every $T'<T$.
+
+\begin{proposition}\label{prop:apriori}
+Let $(N,M)$ be a classical solution of \eqref{eq:model} on $\R\times[0,T)$ with $0\le N(\cdot,0)\le1$ and $0\le M(\cdot,0)\le\mb<1$. Then $M(x,t)=M(x,0)\exp\big(-\kappa\int_0^tN(x,s)\dd s\big)$, and $0\le N\le1$, $0\le M(\cdot,t)\le M(\cdot,0)\le\mb$ and $M_t\le0$ on $\R\times[0,T)$. In particular \eqref{eq:model} is uniformly parabolic, $N_t=(1-M)N_{xx}-M_xN_x+N(1-N)$ with $1-M\ge1-\mb>0$, for all times.
+\end{proposition}
+
+\begin{proof}
+The formula for $M$ is the solution of the linear ordinary differential equation $M_t=-\kappa NM$ at each fixed $x$. Put $\theta:=(1+\mb)/2$ and $t_*:=\sup\{t<T:M\le\theta\text{ on }\R\times[0,t]\}$. As $|M_t|\le\kappa\sup|M|\sup|N|$ is bounded on $\R\times[0,T']$ for $T'<T$ and $M(\cdot,0)\le\mb<\theta$, $t_*>0$. On $\R\times[0,t']$ with $t'<t_*$ the function $N$ is a bounded solution of the linear equation $N_t=aN_{xx}+bN_x+fN$ with $a=1-M\ge1-\theta>0$, $b=-M_x$, $f=1-N$ bounded; by the weak maximum principle for bounded solutions of uniformly parabolic equations with bounded coefficients on $\R\times[0,t']$, $N\ge0$. The function $u=1-N$ solves $u_t=au_{xx}+bu_x-Nu$, and $u(\cdot,0)\ge0$, so $N\le1$. Thus $0\le N\le1$ on $\R\times[0,t_*)$, and the formula for $M$ gives $0\le M\le M(\cdot,0)\le\mb$ and $M_t\le0$ there, and by continuity on $\R\times[0,t_*]$ if $t_*<T$. If $t_*<T$, the bound on $M_t$ on $\R\times[0,(t_*+T)/2]$ gives $M\le\mb+C(t-t_*)\le\theta$ for $t\in[t_*,t_*+h]$ for some $h>0$, contradicting the definition of $t_*$. Hence $t_*=T$.
+\end{proof}
+
+Proposition~\ref{prop:apriori} shows that for data with $\sup M(\cdot,0)<1$ the degeneracy $1-M=0$ is never reached, so that the system is a uniformly parabolic equation for $N$ coupled to a pointwise ordinary differential equation for $M$. It says nothing about $\mb=1$, where $\sup M(\cdot,0)=1$ is approached at $+\infty$ and the ellipticity constant is not bounded below.
+
+\paragraph{Open problem 2 (dynamics of the partial differential equations).} Beyond Proposition~\ref{prop:apriori}, all results of this paper concern the travelling-wave equations. The following statements are not proved here, and we do not claim them. Let $(N,M)$ be a solution of \eqref{eq:model} with $0\le N(\cdot,0)\le1$ compactly supported and $0\le M(\cdot,0)\le\mb<1$, say $M(\cdot,0)\equiv\mb$.
+\begin{itemize}
+\item[(i)] \emph{Well-posedness:} existence, uniqueness and continuous dependence of global classical solutions in a class containing the travelling waves of Sections~\ref{sec:shooting}--\ref{sec:closed}. (Proposition~\ref{prop:apriori} supplies the a priori bounds that such an argument would need, but we have not carried it out.)
+\item[(ii)] \emph{Spreading speed:} does $\sup\{x:N(x,t)\ge\varepsilon\}/t$ converge, as $t\to\infty$, for every $\varepsilon\in(0,1)$, and is the limit $c^*(\kappa,\mb)$? Even the weaker statement that the limit is at least $c_0$ and at most $c_\kappa$ or $2$ is open.
+\item[(iii)] \emph{Convergence and stability:} convergence of such solutions to the wave of speed $c^*$ in the frame moving with the front, and stability of the waves of $\Sset(\kappa,\mb)$ in a weighted space.
+\end{itemize}
+The exact obstruction is the absence of a comparison principle for the pair. Linearising \eqref{eq:model} at $(N,M)$ in the direction $(u,v)$ gives
+\[
+u_t=\big((1-M)u_x\big)_x-\big(N_xv\big)_x+(1-2N)u,\qquad v_t=-\kappa Nv-\kappa Mu .
+\]
+The second equation is cooperative for the cone $\{u\ge0,v\le0\}$ (the coupling coefficient $-\kappa M$ has the right sign). The first, however, couples $u$ to $v$ through the derivative, $-N_xv_x-N_{xx}v$, whose first-order part $-N_xv_x$ is not controlled in sign by the pointwise ordering $v\le0$ and changes sign with $N_x$. The standard theory of order-preserving parabolic systems \cite{Smith} requires zeroth-order cooperative coupling, so it does not apply, and this is the same term $M_xN_x$ that prevents a comparison with a scalar Fisher--KPP equation. A proof of (ii) or (iii) would require a new argument for this degenerate parabolic--ODE system. The finite-volume simulations quoted in Section~\ref{sec:pushed} are consistent with spreading at the speed $c^*$ and with pulled fronts at $c_0$, but they are numerics only.
+
+\paragraph{Open problem 3 (speed selection when $\mb=1$).} Established: by Theorem~\ref{thm:deg}(ii), for $\mb=1$ and every $c>0$ there is exactly one weak travelling wave up to translation, so $\Sset(\kappa,1)=(0,\infty)$; it is smooth with $0<N<1$, $N'<0$, $0<M<1$, $M'>0$, $N'/N\to-1/c$ and $(1-M)/N\to\kappa$ at $+\infty$, and it is not a sharp front. By Theorem~\ref{thm:struct}(c), $c^*(\kappa,\mb)\to0$ as $\mb\uparrow1$ and the waves of speed $c$ converge to the $\mb=1$ wave. Open: for \eqref{eq:model} with $0\le N(\cdot,0)\le1$ compactly supported and $M(\cdot,0)\to1$ as $x\to\infty$ (with $M(\cdot,0)<1$), does $\sup\{x:N(x,t)\ge\varepsilon\}/t$ converge to a limit $c_{\rm dyn}$ as $t\to\infty$; is $c_{\rm dyn}>0$, as Colson et al.\ \cite{CSBML} observe numerically; and how does $c_{\rm dyn}$ depend on the rate at which $M(\cdot,0)\to1$ and on $N(\cdot,0)$? By the results above, a positive limit cannot be explained by the set of travelling-wave speeds, which is $(0,\infty)$, nor by a positive limit of the minimal speeds, which tend to $0$; it would be a genuinely dynamical selection. Since every wave has the exponential tail $N\sim e^{-\xi/c}$, it is natural to expect the selection to be governed by the decay of the data, but this is a heuristic and we do not claim it. Proposition~\ref{prop:apriori} does not apply when $\sup M(\cdot,0)=1$.
+
+\paragraph{Relation to the hypothesis of Colson et al.} For $\mb>1/(\kappa+1)$, \cite{CSBML} suggests that the minimal speed lies strictly between $c_0$ and $2$. On $1/(\kappa+1)<\mb\le\mb^\#(\kappa)$ this does not hold: there $\Sset=[c_0,\infty)$ (Theorem~\ref{thm:main}(iv) up to $2/(\kappa+2)$, Theorem~\ref{thm:beyond} up to $\mb^\#(\kappa)>2/(\kappa+2)$). For $\mb\ge\mb_1(\kappa)$, and at the parameter points of Theorem~\ref{thm:pushed}(b), the suggestion is correct; whether it holds throughout $\mb>\mb_{pp}(\kappa)$ is Open problem~1(b). The numerical results of Section~\ref{sec:pushed} (not a proof) indicate that for $\kappa=1$ the front is pulled for $\mb\lesssim0.7655$, which would place $\mb_{pp}(1)$ strictly above $\mb^\#(1)=52/77$; what is proved is $\mb_{pp}(\kappa)\ge\mb^\#(\kappa)>2/(\kappa+2)$ (Corollary~\ref{cor:beyond}(a)).
+
+\appendix
+\section{Technical estimates}\label{app:tech}
+
+\subsection{Elementary equivalences}\label{app:elem}
+
+\begin{lemma}\label{lem:elem}
+Let $\kappa>0$ and $c_\kappa=2\sqrt{\kappa/(\kappa+2)}$.
+\begin{enumerate}
+\item[(a)] For $\mb\in(0,1)$: $\mb<2/(\kappa+2)\iff\kappa\mb<2(1-\mb)\iff c_0>c_\kappa$, and likewise with $\le$, $\ge$ or $=$ in place of $<$, $>$.
+\item[(b)] For $c\in(0,2)$ and $\mb_b:=1-c^2/4\in(0,1)$: $\mb_b<2/(\kappa+2)\iff c>c_\kappa$, and $c>2\sqrt{1-\mb}\iff\mb_b<\mb$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\kappa\mb<2(1-\mb)\iff(\kappa+2)\mb<2$, and $c_0^2=4(1-\mb)>4\kappa/(\kappa+2)=c_\kappa^2\iff\mb<2/(\kappa+2)$. (b) $1-c^2/4<2/(\kappa+2)\iff c^2/4>\kappa/(\kappa+2)\iff c>c_\kappa$; and $c^2>4(1-\mb)\iff1-c^2/4<\mb$.
+\end{proof}
+
+\subsection{Roots of the characteristic polynomial}\label{app:roots}
+
+\begin{lemma}\label{lem:roots}
+Let $r\in(0,1)$ and $c>2\sqrt r$, and let $\lambda_\mp=\frac12(c\mp\sqrt{c^2-4r})$ be the roots of $\mu^2-c\mu+r$. Then
+\[
+c\lambda_-(c)=\frac{2r}{1+\sqrt{1-4r/c^2}},
+\]
+which is continuous and strictly decreasing in $c$, with limits $2r$ as $c\downarrow2\sqrt r$ and $r$ as $c\to\infty$; in particular $r<c\lambda_-(c)<2r$. If $r<k<2r$, then $c\lambda_-(c)\ge k$ exactly for $c\in(2\sqrt r,c_1]$, where $c_1=k/\sqrt{k-r}$.
+\end{lemma}
+
+\begin{proof}
+Rationalising, $c\lambda_-=\frac c2\big(c-\sqrt{c^2-4r}\big)=\frac{c}{2}\cdot\frac{4r}{c+\sqrt{c^2-4r}}=\frac{2r}{1+\sqrt{1-4r/c^2}}$, and $\sqrt{1-4r/c^2}$ increases strictly from $0$ to $1$. For the last claim there is a unique $c_1$ with $c_1\lambda_-(c_1)=k$. Writing $\lambda_-=k/c_1$ in $\lambda_-^2-c_1\lambda_-+r=0$ gives $k^2/c_1^2=k-r$, i.e.\ $c_1^2=k^2/(k-r)$; and $k/c_1\le c_1/2$, because $2k\le c_1^2=k^2/(k-r)$ is equivalent to $2(k-r)\le k$, that is, to $k\le2r$. So $k/c_1$ is indeed the smaller root.
+\end{proof}
+
+\subsection{The algebra behind Lemma~\ref{lem:F}(c)}\label{app:F}
+From $m_u/(1-m_u)=e^{-s_u}\mb/(1-\mb)$ one computes $1-m_u=r/(r+\mb e^{-s_u})$ and $\mb-m_u=\mb r(1-e^{-s_u})/(r+\mb e^{-s_u})$, which gives $(\mb-m_u)/(1-m_u)=\mb(1-e^{-s_u})$. For $u>0$, $F[u]\le ru$ is equivalent to $(1-u)(1-m_u)\le1-\mb$, i.e.\ to $\mb-m_u\le u(1-m_u)$, which is the stated equivalence.
+
+\subsection{The tail of the critical upper solution}\label{app:tail}
+For $z\ge z_2$, $\int_z^\infty te^{-\lambda t}\dd t=e^{-\lambda z}\big(\frac z\lambda+\frac1{\lambda^2}\big)$, so $I_{\nup}(z)=\frac{\nup(z)}{\lambda}\big(1+\frac1{\lambda z}\big)$. The inequality $\frac{\kappa\mb}{2r}\big(1+\frac1{\lambda z}\big)\le1$ is equivalent to $\lambda z(2r-\kappa\mb)\ge\kappa\mb$, i.e.\ to $z\ge\kappa\mb/(\lambda(2r-\kappa\mb))$. The maximum of $z^{7/2}e^{-\lambda z}$ on $(0,\infty)$ is attained at $z=7/(2\lambda)$ and equals $C_\lambda=\big(\frac7{2\lambda e}\big)^{7/2}$.
+
+
+\subsection{Two elementary lemmas}\label{app:elemlem}
+
+\begin{lemma}[Barbalat]\label{lem:barbalat}
+Let $f\in C^1([a,\infty))$ have a finite limit at $+\infty$ and let $f'$ be uniformly continuous. Then $f'(y)\to0$ as $y\to\infty$. The same holds on $(-\infty,a]$ at $-\infty$.
+\end{lemma}
+
+\begin{proof}
+If not, there are $\varepsilon>0$ and $y_k\to\infty$ with $|f'(y_k)|\ge\varepsilon$. By uniform continuity there is $h>0$ with $|f'(y)-f'(y_k)|\le\varepsilon/2$ for $|y-y_k|\le h$, so $f'$ has the sign of $f'(y_k)$ and modulus at least $\varepsilon/2$ on $[y_k,y_k+h]$, whence $|f(y_k+h)-f(y_k)|\ge\varepsilon h/2$ for all $k$. This contradicts the Cauchy criterion for the existing limit of $f$. The case of $-\infty$ follows by reflection.
+\end{proof}
+
+\begin{lemma}[Sturm]\label{lem:sturm}
+Let $T>0$, $\alpha\in\R$, let $q$ be continuous on $[\alpha,\alpha+T]$ with $q\ge\pi^2/T^2$, and let $\omega\in C^2([\alpha,\alpha+T])$ satisfy $\omega''+q\omega=0$. Then $\omega$ is not positive on $[\alpha,\alpha+T]$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\omega>0$ there, and put $\sigma(y):=\sin\big(\pi(y-\alpha)/T\big)\ge0$, so $\sigma''=-(\pi^2/T^2)\sigma$, $\sigma(\alpha)=\sigma(\alpha+T)=0$, $\sigma'(\alpha)=\pi/T=-\sigma'(\alpha+T)$. Integrating by parts,
+\[
+\int_\alpha^{\alpha+T}(\omega''\sigma-\omega\sigma'')\dd y=\big[\omega'\sigma-\omega\sigma'\big]_\alpha^{\alpha+T}=\frac\pi T\big(\omega(\alpha)+\omega(\alpha+T)\big)>0,
+\]
+whereas the left-hand side equals $\int_\alpha^{\alpha+T}\omega\sigma\big(\pi^2/T^2-q\big)\dd y\le0$. This is a contradiction.
+\end{proof}
+
+\subsection{A Riccati comparison}\label{app:riccati}
+
+\begin{lemma}\label{lem:riccati}
+Let $c>0$, let $g$ be continuous on $[y_0,y_1)$, $y_0<y_1\le\infty$, and let $w\in C^1([y_0,y_1))$ solve $\dot w=w^2-cw+g$.
+\begin{enumerate}
+\item[(i)] If $0<\gamma\le c^2/4$, $g\ge\gamma$ on $[y_0,y_1)$ and $w(y_0)\ge\lambda_-(\gamma)$, then $w\ge\lambda_-(\gamma)$ on $[y_0,y_1)$.
+\item[(ii)] If $y_1=\infty$ and $g\ge\gamma>0$ on $[y_0,\infty)$, then $c^2\ge4\gamma$, and for every $\omega<\lambda_-(\gamma)$ there is $Y\ge y_0$ with $w\ge\omega$ on $[Y,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The constant $v:=\lambda_-(\gamma)$ satisfies $\dot v=0=v^2-cv+\gamma\le v^2-cv+g$, and the right-hand side $w^2-cw+g(y)$ is locally Lipschitz in $w$; the comparison principle gives $w\ge v$.
+
+(ii) If $c^2<4\gamma$, then $\dot w\ge\gamma-c^2/4>0$, so $w(y_2)\ge2c$ for some $y_2$; for $w\ge2c$ we have $\dot w\ge w^2-cw\ge w^2/2>0$, so $w\ge2c$ on $[y_2,\infty)$ and $(1/w)\dot{}\le-\frac12$ there, which forces $1/w$ to vanish in finite time, a contradiction. Hence $c^2\ge4\gamma$. Let $\phi(w):=w^2-cw+\gamma$. Since $\phi$ is decreasing on $(-\infty,c/2]$ and vanishes at $\lambda_-(\gamma)\le c/2$, we have $\phi\ge\phi(\omega)=:\delta>0$ on $(-\infty,\omega]$, so $\dot w\ge\delta$ wherever $w\le\omega$. Thus $w$ cannot stay below $\omega$ on a half-line, and there is $Y$ with $w(Y)\ge\omega$. If $w(y_3)<\omega$ for some $y_3>Y$, let $y_4:=\sup\{y\in[Y,y_3]:w(y)\ge\omega\}$; then $w(y_4)=\omega$ and $w<\omega$ on $(y_4,y_3]$, contradicting $\dot w(y_4)\ge\delta>0$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:inv}}\label{app:inv}
+By Lemma~\ref{lem:family}(b), on $(-\infty,0]$ we have $0<n_\theta<1$, $0<m_\theta$, and $p_\theta=-u_\theta q(u_\theta,m_\theta)<0$; moreover $m_\theta(0)\le\varepsilon<1$. The lines $m=0$ and $m=1$ are invariant for $\dot m=\frac\kappa cm(1-m)n$, so $0<m_\theta<1$ wherever $X_\theta$ is defined. Let $y_1:=\sup\{y<T_\theta: p_\theta<0\text{ on }(-\infty,y)\}$ and suppose $y_1<T_\theta$. Then $n_\theta$ is decreasing on $(-\infty,y_1]$, so $0<n_\theta(y_1)<1$, and $p_\theta(y_1)=0$; but then $\dot p_\theta(y_1)=-n_\theta(1-n_\theta)(1-m_\theta)(y_1)<0$, so $p_\theta>0$ just to the left of $y_1$, a contradiction. Hence $p_\theta<0$ and $0<n_\theta<1$ on $(-\infty,T_\theta)$.
+
+Since $0\le n(1-n)(1-m)\le\frac14$, we have $\dot p\ge-cp-\frac14>0$ wherever $p<-\frac1{4c}$. If $p_\theta(y_5)<-\frac1{4c}$ for some $y_5$, let $y_6:=\sup\{y<y_5:p_\theta(y)\ge-\frac1{4c}\}$, which exists because $p_\theta\to0$ as $y\to-\infty$; then $p_\theta$ is increasing on $[y_6,y_5]$, so $p_\theta(y_5)\ge p_\theta(y_6)=-\frac1{4c}$, a contradiction. Thus $X_\theta$ is bounded on $(-\infty,T_\theta)$, so it exists on $(-\infty,T_\theta]$ if $T_\theta<\infty$ and on $\R$ otherwise.
+
+If $T_\theta<\infty$, then $n_\theta(T_\theta)=0$ and $p_\theta(T_\theta)\le0$. If $p_\theta(T_\theta)=0$, then, since $(0,0)$ solves the non-autonomous system $\dot n=p$, $\dot p=-cp-n(1-n)(1-m_\theta(y))$, whose right-hand side is locally Lipschitz in $(n,p)$, we would have $n_\theta\equiv0$, which is false. So $p_\theta(T_\theta)<0$.
+
+If $T_\theta=\infty$, the monotone bounded functions $n_\theta$ and $m_\theta$ have limits $n_\infty\in[0,1)$ and $m_\infty\in(0,1]$. Since $p_\theta$ is bounded, $\dot p_\theta$ is bounded, so $p_\theta=\dot n_\theta$ is uniformly continuous, and Lemma~\ref{lem:barbalat} gives $p_\theta\to0$. Then $\dot p_\theta\to-\ell$ with $\ell:=n_\infty(1-n_\infty)(1-m_\infty)$, and $p_\theta(y+1)-p_\theta(y)\to-\ell$; as $p_\theta\to0$, $\ell=0$. Since $n_\infty<1$, either $n_\infty=0$ or $m_\infty=1$.
+
+\section{The companion Lean development}\label{app:lean}
+
+This appendix records the status of the Lean formalization mentioned in the introduction; no proof in this paper depends on it.
+
+\paragraph{Toolchain, build and audit.} Lean~4 \cite{Lean4}, toolchain \texttt{leanprover/lean4:v4.33.1}; Mathlib \cite{mathlib} at release tag \texttt{v4.33.1} (commit \texttt{0df444a3}). The command \texttt{lake build} completes with 8{,}721 jobs and no errors. The file \texttt{Audit.lean} applies \texttt{\#print axioms} to 214 declarations: 138 depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the other 76 depend in addition on \texttt{sorryAx}, through the 15 \texttt{sorry} placeholders, all of which are in \texttt{CStarSpine/Deep.lean}; no other axiom occurs.
+
+\paragraph{Availability.} The sources are in the public GitHub repository \cite{artifact}, release v1.0.0 (commit \texttt{9afffb3}, MIT licence). The audit is reproduced by \texttt{lake exe cache get \&\& lake build \&\& lake env lean Audit.lean}, where \texttt{Audit.lean} is at the root of the repository.
+
+\paragraph{Correspondence with the paper.} Table~\ref{tab:lean} lists the main declarations. A declaration is marked \emph{sorry-free} if it depends only on the three standard axioms, and \emph{conditional} if it is proved in Lean from the statements in \texttt{Deep.lean}, so that it is complete only modulo those placeholders.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Results of the paper and the corresponding Lean declarations (namespace \texttt{CStar}; files in \texttt{CStarSpine/}).}\label{tab:lean}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+Result & File: declarations & Status\\
+\midrule
+Theorem~\ref{thm:beyond}: inequalities \eqref{eq:beyond-suff}--\eqref{eq:beyond-suff3}, $\mb^\#>2/(\kappa+2)$, $c^\#<c_\kappa$ & \texttt{BeyondCore.lean}: \texttt{beyond\_core}, \texttt{beyond\_suff}; \texttt{Beyond.lean}: \texttt{thm\_beyond\_thresholds}, \texttt{cSharp\_lt\_cKappa} & sorry-free\\
+Proposition~\ref{prop:uniform} & \texttt{Uniform.lean}: \texttt{uniform\_window} & sorry-free\\
+Theorem~\ref{thm:pushed}(b): rational inequalities of Table~\ref{tab:certificates} & \texttt{Pushed.lean}: \texttt{window\_ineq\_1}, \texttt{window\_ineq\_2}, \texttt{window\_ineq\_3} & sorry-free\\
+Corollary~\ref{cor:window}: monotonicity of $\delta$ in $c$ & \texttt{Closure.lean}: \texttt{deltaW\_anti}, \texttt{cor\_window\_of} & sorry-free\\
+Theorem~\ref{thm:beyond}, Corollary~\ref{cor:beyond}, Proposition~\ref{prop:Phi}(a),(c),(d),(f) & \texttt{Beyond.lean}: \texttt{thm\_beyond}, \texttt{mpp\_ge\_mSharp}, \texttt{cstar\_le\_cSharp}, \texttt{Phi\_spec}, \texttt{Phi\_eq\_of\_ge\_cSharp}, \texttt{halfLine\_iff\_Phi\_antitone}, \texttt{Phi\_small} & conditional\\
+Theorem~\ref{thm:pushed}(a),(b) & \texttt{Final.lean}: \texttt{theorem14a}; \texttt{Pushed.lean}: \texttt{theorem14\_pt1}, \texttt{theorem14\_pt2}, \texttt{theorem14\_pt3} & conditional\\
+Open problem~1(a) and Corollary~\ref{cor:beyond}(d) & \texttt{OpenProblems.lean}: \texttt{openProblem1a\_iff} & conditional\\
+Analytic steps: Lemma~\ref{lem:kinks}, Propositions~\ref{prop:iter}, \ref{prop:critical}, \ref{prop:super}, \ref{prop:forward}, \ref{prop:forward-moving}, \ref{prop:window}, Theorems~\ref{thm:nonexist}, \ref{thm:cont}, \ref{thm:unique}, \ref{thm:closed}, \ref{thm:jointclosed}, \ref{thm:limit}, the barrier of Theorem~\ref{thm:beyond} and Proposition~\ref{prop:degwave} & \texttt{Deep.lean}: \texttt{kink\_upper}, \texttt{kink\_lower}, \texttt{exists\_profile\_of\_barriers}, \texttt{critical\_barriers}, \texttt{super\_barriers}, \texttt{beyond\_barriers}, \texttt{forward}, \texttt{nonexist}, \texttt{forward\_motion\_gen}, \texttt{cont\_monotone}, \texttt{uniqueness}, \texttt{S\_joint\_closed}, \texttt{S\_closed}, \texttt{window\_criterion}, \texttt{degenerate\_wave}, \texttt{degenerate\_limit} & stated only (15 \texttt{sorry})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Declarations}
+\noindent\textbf{Data availability.} No data sets were generated or analysed. The companion Lean~4 development is described in the introduction and in Appendix~\ref{app:lean}; its complete sources are publicly available in the GitHub repository \cite{artifact} (release v1.0.0, commit \texttt{9afffb3}). The numerical shooting and finite-volume computations of Section~\ref{sec:pushed} are illustrations only, and no result depends on them.
+
+\smallskip
+\noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\smallskip
+\noindent\textbf{Use of AI-assisted tools.} AI-assisted tools were used during manuscript preparation, verification checks, and typesetting; the author reviewed and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AW} D.~G. Aronson and H.~F. Weinberger, Multidimensional nonlinear diffusion arising in population genetics, \emph{Adv. Math.} \textbf{30} (1978), 33--76.
+\bibitem{BCZ} M.~Breden, C.~Chainais-Hillairet and A.~Zurek, Existence of traveling wave solutions for the Diffusion Poisson Coupled Model: a computer-assisted proof, \emph{ESAIM Math. Model. Numer. Anal.} \textbf{55} (2021), 1669--1697.
+\bibitem{CSBML} C.~Colson, F.~S\'anchez-Gardu\~no, H.~M. Byrne, P.~K. Maini and T.~Lorenzi, Travelling-wave analysis of a model of tumour invasion with degenerate, cross-dependent diffusion, \emph{Proc. R. Soc. A} \textbf{477} (2021), 20210593.
+\bibitem{Fisher} R.~A. Fisher, The wave of advance of advantageous genes, \emph{Ann. Eugenics} \textbf{7} (1937), 355--369.
+\bibitem{GG} R.~A. Gatenby and E.~T. Gawlinski, A reaction--diffusion model of cancer invasion, \emph{Cancer Res.} \textbf{56} (1996), 5745--5753.
+\bibitem{HR} K.~P. Hadeler and F.~Rothe, Travelling fronts in nonlinear diffusion equations, \emph{J. Math. Biol.} \textbf{2} (1975), 251--263.
+\bibitem{Hartman} P.~Hartman, \emph{Ordinary Differential Equations}, 2nd edn, Classics in Applied Mathematics 38, SIAM, Philadelphia, 2002.
+\bibitem{KPP} A.~N. Kolmogorov, I.~G. Petrovsky and N.~S. Piskunov, \'Etude de l'\'equation de la diffusion avec croissance de la quantit\'e de mati\`ere et son application \`a un probl\`eme biologique, \emph{Bull. Univ. \'Etat Moscou, S\'er. Int., Sect. A} \textbf{1} (1937), 1--26.
+\bibitem{Ma} S.~Ma, Traveling wavefronts for delayed reaction--diffusion systems via a fixed point theorem, \emph{J. Differential Equations} \textbf{171} (2001), 294--314.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, New York, 2020, pp.~367--381.
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE~28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, Cham, 2021, pp.~625--635.
+\bibitem{artifact} A.~Okpechi Calder\'on, \emph{Lean~4 proof spine for linear determinacy of the minimal wave speed} (companion to this paper), GitHub repository, release v1.0.0, commit \texttt{9afffb3}, 2026, \url{https://github.com/alan-okpechi-calderon/linear-determinacy-cstar-lean4}.
+\bibitem{Smith} H.~L. Smith, \emph{Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems}, Mathematical Surveys and Monographs 41, American Mathematical Society, Providence, RI, 1995.
+\bibitem{vdBS} J.~B. van den Berg and R.~Sheombarsing, Validated computations for connecting orbits in polynomial vector fields, \emph{Indag. Math. (N.S.)} \textbf{31} (2020), 310--373.
+\bibitem{vS} W.~van Saarloos, Front propagation into unstable states, \emph{Phys. Rep.} \textbf{386} (2003), 29--222.
+\bibitem{WLR} Z.-C. Wang, W.-T. Li and S.~Ruan, Travelling wave fronts in reaction--diffusion systems with spatio-temporal delays, \emph{J. Differential Equations} \textbf{222} (2006), 185--232.
+\bibitem{WZ} J.~Wu and X.~Zou, Traveling wave fronts of reaction--diffusion systems with delay, \emph{J. Dynam. Differential Equations} \textbf{13} (2001), 651--687.
+\end{thebibliography}
+
+\end{document}
